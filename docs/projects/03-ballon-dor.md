@@ -92,37 +92,70 @@ Clean players score full marks.
 | Understat | xG and xA for the top 5 leagues | Free | Site down for maintenance today ("We will come back soon") |
 | FBref | Basic stats only | Free | Lost its Opta advanced stats in January 2026, so not useful for this |
 
-How many API calls (player stats cost one request per fixture):
-the top 5 leagues are about 1,830 fixtures a season. Adding the Champions League and cup knockouts brings it to about 2,100.
-Five backtest seasons plus this one is roughly 13,000 requests. That's about 2 days on Pro, or about 4 months on the free tier.
-Weekly updates afterwards are about 80 requests a week, which fits the free tier.
-**Plan: pay for one month of Pro to load the history, then drop to free.**
+**Plan (updated 2026-12-11): API-Football Pro (~$19/mo), pulled daily.** Data is stored per match:
+each match's player stats, team stats, events and lineups, about 4 requests per match.
+A normal day is about 50–200 requests, well under Pro's 7,500/day.
+Backfilling past seasons is about 40k requests, done by a separate lower-priority workflow over roughly a week.
+Storing per match also fixes the transfer bug by construction: each match row records who the player actually played for that day.
 
-## Architecture
+## Architecture (decided 2026-12-11, revised: AWS-native orchestration)
+
+Goal: mirror Flagler Health's data stack (Databricks bronze/silver/gold, Unity Catalog, MongoDB → lakehouse CDC,
+Vue/TypeScript/Express, Terraform) and run it for about $0 on top of API-Football Pro.
+Orchestration uses AWS's own services. Temporal was tried (commit 5626a49, `orchestration/`) and dropped:
+it needs an always-on server, and for a daily batch it's just a cron replacement. It gets its own project later.
 
 ```
-API-Football ─┐
-Wikipedia ────┼─> ingest (Python) ─> DuckDB (data/football.duckdb) ─> features ─> scoring
-Club Elo ─────┘                                                        │
-                                                                       ├─> model ranking
-                                                                       ├─> projected vote (fit on 2022–26)
-                                                                       └─> explanations (Claude)
-                                                                              │
-                                                               static leaderboard page (weekly)
+EventBridge Scheduler (cron 09:00 UTC)
+  └─> Step Functions: daily-pipeline
+        1. Lambda plan         which matches are new or recent (re-fetch 3 days for corrections)
+        2. Map (concurrency 1) → Lambda fetch_batch
+                                 API-Football → S3 raw archive (bronze, dated keys)
+                                              → Unity Catalog volume (Databricks Files API)
+        3. Lambda cdc_mongo    fan votes changed since the saved checkpoint → volume
+        4. Lambda databricks   run-now on job `football_daily`; then Wait 60s / get status loop
+             Databricks job: bronze → silver (MERGE) → DQ gate → gold → scoring → leaderboard.json
+        5. Lambda publish      leaderboard.json → S3 → CloudFront
+        Catch on any step → SNS email
+  └─> Step Functions: backfill (daily after the main run, until done)
+        same fetch steps for past seasons, capped by whatever quota the daily run left
 ```
 
-The DuckDB layer (fixtures, referees, fouls, cards) is shared with projects 1 and 2.
+| Piece | Service | Monthly cost |
+|---|---|---|
+| Trigger | EventBridge Scheduler | free tier |
+| Orchestration | Step Functions Standard (~50 state transitions a day, under the free tier) | ~$0 |
+| Python tasks | Lambda (no VPC, so no NAT gateway) | free tier |
+| Raw archive + site | S3 + CloudFront | ~$0 |
+| Secrets | SSM Parameter Store (standard parameters, free) | $0 |
+| Alerts | SNS email + AWS Budgets ($10) | $0 |
+| Lakehouse | Databricks Free Edition: Delta, Spark, Unity Catalog, jobs | $0 |
+| App database | MongoDB Atlas free tier (fan votes) | $0 |
+| Vote API | Express (TypeScript) on a Lambda function URL | free tier |
+| Infrastructure as code | Terraform: AWS, MongoDB Atlas, Databricks (if Free Edition allows) | $0 |
+
+**Mapping to Flagler:** Databricks, Unity Catalog, MongoDB → lakehouse CDC, Vue/TypeScript/Express and Terraform all match.
+Orchestration differs (Step Functions instead of Temporal). It's the AWS counterpart of the Google Workflows setup at Trajektory.
+
+**Known compromises:**
+- Free Edition can't connect to our own S3, so raw files are written to both S3 (the durable archive) and a Unity Catalog volume.
+- Lambda has no fixed IP, so the Atlas free tier must allow connections from 0.0.0.0/0, protected by a strong per-user password.
+  The proper fix is a VPC with a NAT gateway or PrivateLink, which costs real money. Accepted for a hobby project.
+- Polling the Databricks job uses Step Functions transitions (about 2 per minute of job time). Fine at one run a day.
 
 ## Milestones
 
 1. ✅ Repo scaffold and Ballon d'Or ground truth for 2022 to 2026
-2. ⬜ API-Football client with caching and rate limiting. Load one league-season to check coverage (does the free tier include this season?)
-3. ⬜ DuckDB schema (competitions, fixtures, players, player_match_stats, team_elo) and full history load
-4. ⬜ Position groups and per-position percentiles
-5. ⬜ Model ranking v1 and a sanity check on the 2025-26 season
-6. ⬜ Fit the projected-vote model and run the leave-one-season-out backtest
-7. ⬜ Explanations with the number-checking guardrail
-8. ⬜ Leaderboard page (both rankings, score breakdowns, explanations) and a weekly refresh
+2. ✅ API-Football client, bronze cache, silver in DuckDB, DQ checks (free plan, 2024-25)
+3. ✅ (dropped) Temporal ingest workflow, kept in git history for a separate Temporal project
+4. ⬜ Per-match ingest (fixture players, statistics, events, lineups) as Lambda handlers, with an S3-backed cache; tested locally on the free plan with a few 2024-25 matches
+5. ⬜ Terraform: S3, Lambdas, Step Functions (daily + backfill), EventBridge Scheduler, SSM, SNS, budget
+6. ⬜ Databricks Free Edition: Unity Catalog, volume, bronze → silver MERGE + DQ as job `football_daily`, started by Step Functions
+7. ⬜ Gold: player_match / team_match / referee_match; position groups and percentiles; model ranking v1; daily snapshots
+8. ⬜ Projected-vote model and leave-one-season-out backtest
+9. ⬜ Explanations with the number-checking guardrail
+10. ⬜ Vue 3 leaderboard on S3 + CloudFront (model vs. projected jury vs. fans, rank-over-time chart)
+11. ⬜ Fan votes: Express on Lambda + MongoDB Atlas, CDC into Databricks, MongoDB ↔ Delta count check
 
 ## Open questions
 

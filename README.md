@@ -1,6 +1,7 @@
 # football-analytics
 
-Football (soccer) analytics side projects that share one data layer (API-Football, then DuckDB).
+Football (soccer) analytics side projects that share one data layer: API-Football → S3 / Databricks (bronze, silver, gold),
+orchestrated with EventBridge Scheduler + Step Functions + Lambda. Architecture: [docs/projects/03-ballon-dor.md](docs/projects/03-ballon-dor.md#architecture-decided-2026-12-11-revised-aws-native-orchestration).
 
 | # | Project | Status | Spec |
 |---|---|---|---|
@@ -26,30 +27,9 @@ cp .env.example .env                                   # add API_FOOTBALL_KEY
 .venv/bin/python -m pytest -q
 ```
 
-## Orchestration (Temporal, TypeScript)
-
-The daily ingest runs as a durable Temporal workflow in `orchestration/`. It plans which
-requests are still missing, fetches them under the API's per-minute limit, sleeps until the
-daily quota resets (00:05 UTC), resumes, and builds silver and runs the data-quality checks at the end.
-
-```bash
-brew install temporal
-cd orchestration && npm ci
-npm run server                 # terminal 1: Temporal dev server (state in data/temporal.db), UI at :8233
-npm run worker                 # terminal 2: runs workflow and activity code
-npm run ingest -- 2024         # start (or attach to) the 2024-25 ingest
-npm run status -- 2024         # live progress
-npm test                       # workflow tests on Temporal's time-skipping test server
-```
-
-Python stays the data layer. TypeScript only decides when and how often each step runs.
-Each activity shells out to `python -m ballon_dor.tasks <cmd>`, a single idempotent step whose exit code
-tells Temporal whether to retry (rate limit), wait (quota) or stop (plan restriction).
-
 ## Layout
 
 - `ballon_dor/`: project 3 code (ingest, features, scoring)
 - `reference/`: small, checked-by-hand reference data kept in git (Ballon d'Or results 2022 to 2026, raw Wikipedia text)
 - `data/`: everything generated (API cache, DuckDB); not in git
-- `orchestration/`: Temporal workflow, worker and client (TypeScript)
 - `docs/projects/`: specs for all three projects
