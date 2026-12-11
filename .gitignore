@@ -1,0 +1,15 @@
+# iCloud-safe generated dirs: real dirs are *.nosync, the plain names are symlinks
+# (no trailing slashes: a symlink is not a directory to git)
+*.nosync
+.venv
+data
+
+.env
+__pycache__
+*.pyc
+.pytest_cache
+.DS_Store
+
+# orchestration (TypeScript)
+node_modules
+lib

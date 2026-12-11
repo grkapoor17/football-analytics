@@ -1,0 +1,148 @@
+# Project 3: Ballon d'Or leaderboard
+
+**Status:** in progress (started 2026-12-06)
+**Live season:** 2026-27 (August 2026 to July 2027), for the 2027 Ballon d'Or
+**Backtest seasons:** 2021-22 to 2025-26 (the 2022 to 2026 awards)
+
+## What it is
+
+A weekly leaderboard of the top Ballon d'Or candidates, with two rankings side by side:
+
+| Ranking | Question it answers | Bias |
+|---|---|---|
+| **Model ranking** | Who *should* win, judged on the official criteria with every position treated fairly | Neutral by design |
+| **Projected vote** | Who *will* win, given how the jury has actually voted | Learned from past voting, so it includes the jury's lean toward forwards and trophies |
+
+Where the two disagree is the story ("the model has Saliba 4th; voters will have him 19th").
+Every ranked player gets a breakdown of their score plus a short written explanation.
+
+## Why two rankings
+
+From the past results we parsed (`reference/ballon_dor_men.csv`, 2022 to 2026 awards):
+
+- Forwards took **17 of 25 top-5 places**, midfielders 7, defenders 1, goalkeepers 0.
+- Four of five winners were forwards. The exception was Rodri in 2024.
+
+A ranking that is fair to defenders can't also predict the vote well. Rather than pick one,
+we publish both and show the gap between them.
+
+## Official criteria (2024 rules onward)
+
+1. Individual performance and decisive character
+2. Team performance and honours
+3. Class and fair play
+
+Season window: August to July. Jury: 100 journalists, one from each of the top 100 FIFA-ranked nations.
+Points per voter changed in 2024 (10 picks, 15/12/10/8/7/5/4/3/2/1, 6,700 points in total),
+so the backtest uses each player's **share of all points**, not raw points.
+
+## Model ranking: scoring
+
+Each player's score is a weighted sum of three pillars, which map to the official criteria.
+
+### Pillar 1: Individual performance and decisive impact (55%)
+
+| Part | Weight | How |
+|---|---|---|
+| Season performance | 25% | Per-90 stats turned into percentiles **within the player's position group** (GK, CB, FB, DM/CM, AM/W, ST), each group with its own stat set. Scaled by availability (share of team minutes). |
+| Big-match performance | 20% | The same composite, counting only matches against top-quartile Elo opponents plus knockout ties (Champions League round of 16 onward, cup finals, international tournament knockouts). Each match is weighted by its importance. |
+| Decisive moments | 10% | Goals, assists, saves and clearances that changed the result (equaliser, winner, last-minute save), weighted by the stage of the match. |
+
+Position stat sets (first version, to be tuned):
+
+- **ST / AM / W:** non-penalty goals, xG, assists, xA, shot-creating actions, successful dribbles, progressive carries
+- **DM / CM:** progressive passes, passes into the final third, tackles + interceptions, ball recoveries, pass completion under pressure (if available)
+- **FB / CB:** tackles + interceptions, aerials won, clearances, blocks, progressive passes, dribbled-past rate (inverted)
+- **GK:** goals prevented (post-shot xG minus goals conceded), save %, crosses claimed, sweeper actions
+
+### Pillar 2: Team performance and honours (35%)
+
+- Trophies, weighted: Champions League > World Cup / Euros / Copa América > league title > domestic cup > others.
+  Players only get credit in proportion to their share of the team's minutes.
+- How far the team went in each competition, and how much its Elo rose over the season.
+- The player's share of the team's output (goal contributions, or defensive actions for defenders).
+
+### Pillar 3: Class and fair play (10%)
+
+This is hard to measure, so it only ever **subtracts** points: straight red cards, suspensions, violent conduct.
+Clean players score full marks.
+
+## Projected vote: learned from past voting
+
+- Training rows: every player in the top 30 for each award from 2022 to 2026, plus a sample of strong players who weren't nominated (all with a share of 0).
+- Features: the three pillar scores, plus things voters seem to reward: goals, Champions League winner, major international trophy, a forward flag, how famous the club is, and the stat lines people talk about.
+- Model: something simple and readable (ridge regression on points share, or pairwise logistic ranking).
+  With about 150 to 300 rows, the weights *are* the finding ("voters reward a Champions League title as much as X goals").
+- Evaluation: **leave one season out**. Train on four awards, predict the fifth. Measure: was the winner ranked 1st? Was the winner in the top 3? How many of the real top 5 are in our top 10? Rank correlation over the real top 10.
+
+## Explanations
+
+- Each player gets a structured JSON payload: their pillar scores, the 3 parts of their score that help most and the 3 that hurt most, key facts (for example "4 goals in 3 Champions League knockout matches against top-10 Elo teams"), and the trophies they've won.
+- A Claude model writes 2 or 3 sentences **using only facts from that payload**.
+- Guardrail: every number in the generated text must appear in the payload, or the text is regenerated. This is a cheap automated check that stops invented stats.
+- Cost: about 30 players a week means pennies per run.
+
+## Data
+
+| Source | What | Cost | Status (2026-12-06) |
+|---|---|---|---|
+| **API-Football** | Fixtures, lineups, per-match player stats (passes, tackles, duels, dribbles, saves, rating), Champions League and international matches, referee per fixture | Free: 100 requests/day. Pro: about $19/mo, 7,500/day (price not verified on their live page) | **Needs sign-up and a key.** Main source. |
+| Wikipedia | Past Ballon d'Or top 30 with points (ground truth) | Free | Done: 150 rows, 2022 to 2026 |
+| Club Elo (api.clubelo.com) | Opponent strength for big-match weighting | Free | Timing out today. Fallback: compute our own Elo from API-Football results. |
+| Understat | xG and xA for the top 5 leagues | Free | Site down for maintenance today ("We will come back soon") |
+| FBref | Basic stats only | Free | Lost its Opta advanced stats in January 2026, so not useful for this |
+
+How many API calls (player stats cost one request per fixture):
+the top 5 leagues are about 1,830 fixtures a season. Adding the Champions League and cup knockouts brings it to about 2,100.
+Five backtest seasons plus this one is roughly 13,000 requests. That's about 2 days on Pro, or about 4 months on the free tier.
+Weekly updates afterwards are about 80 requests a week, which fits the free tier.
+**Plan: pay for one month of Pro to load the history, then drop to free.**
+
+## Architecture
+
+```
+API-Football ─┐
+Wikipedia ────┼─> ingest (Python) ─> DuckDB (data/football.duckdb) ─> features ─> scoring
+Club Elo ─────┘                                                        │
+                                                                       ├─> model ranking
+                                                                       ├─> projected vote (fit on 2022–26)
+                                                                       └─> explanations (Claude)
+                                                                              │
+                                                               static leaderboard page (weekly)
+```
+
+The DuckDB layer (fixtures, referees, fouls, cards) is shared with projects 1 and 2.
+
+## Milestones
+
+1. ✅ Repo scaffold and Ballon d'Or ground truth for 2022 to 2026
+2. ⬜ API-Football client with caching and rate limiting. Load one league-season to check coverage (does the free tier include this season?)
+3. ⬜ DuckDB schema (competitions, fixtures, players, player_match_stats, team_elo) and full history load
+4. ⬜ Position groups and per-position percentiles
+5. ⬜ Model ranking v1 and a sanity check on the 2025-26 season
+6. ⬜ Fit the projected-vote model and run the leave-one-season-out backtest
+7. ⬜ Explanations with the number-checking guardrail
+8. ⬜ Leaderboard page (both rankings, score breakdowns, explanations) and a weekly refresh
+
+## Open questions
+
+- Do players at clubs outside Europe count (Messi in 2026, Quiñones)? First version: top 5 leagues only, with a "not in the model" note for the rare outside nominee.
+- International matches count for a lot in tournament years. 2026-27 has no men's major tournament, so this season is simpler.
+- Pillar weights (55/35/10) are a starting point. Fiddling with them until the backtest looks good would bias the model ranking toward voters, so tune only the projected vote against the backtest.
+
+## Data log
+
+**2026-12-11: free plan limits found**
+- Seasons **2022 to 2024 only** (the 2022-23, 2023-24 and 2024-25 seasons). The current 2026-27 season needs a paid plan.
+- The `players?league=` endpoint stops at **page 3** (60 players per league). We switched to `players?team=&season=`.
+  That's about 2 pages per team, 96 teams, roughly 190 requests (2 days). Each response also includes the Champions League, Europa League and domestic cup stats.
+- So we're building and testing everything on **2024-25** (the 2025 award, won by Dembélé) first.
+
+**2026-12-11: stats filed under the wrong team after transfers (open)**
+- Found by the goal-reconciliation check (`python -m ballon_dor.dq`): team goals from match results vs. the sum of its players' goals.
+- Cause: the per-team endpoint files a past season's stats under the player's **current** club.
+  2024-25 Chelsea includes João Pedro (10 Premier League goals, scored for Brighton) and Garnacho (6, for Man United).
+  Without those 16 goals, Chelsea's gap is +3, which is normal for own goals.
+- Planned fix: once every team is loaded, flag players whose rows show up on more than one club in the same competition and season, or whose club's goal total doesn't add up.
+  For flagged players only, call `transfers?player=` (1 request each) and build a dated history of which club each player was at.
+  Then assign each season's stats to the club the player was actually at. Keep the gap check as a regression test.
