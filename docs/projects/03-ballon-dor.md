@@ -179,3 +179,16 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
 - Planned fix: once every team is loaded, flag players whose rows show up on more than one club in the same competition and season, or whose club's goal total doesn't add up.
   For flagged players only, call `transfers?player=` (1 request each) and build a dated history of which club each player was at.
   Then assign each season's stats to the club the player was actually at. Keep the gap check as a regression test.
+
+**2026-12-12: stats-under-the-wrong-team bug fixed by storing per match**
+- Switched from per-team season totals to per-match detail (`fixtures?id=`, one request returns events, lineups, team stats with xG, and player stats).
+- Chelsea 2024-25 Premier League: team goals 64 = players' goals 61 + 3 own goals in Chelsea's favour. The gap was −13 under the old per-team data.
+  João Pedro now appears under Brighton and Garnacho under Man United.
+- API-Football files an own-goal event under the team that **benefits**. The DQ check `team_goals_match_players` relies on this.
+  Every team's score equals its players' goals plus own goals in its favour, in all 216 team-matches loaded so far.
+
+**2026-12-12: quota timing and limits**
+- The daily quota reset between 00:01 and 00:16 UTC, not exactly at 00:00. Schedule the daily run for 00:30 UTC or later.
+  `plan_handler` reads the remaining quota from `/status` and never assumes a reset time.
+- `fixtures?ids=` (20 matches per request) is blocked on the free plan. On the free plan one season is about 2,000 requests (about 3 weeks).
+  On Pro, with `ids`, it should be about 100 requests. Check `ids` coverage after upgrading.

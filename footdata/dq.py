@@ -91,6 +91,35 @@ def check_goals_match_players(con):
     return "PASS", f"score = player goals + own goals in all {n} matches"
 
 
+def check_team_goals_match_players(con):
+    """Per match, per team: the team's score equals its own players' goals plus
+    own goals in its favour. (API-Football files an own-goal event under the team
+    that benefits.) This is what catches stats filed under the wrong team."""
+    rows = con.execute(
+        f"""
+        with sides as (
+            select fixture_id, home_team_id team_id, home_team team, home_goals score from silver.fixtures
+            union all
+            select fixture_id, away_team_id, away_team, away_goals from silver.fixtures
+        ),
+        pg as (select fixture_id, team_id, sum(coalesce(goals, 0)) g from silver.fixture_player_stats group by all),
+        og as (select fixture_id, team_id, count(*) n from silver.fixture_events
+               where {SCORING_EVENTS} and detail = 'Own Goal' group by all)
+        select s.fixture_id, s.team, s.score, coalesce(pg.g, 0), coalesce(og.n, 0)
+        from sides s
+        join (select distinct fixture_id from silver.fixture_player_stats) d using (fixture_id)
+        left join pg using (fixture_id, team_id)
+        left join og using (fixture_id, team_id)
+        where s.score <> coalesce(pg.g, 0) + coalesce(og.n, 0)
+        """
+    ).fetchall()
+    n = con.execute("select count(distinct fixture_id) * 2 from silver.fixture_player_stats").fetchone()[0]
+    if rows:
+        ex = ", ".join(f"{r[1]} (fixture {r[0]}) score={r[2]} players={r[3]:.0f} og={r[4]}" for r in rows[:3])
+        return "FAIL", f"{len(rows)}/{n} team-matches where score != own players' goals + own goals for; e.g. {ex}"
+    return "PASS", f"every team's score = its players' goals + own goals for ({n} team-matches)"
+
+
 def check_players_belong_to_match(con):
     """Every player row is for one of the two teams in that match."""
     n = con.execute(
@@ -114,6 +143,7 @@ CHECKS = [
     check_players_belong_to_match,
     check_goals_match_events,
     check_goals_match_players,
+    check_team_goals_match_players,
     check_minutes,
 ]
 
