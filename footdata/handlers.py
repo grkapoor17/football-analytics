@@ -46,6 +46,19 @@ def _api_key() -> str:
     return boto3.client("ssm").get_parameter(Name=name, WithDecryption=True)["Parameter"]["Value"]
 
 
+def _refresh_mode(value) -> bool | str:
+    """Normalize refresh_index. Terraform/JSON may send "true"/"false" as strings
+    (a list mixing true and "if_missing" gets unified to strings), so accept both."""
+    if isinstance(value, bool):
+        return value
+    text = str(value).strip().lower()
+    if text in ("true", "false"):
+        return text == "true"
+    if text == "if_missing":
+        return "if_missing"
+    raise ValueError(f"refresh_index must be true, false or 'if_missing', got {value!r}")
+
+
 def _now() -> datetime:
     return datetime.now(timezone.utc)
 
@@ -63,7 +76,7 @@ def plan_handler(event: dict, context=None, *, client: ApiFootballClient | None 
     reserve = int(os.environ.get("API_FOOTBALL_RESERVE", "2"))
     batch_size = int(os.environ.get("API_FOOTBALL_BATCH_SIZE", "1"))
     per_chunk = int(os.environ.get("REQUESTS_PER_CHUNK", "60"))
-    refresh = event.get("refresh_index", True)
+    refresh = _refresh_mode(event.get("refresh_index", True))
     client = client or ApiFootballClient(_api_key())
     store = store or store_from_env()
     now = now or _now()

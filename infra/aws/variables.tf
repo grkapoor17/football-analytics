@@ -15,10 +15,16 @@ variable "ingest_jobs" {
     refresh_index = true (fixtures get rescheduled); finished seasons use "if_missing".
     Free plan: only 2022-2024 seasons are allowed. On Pro, put the current season first.
   EOT
+  # refresh_index is a string on purpose: a list mixing true and "if_missing" gets
+  # unified to strings anyway, so make that explicit and validate it.
   type = list(object({
     season        = number
-    refresh_index = any # true | false | "if_missing"
+    refresh_index = string # "true" | "false" | "if_missing"
   }))
+  validation {
+    condition     = alltrue([for j in var.ingest_jobs : contains(["true", "false", "if_missing"], j.refresh_index)])
+    error_message = "refresh_index must be \"true\", \"false\" or \"if_missing\"."
+  }
   default = [
     { season = 2024, refresh_index = "if_missing" },
     { season = 2023, refresh_index = "if_missing" },

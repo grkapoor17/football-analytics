@@ -111,3 +111,24 @@ def test_quota_running_out_mid_chunk_keeps_what_was_fetched(store):
     with pytest.raises(QuotaExhausted):
         fetch_handler(out["chunks"][0], client=client, store=store, now=NOW)
     assert len(fetched_times(store, 39, 2026)) == 2  # the two that fit are saved
+
+
+@pytest.mark.parametrize("value", [True, "true", "TRUE", " True "])
+def test_refresh_index_true_as_bool_or_string(store, value):
+    # Terraform unifies [true, "if_missing"] into strings, so "true" must work too.
+    client = FakeClient([fixture_item(1)])
+    out = plan_handler({"season": 2026, "leagues": [39], "refresh_index": value}, client=client, store=store, now=NOW)
+    assert out["indexes_refreshed"] == 1 and out["scheduled"] == 1
+
+
+@pytest.mark.parametrize("value", [False, "false"])
+def test_refresh_index_false_as_bool_or_string(store, value):
+    client = FakeClient([fixture_item(1)])
+    out = plan_handler({"season": 2026, "leagues": [39], "refresh_index": value}, client=client, store=store, now=NOW)
+    assert out["indexes_refreshed"] == 0
+
+
+def test_refresh_index_rejects_unknown_values(store):
+    with pytest.raises(ValueError):
+        plan_handler({"season": 2026, "leagues": [39], "refresh_index": "sometimes"},
+                     client=FakeClient([]), store=store, now=NOW)
