@@ -1,0 +1,57 @@
+# infra: AWS (ingest)
+
+Account: the `football` AWS project, region **us-east-2**. Log in with
+`aws login --profile football` (credentials expire; run it again when they do).
+Terraform is at `~/.local/bin/terraform` (or on PATH as `terraform`).
+
+```
+bootstrap/   S3 bucket for Terraform state (local state, run once)
+aws/         raw bucket, API key parameter, plan/fetch Lambdas, Step Functions,
+             daily schedule, failure alerts
+```
+
+## First-time setup
+
+```bash
+# 1. state bucket (5 resources)
+terraform -chdir=infra/bootstrap init
+terraform -chdir=infra/bootstrap apply
+
+# 2. local config (both files are git-ignored)
+echo "bucket = \"$(terraform -chdir=infra/bootstrap output -raw state_bucket)\"" > infra/aws/backend.hcl
+cp infra/aws/terraform.tfvars.example infra/aws/terraform.tfvars   # set alert_email
+
+# 3. build the Lambda zip, then plan and apply the main stack
+.venv/bin/python scripts/build_lambda.py
+terraform -chdir=infra/aws init -backend-config=backend.hcl
+terraform -chdir=infra/aws plan
+terraform -chdir=infra/aws apply
+
+# 4. put the real API key in SSM (never in Terraform or git)
+aws ssm put-parameter --profile football --name /football-analytics/api-football-key \
+  --type SecureString --overwrite --value "$(grep '^API_FOOTBALL_KEY=' .env | cut -d= -f2-)"
+
+# 5. click the confirmation link AWS emails to alert_email
+
+# 6. optional: upload matches already fetched locally, so they aren't fetched again
+aws s3 sync --profile football data/raw/api-football \
+  "s3://$(terraform -chdir=infra/aws output -raw raw_bucket)/raw/api-football"
+
+# 7. run once by hand instead of waiting for 00:30 UTC
+eval "$(terraform -chdir=infra/aws output -raw run_now)"
+```
+
+## Day to day
+
+- **Code change in `footdata/`:** rebuild the zip, then `terraform -chdir=infra/aws apply`
+  (only the Lambdas change, because the zip is reproducible).
+- **Switching to API-Football Pro:** in `terraform.tfvars`, put the current season first,
+  set `api_batch_size = 20`, lower `api_min_interval_s`, then apply.
+- **Pause the daily run:** `schedule_enabled = false`, then apply.
+
+## Cost
+
+Everything here sits in the AWS free tier at one run a day: Step Functions (about 10–20
+transitions a run), Lambda (a few minutes a day at 256–512 MB), EventBridge Scheduler,
+SNS email, S3 (MBs), CloudWatch Logs (kept 14 days). The project's $20 spend limit is the
+backstop.

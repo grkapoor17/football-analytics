@@ -28,13 +28,15 @@ def _has(con, table: str) -> bool:
 
 def check_fixture_counts(con):
     bad = []
-    for comp, n in con.execute(
-        "select competition, count(*) from silver.fixtures where round like 'Regular Season%' group by all"
-    ).fetchall():
+    rows = con.execute(
+        "select competition, season, count(*) from silver.fixtures where round like 'Regular Season%' group by all"
+    ).fetchall()
+    for comp, season, n in rows:
         exp = EXPECTED_LEAGUE_FIXTURES.get(comp)
         if exp and n != exp:
-            bad.append(f"{comp}: {n} (expected {exp})")
-    return ("FAIL", "; ".join(bad)) if bad else ("PASS", "regular-season fixture counts match")
+            bad.append(f"{comp} {season}: {n} (expected {exp})")
+    seasons = sorted({r[1] for r in rows})
+    return ("FAIL", "; ".join(bad)) if bad else ("PASS", f"regular-season fixture counts match for seasons {seasons}")
 
 
 def check_unique_keys(con):

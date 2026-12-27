@@ -1,8 +1,12 @@
 """AWS Lambda entry points, called by the Step Functions state machines.
 
     plan_handler   refresh fixture lists, decide what to fetch within today's quota,
-                   return batches for a Map state
-    fetch_handler  fetch one batch of match details into the raw store
+                   return chunks of request batches for a Map state
+    fetch_handler  fetch one chunk (a list of batches) of match details into the raw store,
+                   pacing requests to the API's per-minute limit
+
+One Lambda invocation per chunk (not per request) keeps Step Functions state
+transitions, and so cost, low: a free-plan day is ~100 requests in 2 chunks.
 
 Errors are raised as typed exceptions. Lambda reports the class name as the
 error type, so the state machine can Retry on RateLimited and Catch
@@ -13,6 +17,8 @@ Config (environment):
     RAW_BUCKET (+ RAW_PREFIX) on AWS, or RAW_DIR locally
     API_FOOTBALL_BATCH_SIZE   1 on the free plan, up to 20 on paid plans
     API_FOOTBALL_RESERVE      requests to leave unused each day (default 2)
+    REQUESTS_PER_CHUNK        API requests per fetch invocation (default 60; at 6.5s
+                              spacing that's ~6.5 min, well under Lambda's 15 min cap)
 """
 
 from __future__ import annotations
@@ -46,12 +52,18 @@ def _now() -> datetime:
 
 def plan_handler(event: dict, context=None, *, client: ApiFootballClient | None = None, store=None, now=None) -> dict:
     """Event: {"season": 2024, "leagues"?: [39, ...], "teams"?: [49], "max_fetch"?: 50,
-    "refresh_index"?: true}"""
+    "refresh_index"?: true | false | "if_missing"}
+
+    refresh_index: true for the current season (fixtures get rescheduled), "if_missing"
+    for finished seasons (their fixture list never changes, so don't pay for it daily).
+    """
     season = int(event["season"])
     leagues = [int(x) for x in event.get("leagues") or COMPETITIONS]
     teams = set(int(t) for t in event.get("teams") or []) or None
     reserve = int(os.environ.get("API_FOOTBALL_RESERVE", "2"))
     batch_size = int(os.environ.get("API_FOOTBALL_BATCH_SIZE", "1"))
+    per_chunk = int(os.environ.get("REQUESTS_PER_CHUNK", "60"))
+    refresh = event.get("refresh_index", True)
     client = client or ApiFootballClient(_api_key())
     store = store or store_from_env()
     now = now or _now()
@@ -60,12 +72,14 @@ def plan_handler(event: dict, context=None, *, client: ApiFootballClient | None 
     todo = []
     indexes_refreshed = 0
     for league in leagues:
-        if event.get("refresh_index", True) and remaining > reserve:
+        stored = None if refresh is True else latest_index(store, league, season)
+        want_refresh = refresh is True or (refresh == "if_missing" and stored is None)
+        if want_refresh and remaining > reserve:
             refs = refresh_index(client, store, league, season, now)
             remaining -= 1
             indexes_refreshed += 1
         else:
-            refs = latest_index(store, league, season) or []
+            refs = stored if stored is not None else (latest_index(store, league, season) or [])
         todo += plan(refs, fetched_times(store, league, season), now, teams=teams)
     todo.sort(key=lambda t: t.ref.kickoff, reverse=True)
 
@@ -73,9 +87,10 @@ def plan_handler(event: dict, context=None, *, client: ApiFootballClient | None 
     if event.get("max_fetch") is not None:
         budget = min(budget, int(event["max_fetch"]))
     chosen = [t.ref.fixture_id for t in todo[: min(budget * batch_size, MAX_SCHEDULED)]]
+    request_batches = batches(chosen, batch_size)
     return {
         "season": season,
-        "batches": [{"fixture_ids": b} for b in batches(chosen, batch_size)],
+        "chunks": [{"batches": c} for c in batches(request_batches, per_chunk)] if request_batches else [],
         "pending": len(todo),
         "scheduled": len(chosen),
         "deferred": len(todo) - len(chosen),
@@ -87,9 +102,18 @@ def plan_handler(event: dict, context=None, *, client: ApiFootballClient | None 
 
 
 def fetch_handler(event: dict, context=None, *, client: ApiFootballClient | None = None, store=None, now=None) -> dict:
-    """Event: {"fixture_ids": [1208029, ...]}"""
-    ids = [int(i) for i in event["fixture_ids"]]
+    """Event: {"batches": [[1208029], [1208030], ...]} (one chunk), or {"fixture_ids": [...]}
+    for a single batch. Raises QuotaExhausted if the quota runs out mid-chunk; every
+    match fetched before that is already saved."""
+    groups = event["batches"] if "batches" in event else [event["fixture_ids"]]
     client = client or ApiFootballClient(_api_key())
     store = store or store_from_env()
-    fetched = fetch_details(client, store, ids, now or _now())
-    return {"requested": len(ids), "fetched": fetched, "quota_remaining": client.requests_remaining}
+    now = now or _now()
+    fetched = 0
+    for ids in groups:
+        fetched += fetch_details(client, store, [int(i) for i in ids], now)
+    return {
+        "requests": len(groups),
+        "fetched": fetched,
+        "quota_remaining": client.requests_remaining,
+    }

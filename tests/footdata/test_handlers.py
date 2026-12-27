@@ -17,17 +17,21 @@ def env(monkeypatch):
 
 
 def run_day(client, store, now, **event):
-    """What one Step Functions execution does: plan, then fetch every batch."""
+    """What one Step Functions execution does: plan, then fetch every chunk."""
     out = plan_handler({"season": 2026, "leagues": [39], **event}, client=client, store=store, now=now)
-    for b in out["batches"]:
-        fetch_handler(b, client=client, store=store, now=now)
+    for chunk in out["chunks"]:
+        fetch_handler(chunk, client=client, store=store, now=now)
     return out
+
+
+def ids_in(out):
+    return [i for c in out["chunks"] for b in c["batches"] for i in b]
 
 
 def test_plan_schedules_only_finished_matches(store):
     client = FakeClient([fixture_item(1), fixture_item(2, status="NS", hours_ago=-24), fixture_item(3, status="PST")])
     out = plan_handler({"season": 2026, "leagues": [39]}, client=client, store=store, now=NOW)
-    assert out["batches"] == [{"fixture_ids": [1]}]
+    assert out["chunks"] == [{"batches": [[1]]}]
     assert out["indexes_refreshed"] == 1
     json.dumps(out)  # Step Functions needs plain JSON
 
@@ -37,7 +41,7 @@ def test_quota_caps_the_plan_and_keeps_the_reserve(store):
     out = run_day(client, store, NOW)
     # 6 left: 1 spent on the fixture list, 2 held in reserve -> 3 matches
     assert out["scheduled"] == 3 and out["deferred"] == 7
-    assert [b["fixture_ids"][0] for b in out["batches"]] == [1, 2, 3]  # newest first
+    assert ids_in(out) == [1, 2, 3]  # newest first
     assert client.quota == 2
 
 
@@ -61,7 +65,7 @@ def test_batched_ids_on_paid_plans(store, monkeypatch):
     monkeypatch.setenv("API_FOOTBALL_BATCH_SIZE", "20")
     client = FakeClient([fixture_item(i, hours_ago=i) for i in range(1, 46)])
     out = run_day(client, store, NOW)
-    assert [len(b["fixture_ids"]) for b in out["batches"]] == [20, 20, 5]
+    assert [len(b) for c in out["chunks"] for b in c["batches"]] == [20, 20, 5]
     assert sum(1 for e, p in client.calls if "ids" in p) == 3
     assert len(fetched_times(store, 39, 2026)) == 45
 
@@ -77,3 +81,33 @@ def test_fetch_raises_typed_quota_error(store):
     client = FakeClient([fixture_item(1)], quota=0)
     with pytest.raises(QuotaExhausted):
         fetch_handler({"fixture_ids": [1]}, client=client, store=store, now=NOW)
+
+
+def test_requests_are_grouped_into_chunks(store, monkeypatch):
+    monkeypatch.setenv("REQUESTS_PER_CHUNK", "4")
+    client = FakeClient([fixture_item(i, hours_ago=i) for i in range(1, 11)])
+    out = run_day(client, store, NOW)
+    assert [len(c["batches"]) for c in out["chunks"]] == [4, 4, 2]
+    assert len(fetched_times(store, 39, 2026)) == 10
+
+
+def test_nothing_to_do_gives_no_chunks(store):
+    client = FakeClient([fixture_item(1, status="NS", hours_ago=-5)])
+    assert run_day(client, store, NOW)["chunks"] == []
+
+
+def test_if_missing_refreshes_index_only_once(store):
+    client = FakeClient([fixture_item(1, hours_ago=24 * 300)])
+    first = run_day(client, store, NOW, refresh_index="if_missing")
+    second = run_day(client, store, NOW + timedelta(days=1), refresh_index="if_missing")
+    assert first["indexes_refreshed"] == 1 and second["indexes_refreshed"] == 0
+    assert sum(1 for e, p in client.calls if "league" in p) == 1
+
+
+def test_quota_running_out_mid_chunk_keeps_what_was_fetched(store):
+    client = FakeClient([fixture_item(i, hours_ago=i) for i in range(1, 6)], quota=100)
+    out = plan_handler({"season": 2026, "leagues": [39]}, client=client, store=store, now=NOW)
+    client.quota = 2  # someone else used the quota after planning
+    with pytest.raises(QuotaExhausted):
+        fetch_handler(out["chunks"][0], client=client, store=store, now=NOW)
+    assert len(fetched_times(store, 39, 2026)) == 2  # the two that fit are saved

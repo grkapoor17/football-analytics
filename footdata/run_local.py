@@ -37,7 +37,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--leagues", type=int, nargs="*")
     ap.add_argument("--teams", type=int, nargs="*")
     ap.add_argument("--max-fetch", type=int)
-    ap.add_argument("--no-refresh-index", action="store_true")
+    ap.add_argument("--refresh-index", choices=["true", "false", "if_missing"], default="true")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
 
@@ -45,7 +45,8 @@ def main(argv: list[str] | None = None) -> int:
     client = ApiFootballClient(_api_key())
     store = LocalStore(os.environ.get("RAW_DIR", ROOT / "data" / "raw"))
 
-    event = {"season": args.season, "refresh_index": not args.no_refresh_index}
+    refresh = {"true": True, "false": False, "if_missing": "if_missing"}[args.refresh_index]
+    event = {"season": args.season, "refresh_index": refresh}
     if args.leagues:
         event["leagues"] = args.leagues
     if args.teams:
@@ -56,22 +57,21 @@ def main(argv: list[str] | None = None) -> int:
         event["max_fetch"] = 0
 
     out = plan_handler(event, client=client, store=store)
-    summary = {k: v for k, v in out.items() if k != "batches"}
+    summary = {k: v for k, v in out.items() if k != "chunks"}
     print("plan:", json.dumps(summary))
 
     fetched = 0
-    for i, batch in enumerate(out["batches"], 1):
+    for i, chunk in enumerate(out["chunks"], 1):
         try:
-            res = fetch_handler(batch, client=client, store=store)
+            res = fetch_handler(chunk, client=client, store=store)
         except QuotaExhausted:
-            print(f"quota exhausted after {i - 1} batches; the rest is picked up next run")
+            print(f"quota exhausted in chunk {i}; the rest is picked up next run")
             break
         except PlanRestricted as e:
             print(f"plan restriction, stopping: {e}")
             return 2
         fetched += res["fetched"]
-        if i % 10 == 0 or i == len(out["batches"]):
-            print(f"  {i}/{len(out['batches'])} batches, {fetched} matches, quota left {res['quota_remaining']}")
+        print(f"  chunk {i}/{len(out['chunks'])}: {res['fetched']} matches, quota left {res['quota_remaining']}")
     print(f"done: {fetched} matches fetched, {out['deferred']} deferred to the next run")
     return 0
 
