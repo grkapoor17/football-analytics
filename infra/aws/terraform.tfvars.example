@@ -10,7 +10,7 @@ alert_email = "you@example.com"
 
 # On Pro, current season first, then backfill, and batch 20 matches per request:
 # ingest_jobs = [
-#   { season = 2026, refresh_index = true },
+#   { season = 2026, refresh_index = "true" },
 #   { season = 2025, refresh_index = "if_missing" },
 #   { season = 2024, refresh_index = "if_missing" },
 # ]
