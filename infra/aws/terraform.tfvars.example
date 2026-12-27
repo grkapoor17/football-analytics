@@ -1,0 +1,18 @@
+# Copy to terraform.tfvars (git-ignored).
+alert_email = "you@example.com"
+
+# Free plan (only 2022-2024 seasons). Highest priority first.
+# ingest_jobs = [
+#   { season = 2024, refresh_index = "if_missing" },
+#   { season = 2023, refresh_index = "if_missing" },
+#   { season = 2022, refresh_index = "if_missing" },
+# ]
+
+# On Pro, current season first, then backfill, and batch 20 matches per request:
+# ingest_jobs = [
+#   { season = 2026, refresh_index = true },
+#   { season = 2025, refresh_index = "if_missing" },
+#   { season = 2024, refresh_index = "if_missing" },
+# ]
+# api_batch_size     = 20
+# api_min_interval_s = 0.5

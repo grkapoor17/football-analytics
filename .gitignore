@@ -10,6 +10,15 @@ __pycache__
 .pytest_cache
 .DS_Store
 
-# orchestration (TypeScript)
-node_modules
-lib
+
+# terraform
+.terraform
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+backend.hcl
+crash.log
+# build output
+dist
+tfplan

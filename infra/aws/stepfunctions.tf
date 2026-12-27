@@ -1,0 +1,33 @@
+# The orchestrator. Standard workflow: ~10-20 state transitions per daily run,
+# well inside the 4,000/month free tier.
+
+resource "aws_iam_role" "sfn" {
+  name = "${local.name}-ingest-sfn"
+  assume_role_policy = jsonencode({
+    Version   = "2012-10-17"
+    Statement = [{ Effect = "Allow", Principal = { Service = "states.amazonaws.com" }, Action = "sts:AssumeRole" }]
+  })
+}
+
+resource "aws_iam_role_policy" "sfn" {
+  name = "invoke-ingest-lambdas"
+  role = aws_iam_role.sfn.id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = "lambda:InvokeFunction"
+      Resource = flatten([for f in aws_lambda_function.ingest : [f.arn, "${f.arn}:*"]])
+    }]
+  })
+}
+
+resource "aws_sfn_state_machine" "ingest" {
+  name     = "${local.name}-ingest"
+  role_arn = aws_iam_role.sfn.arn
+  type     = "STANDARD"
+  definition = templatefile("${path.module}/ingest.asl.json", {
+    plan_function_arn  = aws_lambda_function.ingest["plan"].arn
+    fetch_function_arn = aws_lambda_function.ingest["fetch"].arn
+  })
+}
