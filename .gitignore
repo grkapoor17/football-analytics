@@ -25,3 +25,9 @@ tfplan
 
 # Databricks bundle local state
 .databricks/
+
+# leaderboard site
+web/node_modules
+web/node_modules.nosync/
+web/dist/
+web/public/data/

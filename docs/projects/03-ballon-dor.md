@@ -233,8 +233,23 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
 8. ✅ Projected-vote model and leave-one-season-out backtest (`ballon_dor/projected_vote.py`, `databricks/sql/06_projected_vote.sql`)
    + ✅ International tournaments (World Cup / Euros / Copa America 2016-2026) as projected-vote features (`gold.player_tournament`)
 9. ⬜ Explanations with the number-checking guardrail
-10. ⬜ Vue 3 leaderboard on S3 + CloudFront (model vs. projected jury vs. fans, rank-over-time chart)
+10. 🟡 Vue 3 leaderboard on S3 + CloudFront (model vs. projected jury vs. fans, rank-over-time chart): built (`web/`, `footdata/publish.py`, `infra/aws/site.tf`); fans column waits for milestone 11
 11. ⬜ Fan votes: Express on Lambda + MongoDB Atlas, CDC into Databricks, MongoDB ↔ Delta count check
+
+### Leaderboard v1 as built (2026-12-28)
+
+- **Serving tables** (`databricks/sql/07_leaderboard.sql`, task `leaderboard`): `gold.leaderboard`, per season the top 50 of
+  either ranking plus the real top 30, both ranks and the gap side by side; `gold.leaderboard_outside`, real top-30 players the
+  model can't rank. `gold.projected_vote_daily` snapshots the live projected vote next to `gold.model_ranking_daily`.
+- **Publish:** state-machine step `PublishLeaderboard` after a successful job → Lambda `football-publish` → `data/index.json`,
+  `data/season-YYYY.json` (one per season, 2015-16 on), `data/history.json` (live season, daily ranks) in the site bucket,
+  5-minute cache. All shaping is SQL; the Lambda only groups rows into files.
+- **Site** (`web/`, Vue 3 + TS + Vite): season picker, model / projected toggle, one table with the other ranking's rank and
+  the gap, the model score as a five-part bar, projected share of jury points, the real rank for past seasons; a row opens the
+  breakdown, the facts and the rank-over-time chart. Links: `?season=&rank=projected&player=`. Past seasons' projections are
+  in-sample (the final fit has seen them); the page says so and points to the backtest.
+- **Hosting:** private S3 bucket + CloudFront (origin access control, default `*.cloudfront.net` domain, PriceClass_100).
+  `scripts/deploy_site.sh` uploads the build; it never touches `data/`.
 
 ## Open questions
 
