@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { History, Player } from '../types'
-import { PARTS, ROLE_NAMES, ordinal, partPoints, pct, stageName } from '../format'
+import { PARTS, ROLE_NAMES, ROLE_PLURAL, ordinal, partPoints, pct, stageName } from '../format'
 import RankChart from './RankChart.vue'
 import PlayerPhoto from './PlayerPhoto.vue'
 
@@ -20,6 +20,18 @@ const honours = computed(() => {
       `, ${p.intl_goals ?? 0} goals + ${p.intl_assists ?? 0} assists`)
   }
   return out
+})
+const tiles = computed(() => {
+  const p = props.player
+  const t = [
+    { label: 'Goals', value: String(p.goals) },
+    { label: 'Assists', value: String(p.assists) },
+    { label: 'Minutes', value: p.minutes.toLocaleString('en-GB'), sub: `${p.apps} apps` },
+  ]
+  if (p.rating) t.push({ label: 'Avg rating', value: p.rating.toFixed(2) })
+  if (p.winning_goals || p.equalisers) t.push({ label: 'Decisive goals', value: String(p.winning_goals + p.equalisers), sub: `${p.winning_goals} winners · ${p.equalisers} equalisers` })
+  if (p.shootout_stops) t.push({ label: 'Shootout saves', value: String(p.shootout_stops) })
+  return t
 })
 const line = computed(() => props.history?.players[String(props.player.player_id)] ?? null)
 </script>
@@ -55,25 +67,23 @@ const line = computed(() => props.history?.players[String(props.player.player_id
         </tbody>
       </table>
       <p class="muted small">
-        Performance parts are percentiles among {{ ROLE_NAMES[player.role].toLowerCase() }}s with 900+ minutes.
+        Performance parts are percentiles among {{ ROLE_PLURAL[player.role] }} with 900+ minutes.
         Season performance is scaled by availability.
       </p>
     </div>
 
     <div class="col">
       <h3>Season</h3>
-      <dl>
-        <div><dt>Minutes</dt><dd class="num">{{ player.minutes.toLocaleString('en-GB') }} in {{ player.apps }} apps</dd></div>
-        <div><dt>Goals + assists</dt><dd class="num">{{ player.goals }} + {{ player.assists }}</dd></div>
-        <div v-if="player.winning_goals || player.equalisers">
-          <dt>Decisive goals</dt><dd class="num">{{ player.winning_goals }} winners, {{ player.equalisers }} equalisers</dd>
+      <dl class="tiles">
+        <div v-for="t in tiles" :key="t.label" class="tile">
+          <dt>{{ t.label }}</dt>
+          <dd class="num">{{ t.value }}</dd>
+          <dd v-if="t.sub" class="sub muted">{{ t.sub }}</dd>
         </div>
-        <div v-if="player.shootout_stops"><dt>Shootout saves</dt><dd class="num">{{ player.shootout_stops }}</dd></div>
-        <div v-if="player.rating"><dt>Average rating</dt><dd class="num">{{ player.rating.toFixed(2) }}</dd></div>
-        <div><dt>Projected vote</dt><dd>{{ ordinal(player.projected_rank) }}, {{ pct(player.projected_share, 1) }} of jury points</dd></div>
-        <div v-if="player.real_rank"><dt>Real result</dt><dd>{{ ordinal(player.real_rank) }}, {{ pct(player.real_points_share ?? 0, 1) }} of points</dd></div>
       </dl>
-      <ul v-if="honours.length" class="honours">
+      <ul class="facts">
+        <li>Projected vote {{ ordinal(player.projected_rank) }}: {{ pct(player.projected_share, 1) }} of jury points</li>
+        <li v-if="player.real_rank">Real result {{ ordinal(player.real_rank) }}: {{ pct(player.real_points_share ?? 0, 1) }} of points</li>
         <li v-for="h in honours" :key="h">{{ h }}</li>
       </ul>
     </div>
@@ -102,10 +112,12 @@ h3 { font-size: 13px; font-weight: 600; margin: 8px 0; color: var(--ink-2); }
 .r { text-align: right !important; width: 64px; }
 .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
 .small { font-size: 12px; margin: 8px 0 0; }
-dl { margin: 0; font-size: 14px; }
-dl div { display: flex; gap: 12px; padding: 3px 0; }
-dt { color: var(--ink-3); width: 128px; flex: none; }
-dd { margin: 0; }
-.honours { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
+.tiles { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.tile dt { order: 1; font-size: 12px; color: var(--ink-3); }
+.tile dd { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.15; }
+.tile .sub { order: 2; font-size: 11px; font-weight: 400; line-height: 1.3; }
+.facts { margin: 12px 0 0; padding-left: 18px; font-size: 14px; }
+.facts li { margin: 2px 0; }
 @media (max-width: 720px) { .detail { grid-template-columns: 1fr; } }
 </style>

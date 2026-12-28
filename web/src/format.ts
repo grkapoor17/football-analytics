@@ -18,6 +18,15 @@ export const ROLE_NAMES: Record<Player['role'], string> = {
   GK: 'Goalkeeper', CB: 'Centre-back', FB: 'Full-back', 'DM/CM': 'Midfielder', 'AM/W': 'Winger / No. 10', ST: 'Striker',
 }
 
+// for "percentiles among …" and similar
+export const ROLE_PLURAL: Record<Player['role'], string> = {
+  GK: 'goalkeepers', CB: 'centre-backs', FB: 'full-backs', 'DM/CM': 'midfielders', 'AM/W': 'wingers and No. 10s', ST: 'strikers',
+}
+
+export function photoUrl(id: number): string {
+  return `${import.meta.env.BASE_URL}img/players/${id}.png`
+}
+
 export function stageName(stage: number | null, competition: 'ucl' | 'intl'): string | null {
   if (stage == null || stage === 0) return null
   if (stage >= 1) return 'won'
