@@ -67,6 +67,35 @@ Position stat sets (first version, to be tuned):
 This is hard to measure, so it only ever **subtracts** points: straight red cards, suspensions, violent conduct.
 Clean players score full marks.
 
+### v1 as built (2026-12-28)
+
+What the data allows, versus the plan above:
+
+| Plan | v1 |
+|---|---|
+| Position groups GK, CB, FB, DM/CM, AM/W, ST | From each lineup's formation + grid slot, when the lineup is consistent with the API's G/D/M/F letters; otherwise the letter (D → CB, M → DM/CM, F → ST). Season role = minutes-weighted, grid roles counted 4× the letter. |
+| Per-90 stat sets with xG, xA, progressive actions | No player xG/xA/progressive data. ST: npG, assists, shots on target, key passes, dribbles, rating. AM/W: + fouls drawn. DM/CM: key passes, passes, accurate passes, tackles + interceptions, duels won, assists, npG, rating. FB: tkl+int, duels, key passes, assists, dribbles, dribbled past (−), rating. CB: tkl+int, blocks, duels, accurate passes, dribbled past (−), team conceded (−), rating. GK: goals prevented (2024-25 on), saves, conceded (−), clean-sheet rate, penalties saved, rating. Pool: ≥ 900 minutes. |
+| Availability | Minutes ÷ 90% of the team's matches (a mid-season mover: his teams' matches between his first and last appearance). |
+| Big matches vs top-quartile Elo | Opponent in the top quarter of its league table, or Champions League knockouts weighted by round (R16 1.1, QF 1.3, SF 1.6, final 2.0). ≥ 180 weighted minutes to qualify, scaled up to 540. |
+| Decisive moments | Winning goals (the goal that made it one more than the loser's total) 1.0, equalisers that earned a draw 0.6; ×1.5 from the 80th minute, ×2 in UCL knockouts, ×3 in the final; assists half. Keepers: penalties saved + missed shootout kicks they faced (0.5 × stage). |
+| Honours, progress, Elo rise | League title (0.6) + Champions League (1.0), UCL stage reached, team PPG percentile; weighted by the player's minutes at each club and his availability (70%), plus his share of team output (30%: goals + assists, or defensive actions for CB/FB/GK). No cups, no internationals. |
+| Fair play | 1 − 0.3 per straight red − 0.1 per second yellow. |
+
+**Backtest (sanity check, not a tuning target):** every winner 2022–2026 is in the model's top 5.
+
+| Award | Winner (model rank) | Real top 5 in model top 10 | Real top 10 in model top 20 | Real top 30 in model top 50 |
+|---|---|---|---|---|
+| 2022 | Benzema (4) | 3 | 8 | 23 |
+| 2023 | Messi (4) | 5 | 7 | 21 |
+| 2024 | Rodri (5) | 3 | 6 | 21 |
+| 2025 | Dembélé (4) | 4 | 8 | 24 |
+| 2026 | Kane (2) | 3 | 7 | 17 |
+
+Where it disagrees, it's usually something the data can't see: Rodri 4th in 2026 (941st here) after 1,860 club minutes in 2025-26, so presumably the World Cup; Carvajal 4th in 2024 (29th), probably on Euro 2024, which isn't in the data.
+147 of 150 real top-30 rows link to an API id (`reference/ballon_dor_player_ids.csv`); the other 3 play outside Europe.
+
+**Known v1 limits:** pre-2022 grids are often in list order, so some attackers get the wrong attacking role (Benzema AM/W in 2021-22); mid-season the honours part barely separates players (no titles yet, every UCL side in the league stage), so the live ranking is noisier until spring; no cups or internationals.
+
 ## Projected vote: learned from past voting
 
 - Training rows: every player in the top 30 for each award from 2022 to 2026, plus a sample of strong players who weren't nominated (all with a share of 0).
@@ -151,7 +180,7 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
 4. ✅ Per-match ingest (fixture players, statistics, events, lineups) as Lambda handlers, with an S3-backed cache; tested locally on the free plan with a few 2024-25 matches
 5. ✅ Terraform: S3, Lambdas, Step Functions (daily + backfill), EventBridge Scheduler, SSM, SNS, budget
 6. ✅ Databricks Free Edition: Unity Catalog, volume, bronze → silver MERGE + DQ as job `football_daily`, started by Step Functions (bundle in `databricks/`)
-7. 🟡 Gold: ✅ player_match / team_match / referee_match; ⬜ position groups and percentiles; model ranking v1; daily snapshots
+7. ✅ Gold: player_match / team_match / referee_match; position groups and percentiles; model ranking v1; daily snapshots (`databricks/sql/05_ballon_dor.sql`)
 8. ⬜ Projected-vote model and leave-one-season-out backtest
 9. ⬜ Explanations with the number-checking guardrail
 10. ⬜ Vue 3 leaderboard on S3 + CloudFront (model vs. projected jury vs. fans, rank-over-time chart)
@@ -206,3 +235,9 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
   (e.g. Lazio v Genoa 2020, Radu at 40' and 41'), 75 where a scorer is missing from the player stats.
   The DQ gate WARNs up to 1% and FAILs above (the wrong-team bug broke ~10%).
 - Sanity check, 2025-26 league goals: Kane 36 (Bayern), Haaland 27, Mbappé 25.
+
+**2026-12-28: lineup grids before 2022-23 are unreliable**
+- 30–60% of 2016-17 to 2021-22 lineups have grid slots that contradict the API's own position letters (slots filled in list order: Son as a Tottenham wing-back and Dier in midfield in 2021-22; Lewandowski in Bayern's No. 10 row). From 2022-23 it's 1–2%. 2015-16 has no grids.
+- The role step only trusts a lineup's grid when keeper, back line and front line agree with the letters; about 20–49% of pre-2022 player-matches get a grid role, about 70% from 2022-23.
+- Ligue 1 2025-26 had one awarded match (Nantes v Toulouse, AWD) with no match detail; "season complete" now means every fixture is in a final state (FT/AET/PEN/AWD/WO/CANC/ABD), not every team having played every match.
+- Bounou is "Bono" in the API (manual override in `ballon_dor/match_players.py`).
