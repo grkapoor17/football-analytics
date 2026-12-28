@@ -6,9 +6,13 @@ Terraform is at `~/.local/bin/terraform` (or on PATH as `terraform`).
 
 ```
 bootstrap/   S3 bucket for Terraform state (local state, run once)
-aws/         raw bucket, API key parameter, plan/fetch Lambdas, Step Functions,
-             daily schedule, failure alerts
+aws/         raw bucket, API key + Databricks token parameters, plan/fetch/sync
+             Lambdas, Step Functions, daily schedule, failure alerts
 ```
+
+Daily run (00:30 UTC): for each season, plan → fetch new or settled matches into S3;
+then **sync** pushes every new S3 object into the Databricks volume
+`/Volumes/football/bronze/raw` as a few gzipped NDJSON files.
 
 ## First-time setup
 
@@ -31,13 +35,20 @@ terraform -chdir=infra/aws apply
 aws ssm put-parameter --profile football --name /football-analytics/api-football-key \
   --type SecureString --overwrite --value "$(grep '^API_FOOTBALL_KEY=' .env | cut -d= -f2-)"
 
-# 5. click the confirmation link AWS emails to alert_email
+# 5. Databricks token: workspace → profile icon → Settings → Developer → Access tokens
+#    → Generate new token (comment football-sync, long lifetime). Paste it at the silent
+#    prompt; it never lands in shell history. Prints the new parameter version.
+read -rs DBX_TOKEN && aws ssm put-parameter --profile football \
+  --name /football-analytics/databricks-token --type SecureString --overwrite \
+  --value "$DBX_TOKEN" --query Version --output text; unset DBX_TOKEN
 
-# 6. optional: upload matches already fetched locally, so they aren't fetched again
+# 6. click the confirmation link AWS emails to alert_email
+
+# 7. optional: upload matches already fetched locally, so they aren't fetched again
 aws s3 sync --profile football data/raw/api-football \
   "s3://$(terraform -chdir=infra/aws output -raw raw_bucket)/raw/api-football"
 
-# 7. run once by hand instead of waiting for 00:30 UTC
+# 8. run once by hand instead of waiting for 00:30 UTC
 eval "$(terraform -chdir=infra/aws output -raw run_now)"
 ```
 
@@ -48,6 +59,11 @@ eval "$(terraform -chdir=infra/aws output -raw run_now)"
 - **Switching to API-Football Pro:** in `terraform.tfvars`, put the current season first,
   set `api_batch_size = 20`, lower `api_min_interval_s`, then apply.
 - **Pause the daily run:** `schedule_enabled = false`, then apply.
+- **Databricks token expired or revoked:** the run fails at Sync within seconds with
+  `DatabricksAuthError` (never retried). Generate a new token and repeat setup step 5;
+  the next run picks it up. Nothing is lost: the sync cursor only moves after a
+  successful upload, so the next run sends everything it missed.
+- **Re-send everything to Databricks:** delete `s3://<raw bucket>/state/sync_watermark.json`.
 
 ## Cost
 

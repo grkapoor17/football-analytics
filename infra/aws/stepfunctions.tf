@@ -17,7 +17,7 @@ resource "aws_iam_role_policy" "sfn" {
     Statement = [{
       Effect   = "Allow"
       Action   = "lambda:InvokeFunction"
-      Resource = flatten([for f in aws_lambda_function.ingest : [f.arn, "${f.arn}:*"]])
+      Resource = flatten([for f in concat(values(aws_lambda_function.ingest), [aws_lambda_function.sync]) : [f.arn, "${f.arn}:*"]])
     }]
   })
 }
@@ -29,5 +29,6 @@ resource "aws_sfn_state_machine" "ingest" {
   definition = templatefile("${path.module}/ingest.asl.json", {
     plan_function_arn  = aws_lambda_function.ingest["plan"].arn
     fetch_function_arn = aws_lambda_function.ingest["fetch"].arn
+    sync_function_arn  = aws_lambda_function.sync.arn
   })
 }
