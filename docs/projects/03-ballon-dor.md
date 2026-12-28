@@ -104,6 +104,44 @@ Where it disagrees, it's usually something the data can't see: Rodri 4th in 2026
   With about 150 to 300 rows, the weights *are* the finding ("voters reward a Champions League title as much as X goals").
 - Evaluation: **leave one season out**. Train on four awards, predict the fifth. Measure: was the winner ranked 1st? Was the winner in the top 3? How many of the real top 5 are in our top 10? Rank correlation over the real top 10.
 
+### v1 as built (2026-12-28)
+
+- **Features** (`gold.vote_features`, one row per player-season in the model pool): the five model parts; goals and assists
+  (scaled to a full season while the season is running); goals and goal contributions in Champions League knockouts;
+  won the Champions League / league; Champions League stage reached; attacker / defender / keeper flags; club prestige
+  (share of the previous 5 seasons the club reached the Champions League knockouts). No international tournaments (not in the data).
+- **Training:** per award, the real top 30 that are in the pool plus the model's top 100 who weren't nominated (share 0).
+  Target sqrt(points share). Ridge, standardised features, strength picked by inner leave-one-season-out.
+- **Fitted offline, scored daily:** the weights go to `reference/projected_vote_weights.csv`, uploaded to the reference
+  volume; task `projected_vote` applies them to every season as a weighted sum. Refit once a year after the award:
+  add the new top 30 to `reference/ballon_dor_men.csv`, rerun `match_players` and `projected_vote --upload`.
+
+**Backtest (leave one award out; the held-out season's whole pool is ranked, as live):**
+
+| Award | Winner | Projected rank | Model rank | Real top 5 in top 10 (proj / model) | Spearman, real top 10 (proj / model) |
+|---|---|---|---|---|---|
+| 2022 | Benzema | **1** | 4 | 4 / 3 | 0.47 / −0.04 |
+| 2023 | Messi | 18 | 4 | 4 / 5 | 0.30 / 0.79 |
+| 2024 | Rodri | 12 | 5 | 3 / 3 | 0.10 / 0.41 |
+| 2025 | Dembélé | 2 | 4 | 3 / 4 | 0.36 / 0.73 |
+| 2026 | Kane | **1** | 2 | 3 / 3 | 0.33 / 0.32 |
+| **Total** | | **2/5 first, 3/5 top 3** | 0/5 first, 1/5 top 3 | 17 / 18 of 25 | 0.31 / 0.44 |
+
+The projected vote picks the winner more often; the model ranking orders the rest of the top 10 better. The two big misses are
+tournament years: Messi (2022 World Cup) and Rodri (Euro 2024). Without international data the vote model learns "goals", and the
+jury in those years voted on something it can't see. A pairwise logistic ranking (the spec's other option) was tried under the same
+protocol and did worse (12–13 of 25 real top-5 in its top 10, winners Messi/Rodri 30th–58th), so ridge stays.
+
+**What the jury rewards** (final fit, weight per standard deviation of the feature, in sqrt(points share)): goals +0.039 ≫
+Champions League winner +0.017 ≈ UCL knockout goals +0.013 ≈ UCL knockout goal contributions +0.013 > league title +0.009 >
+the model's season performance +0.008 ≈ assists +0.008. Being an attacker is −0.015 *once goals are counted*: the jury rewards the
+goals, not the position. With 5 awards these are rough.
+
+**Next improvement:** international tournaments. API-Football lists the World Cup, Euros and Copa América; about 250 matches
+(2022 World Cup 64, Euro 2024 51, Copa América 2024 32, 2026 World Cup 104) is about 20 requests with `ids=` (player-stat
+coverage for these competitions not checked yet). That gives the "major international trophy"
+feature from the plan and should fix the Messi / Rodri misses.
+
 ## Explanations
 
 - Each player gets a structured JSON payload: their pillar scores, the 3 parts of their score that help most and the 3 that hurt most, key facts (for example "4 goals in 3 Champions League knockout matches against top-10 Elo teams"), and the trophies they've won.
@@ -181,7 +219,7 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
 5. ✅ Terraform: S3, Lambdas, Step Functions (daily + backfill), EventBridge Scheduler, SSM, SNS, budget
 6. ✅ Databricks Free Edition: Unity Catalog, volume, bronze → silver MERGE + DQ as job `football_daily`, started by Step Functions (bundle in `databricks/`)
 7. ✅ Gold: player_match / team_match / referee_match; position groups and percentiles; model ranking v1; daily snapshots (`databricks/sql/05_ballon_dor.sql`)
-8. ⬜ Projected-vote model and leave-one-season-out backtest
+8. ✅ Projected-vote model and leave-one-season-out backtest (`ballon_dor/projected_vote.py`, `databricks/sql/06_projected_vote.sql`)
 9. ⬜ Explanations with the number-checking guardrail
 10. ⬜ Vue 3 leaderboard on S3 + CloudFront (model vs. projected jury vs. fans, rank-over-time chart)
 11. ⬜ Fan votes: Express on Lambda + MongoDB Atlas, CDC into Databricks, MongoDB ↔ Delta count check
