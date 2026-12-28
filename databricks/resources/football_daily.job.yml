@@ -41,3 +41,9 @@ resources:
             warehouse_id: ${var.warehouse_id}
             file:
               path: ../sql/05_ballon_dor.sql
+        - task_key: projected_vote
+          depends_on: [{ task_key: ballon_dor }]
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../sql/06_projected_vote.sql

@@ -14,7 +14,7 @@ orchestrated with EventBridge Scheduler + Step Functions + Lambda. Architecture:
 ```bash
 ~/.pyenv/versions/3.11.9/bin/python -m venv .venv.nosync && ln -s .venv.nosync .venv
 mkdir data.nosync && ln -s data.nosync data          # Desktop is iCloud-synced; *.nosync is skipped
-.venv/bin/pip install duckdb pandas requests boto3 pytest "moto[s3,ssm]"
+.venv/bin/pip install duckdb pandas requests boto3 pytest "moto[s3,ssm]" databricks-sdk
 cp .env.example .env                                   # add API_FOOTBALL_KEY
 ```
 

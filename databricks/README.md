@@ -11,10 +11,13 @@ sql/03_dq.sql       checks → silver.dq_results; raises (stops the job) if any 
 sql/04_gold.sql     gold.team_match, gold.player_match, gold.referee_match
 sql/05_ballon_dor.sql  roles, team seasons, player seasons, gold.model_ranking (+ daily
                     snapshot), backtest against the real votes
+sql/06_projected_vote.sql  gold.vote_features, gold.projected_vote (weights from
+                    reference/projected_vote_weights.csv, fitted by ballon_dor/projected_vote.py)
 ```
 
-**Reference data:** `reference/ballon_dor_player_ids.csv` (real top 30 per award linked to
-API ids) is read from the `football.bronze.reference` volume. After changing it:
+**Reference data** in the `football.bronze.reference` volume: `ballon_dor_player_ids.csv`
+(real top 30 per award linked to API ids) and `projected_vote_weights.csv` (refit with
+`.venv/bin/python -m ballon_dor.projected_vote --upload`, which uploads it). After changing the ids:
 
 ```bash
 .venv/bin/python -m ballon_dor.match_players <pool.json>   # pool = export of gold.player_season

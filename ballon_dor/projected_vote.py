@@ -1,0 +1,257 @@
+"""Fit the projected-vote model on past Ballon d'Or results, test it leaving one award out.
+
+    python -m ballon_dor.projected_vote            # fit, print the backtest, write the weights
+    python -m ballon_dor.projected_vote --upload   # ...and upload them for the Databricks job
+
+Reads gold.vote_features and silver.ballon_dor_results from Databricks (CLI profile
+`football`). Writes reference/projected_vote_weights.csv (the job applies it in
+sql/06_projected_vote.sql) and reference/projected_vote_backtest.csv.
+
+Model: ridge regression on sqrt(points share), standardised features. Training rows per
+award: the real top 30 (those in the model pool) plus the model's top 100 who weren't
+nominated (share 0). sqrt squashes the winner's outsized share so the fit isn't only
+about first place. With ~500 rows and 16 features the weights are readable, which is
+the point: they say what the jury rewards.
+
+Evaluation: leave one season out. For each award, the ridge strength is picked by an
+inner leave-one-season-out on the other four (so the held-out award never chooses its
+own alpha), the model is fitted on those four, and the held-out season's WHOLE pool is
+ranked, as it would be live. Compared against the model ranking (milestone 7).
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+WEIGHTS = ROOT / "reference" / "projected_vote_weights.csv"
+BACKTEST = ROOT / "reference" / "projected_vote_backtest.csv"
+VOLUME = "/Volumes/football/bronze/reference/projected_vote_weights.csv"
+
+FEATURES = [
+    "season_performance", "big_match", "decisive_moments", "team_honours", "fair_play",
+    "goals", "assists", "ucl_ko_contrib", "ucl_goals", "won_ucl", "won_league", "ucl_stage",
+    "is_attacker", "is_defender", "is_keeper", "club_prestige",
+]
+TRAIN_SEASONS = [2021, 2022, 2023, 2024, 2025]  # awards 2022-2026
+NEGATIVES_FROM_MODEL_TOP = 100
+ALPHAS = [0.3, 1, 3, 10, 30, 100, 300]
+
+
+# --- pure numerics -------------------------------------------------------------------------
+
+def standardise(X: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    mean = X.mean(axis=0)
+    std = X.std(axis=0)
+    std[std == 0] = 1.0
+    return mean, std
+
+
+def ridge_fit(X: np.ndarray, y: np.ndarray, alpha: float) -> tuple[np.ndarray, float, np.ndarray, np.ndarray]:
+    """Weights on standardised X, intercept = mean(y) (not penalised)."""
+    mean, std = standardise(X)
+    Z = (X - mean) / std
+    b0 = float(y.mean())
+    w = np.linalg.solve(Z.T @ Z + alpha * np.eye(Z.shape[1]), Z.T @ (y - b0))
+    return w, b0, mean, std
+
+
+def ridge_predict(X: np.ndarray, w: np.ndarray, b0: float, mean: np.ndarray, std: np.ndarray) -> np.ndarray:
+    return b0 + ((X - mean) / std) @ w
+
+
+def ranks(scores: np.ndarray) -> np.ndarray:
+    """1 = highest score; ties share the best rank (like SQL rank())."""
+    order = -scores
+    return np.array([1 + int((order < o).sum()) for o in order])
+
+
+def spearman(a: np.ndarray, b: np.ndarray) -> float:
+    if len(a) < 3:
+        return float("nan")
+    ra = np.argsort(np.argsort(a)).astype(float)
+    rb = np.argsort(np.argsort(b)).astype(float)
+    return float(np.corrcoef(ra, rb)[0, 1])
+
+
+@dataclass
+class SeasonResult:
+    award_year: int
+    winner: str
+    winner_rank: int | None          # predicted rank of the real winner (None = not in pool)
+    top5_in_top10: int
+    top10_in_top20: int
+    spearman_top10: float           # real rank vs predicted rank, real top 10 in the pool
+    alpha: float | None = None
+
+
+def evaluate(award_year: int, pool_names: list[str], pool_ids: np.ndarray, pred_rank: np.ndarray,
+             truth: list[dict]) -> SeasonResult:
+    """truth: real top 30 rows for this award with player_id (or None) and real_rank."""
+    rank_of = dict(zip(pool_ids.tolist(), pred_rank.tolist()))
+    winner = next(t for t in truth if t["real_rank"] == 1)
+    got = [(t["real_rank"], rank_of.get(t["player_id"])) for t in truth]
+    top10 = [(r, p) for r, p in got if r <= 10 and p is not None]
+    return SeasonResult(
+        award_year=award_year,
+        winner=winner["player"],
+        winner_rank=rank_of.get(winner["player_id"]),
+        top5_in_top10=sum(1 for r, p in got if r <= 5 and p is not None and p <= 10),
+        top10_in_top20=sum(1 for r, p in got if r <= 10 and p is not None and p <= 20),
+        spearman_top10=spearman(np.array([r for r, _ in top10]), np.array([p for _, p in top10])),
+    )
+
+
+# --- data -----------------------------------------------------------------------------------
+
+def query(sql: str) -> list[dict]:
+    from databricks.sdk import WorkspaceClient
+
+    w = WorkspaceClient(profile="football")
+    wh = next(iter(w.warehouses.list())).id
+    r = w.statement_execution.execute_statement(statement=sql, warehouse_id=wh, wait_timeout="50s")
+    while r.status.state.value in ("PENDING", "RUNNING"):
+        r = w.statement_execution.get_statement(r.statement_id)
+    if r.status.state.value != "SUCCEEDED":
+        raise RuntimeError(f"query failed: {r.status.error}")
+    cols = [c.name for c in r.manifest.schema.columns]
+    rows = list(r.result.data_array or [])
+    chunk = r.result
+    while chunk.next_chunk_index is not None:
+        chunk = w.statement_execution.get_statement_result_chunk_n(r.statement_id, chunk.next_chunk_index)
+        rows += chunk.data_array or []
+    return [dict(zip(cols, row)) for row in rows]
+
+
+@dataclass
+class Data:
+    features: dict[int, dict]   # season -> {"ids", "names", "model_rank", "X"}
+    truth: dict[int, list[dict]]  # season -> real top 30 rows
+
+
+def load() -> Data:
+    seasons = ", ".join(str(s) for s in TRAIN_SEASONS)
+    f_rows = query(f"SELECT * FROM football.gold.vote_features WHERE season IN ({seasons})")
+    t_rows = query(f"SELECT season, real_rank, player, player_id, points_share FROM football.silver.ballon_dor_results WHERE season IN ({seasons})")
+    features = {}
+    for s in TRAIN_SEASONS:
+        rows = [r for r in f_rows if int(r["season"]) == s]
+        features[s] = {
+            "ids": np.array([int(r["player_id"]) for r in rows]),
+            "names": [r["player"] for r in rows],
+            "model_rank": np.array([int(r["model_rank"]) for r in rows]),
+            "X": np.array([[float(r[f]) for f in FEATURES] for r in rows]),
+        }
+    truth = {s: [] for s in TRAIN_SEASONS}
+    for r in t_rows:
+        truth[int(r["season"])].append({
+            "real_rank": int(r["real_rank"]), "player": r["player"],
+            "player_id": int(r["player_id"]) if r["player_id"] else None,
+            "share": float(r["points_share"]),
+        })
+    return Data(features, truth)
+
+
+def training_rows(data: Data, seasons: list[int]) -> tuple[np.ndarray, np.ndarray]:
+    Xs, ys = [], []
+    for s in seasons:
+        f = data.features[s]
+        share = {t["player_id"]: t["share"] for t in data.truth[s] if t["player_id"] is not None}
+        keep = np.array([pid in share or mr <= NEGATIVES_FROM_MODEL_TOP for pid, mr in zip(f["ids"], f["model_rank"])])
+        Xs.append(f["X"][keep])
+        ys.append(np.sqrt([share.get(pid, 0.0) for pid in f["ids"][keep]]))
+    return np.vstack(Xs), np.concatenate(ys)
+
+
+def pick_alpha(data: Data, seasons: list[int]) -> float:
+    """Inner leave-one-season-out on training rows: lowest squared error."""
+    best, best_err = ALPHAS[0], float("inf")
+    for a in ALPHAS:
+        err = 0.0
+        for held in seasons:
+            Xtr, ytr = training_rows(data, [s for s in seasons if s != held])
+            Xte, yte = training_rows(data, [held])
+            w, b0, m, sd = ridge_fit(Xtr, ytr, a)
+            err += float(((ridge_predict(Xte, w, b0, m, sd) - yte) ** 2).sum())
+        if err < best_err:
+            best, best_err = a, err
+    return best
+
+
+def backtest(data: Data) -> tuple[list[SeasonResult], list[SeasonResult]]:
+    projected, baseline = [], []
+    for held in TRAIN_SEASONS:
+        train = [s for s in TRAIN_SEASONS if s != held]
+        alpha = pick_alpha(data, train)
+        w, b0, m, sd = ridge_fit(*training_rows(data, train), alpha)
+        f = data.features[held]
+        res = evaluate(held + 1, f["names"], f["ids"], ranks(ridge_predict(f["X"], w, b0, m, sd)), data.truth[held])
+        res.alpha = alpha
+        projected.append(res)
+        baseline.append(evaluate(held + 1, f["names"], f["ids"], f["model_rank"], data.truth[held]))
+    return projected, baseline
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--upload", action="store_true", help="upload the weights to the Databricks reference volume")
+    args = ap.parse_args()
+
+    data = load()
+    projected, baseline = backtest(data)
+    print(f"{'award':>5}  {'winner':22s} {'proj #':>6} {'model #':>7}  {'top5 in 10':>10}  {'top10 in 20':>11}  {'spearman10':>10}  alpha")
+    for p, b in zip(projected, baseline):
+        print(f"{p.award_year:>5}  {p.winner:22s} {str(p.winner_rank):>6} {str(b.winner_rank):>7}  "
+              f"{p.top5_in_top10:>4} vs {b.top5_in_top10:<3}  {p.top10_in_top20:>5} vs {b.top10_in_top20:<3}  "
+              f"{p.spearman_top10:>4.2f} vs {b.spearman_top10:<4.2f}  {p.alpha:g}")
+
+    def summary(rs):
+        return (sum(r.winner_rank == 1 for r in rs), sum((r.winner_rank or 999) <= 3 for r in rs),
+                sum(r.top5_in_top10 for r in rs), sum(r.top10_in_top20 for r in rs),
+                float(np.nanmean([r.spearman_top10 for r in rs])))
+    for label, rs in (("projected vote", projected), ("model ranking", baseline)):
+        w1, w3, t5, t10, sp = summary(rs)
+        print(f"{label:15s} winner #1: {w1}/5, winner top 3: {w3}/5, real top 5 in top 10: {t5}/25, "
+              f"real top 10 in top 20: {t10}/50, mean spearman (top 10): {sp:.2f}")
+
+    with open(BACKTEST, "w", newline="") as fh:
+        wr = csv.writer(fh)
+        wr.writerow(["award_year", "ranking", "winner", "winner_rank", "real_top5_in_top10", "real_top10_in_top20", "spearman_top10", "alpha"])
+        for label, rs in (("projected_vote", projected), ("model_ranking", baseline)):
+            for r in rs:
+                wr.writerow([r.award_year, label, r.winner, r.winner_rank, r.top5_in_top10, r.top10_in_top20,
+                             round(r.spearman_top10, 3), r.alpha if r.alpha is not None else ""])
+
+    # final fit on every award
+    alpha = pick_alpha(data, TRAIN_SEASONS)
+    w, b0, m, sd = ridge_fit(*training_rows(data, TRAIN_SEASONS), alpha)
+    trained_on = f"awards {TRAIN_SEASONS[0] + 1}-{TRAIN_SEASONS[-1] + 1}"
+    fitted_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open(WEIGHTS, "w", newline="") as fh:
+        wr = csv.writer(fh)
+        wr.writerow(["feature", "mean", "std", "weight", "alpha", "trained_on", "fitted_at"])
+        wr.writerow(["(intercept)", 0, 1, round(b0, 6), alpha, trained_on, fitted_at])
+        for name, mu, s_, wt in zip(FEATURES, m, sd, w):
+            wr.writerow([name, round(float(mu), 6), round(float(s_), 6), round(float(wt), 6), alpha, trained_on, fitted_at])
+    print(f"\nweights (alpha={alpha:g}, per 1 std of the feature, in sqrt(points share)):")
+    for name, wt in sorted(zip(FEATURES, w), key=lambda t: -abs(t[1])):
+        print(f"  {name:20s} {wt:+.4f}")
+    print(f"-> {WEIGHTS.relative_to(ROOT)}, {BACKTEST.relative_to(ROOT)}")
+
+    if args.upload:
+        from databricks.sdk import WorkspaceClient
+
+        with open(WEIGHTS, "rb") as fh:
+            WorkspaceClient(profile="football").files.upload(VOLUME, fh, overwrite=True)
+        print(f"uploaded -> {VOLUME}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
