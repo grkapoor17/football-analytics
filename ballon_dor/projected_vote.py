@@ -10,7 +10,7 @@ sql/06_projected_vote.sql) and reference/projected_vote_backtest.csv.
 Model: ridge regression on sqrt(points share), standardised features. Training rows per
 award: the real top 30 (those in the model pool) plus the model's top 100 who weren't
 nominated (share 0). sqrt squashes the winner's outsized share so the fit isn't only
-about first place. With ~500 rows and 16 features the weights are readable, which is
+about first place. With ~500 rows and 19 features the weights are readable, which is
 the point: they say what the jury rewards.
 
 Evaluation: leave one season out. For each award, the ridge strength is picked by an
@@ -38,6 +38,7 @@ FEATURES = [
     "season_performance", "big_match", "decisive_moments", "team_honours", "fair_play",
     "goals", "assists", "ucl_ko_contrib", "ucl_goals", "won_ucl", "won_league", "ucl_stage",
     "is_attacker", "is_defender", "is_keeper", "club_prestige",
+    "won_intl", "intl_stage", "intl_contrib",  # the season's World Cup / Euros / Copa America
 ]
 TRAIN_SEASONS = [2021, 2022, 2023, 2024, 2025]  # awards 2022-2026
 NEGATIVES_FROM_MODEL_TOP = 100

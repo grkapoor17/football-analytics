@@ -66,6 +66,16 @@ eval "$(terraform -chdir=infra/aws output -raw run_now)"
   the next run picks it up. Nothing is lost: the sync cursor only moves after a
   successful upload, so the next run sends everything it missed.
 - **Re-send everything to Databricks:** delete `s3://<raw bucket>/state/sync_watermark.json`.
+- **International tournaments** (World Cup, Euros, Copa America, league ids 1/4/9) are a
+  one-off backfill, not part of the daily jobs: once played, their fixtures never change.
+  `backfill_tournaments.json` lists every edition from 2016 (~40 requests with `ids=`). Run it
+  with the same state machine; matches already in S3 are skipped, so re-running is free:
+  ```sh
+  aws stepfunctions start-execution --profile football \
+    --state-machine-arn "$(terraform -chdir=infra/aws output -raw state_machine_arn)" \
+    --input file://infra/aws/backfill_tournaments.json
+  ```
+  For a new edition (Euro 2028), add a job and run it again once the final is played.
 
 ## Cost
 
