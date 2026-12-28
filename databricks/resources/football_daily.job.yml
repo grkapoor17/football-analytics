@@ -1,0 +1,37 @@
+resources:
+  jobs:
+    football_daily:
+      name: football_daily
+      description: >
+        bronze (COPY INTO from the raw volume) -> silver (latest version of each match,
+        typed tables) -> data-quality gate -> gold marts. Started by the AWS state machine
+        after the sync step; no schedule of its own.
+      max_concurrent_runs: 1
+      timeout_seconds: 3600
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
+      tasks:
+        - task_key: bronze
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../sql/01_bronze.sql
+        - task_key: silver
+          depends_on: [{ task_key: bronze }]
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../sql/02_silver.sql
+        - task_key: dq
+          depends_on: [{ task_key: silver }]
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../sql/03_dq.sql
+        - task_key: gold
+          depends_on: [{ task_key: dq }]
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../sql/04_gold.sql

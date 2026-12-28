@@ -1,5 +1,5 @@
 {
-  "Comment": "Daily API-Football ingest. Input: {\"jobs\": [{\"season\": 2024, \"refresh_index\": \"if_missing\"}, ...]} in priority order. Each job plans within the remaining quota, then fetches its chunks one at a time. Running out of quota ends a job cleanly; later jobs then plan zero work.",
+  "Comment": "Daily API-Football ingest. Input: {\"jobs\": [{\"season\": 2024, \"refresh_index\": \"if_missing\"}, ...]} in priority order. Each job plans within the remaining quota, then fetches its chunks one at a time. Running out of quota ends a job cleanly; later jobs then plan zero work. After all seasons, Sync pushes new raw objects into the Databricks bronze volume, looping while it reports more. Then, if anything was synced, it starts the Databricks job football_daily (bronze -> silver -> DQ gate -> gold) and polls it every 30 s; a failed job (e.g. the DQ gate) fails the run, which sends the alert email.",
   "StartAt": "Seasons",
   "States": {
     "Seasons": {
@@ -7,27 +7,61 @@
       "ItemsPath": "$.jobs",
       "MaxConcurrency": 1,
       "ItemProcessor": {
-        "ProcessorConfig": { "Mode": "INLINE" },
+        "ProcessorConfig": {
+          "Mode": "INLINE"
+        },
         "StartAt": "Plan",
         "States": {
           "Plan": {
             "Type": "Task",
             "Resource": "arn:aws:states:::lambda:invoke",
-            "Parameters": { "FunctionName": "${plan_function_arn}", "Payload.$": "$" },
+            "Parameters": {
+              "FunctionName": "${plan_function_arn}",
+              "Payload.$": "$"
+            },
             "OutputPath": "$.Payload",
             "Retry": [
-              { "ErrorEquals": ["RateLimited"], "IntervalSeconds": 65, "BackoffRate": 1.5, "MaxAttempts": 3 },
-              { "ErrorEquals": ["Lambda.ServiceException", "Lambda.TooManyRequestsException", "Lambda.SdkClientException", "ConnectionError", "ReadTimeout", "HTTPError"], "IntervalSeconds": 15, "BackoffRate": 2, "MaxAttempts": 3 }
+              {
+                "ErrorEquals": [
+                  "RateLimited"
+                ],
+                "IntervalSeconds": 65,
+                "BackoffRate": 1.5,
+                "MaxAttempts": 3
+              },
+              {
+                "ErrorEquals": [
+                  "Lambda.ServiceException",
+                  "Lambda.TooManyRequestsException",
+                  "Lambda.SdkClientException",
+                  "ConnectionError",
+                  "ReadTimeout",
+                  "HTTPError"
+                ],
+                "IntervalSeconds": 15,
+                "BackoffRate": 2,
+                "MaxAttempts": 3
+              }
             ],
             "Catch": [
-              { "ErrorEquals": ["QuotaExhausted"], "ResultPath": "$.error", "Next": "QuotaUsedUpBeforePlanning" }
+              {
+                "ErrorEquals": [
+                  "QuotaExhausted"
+                ],
+                "ResultPath": "$.error",
+                "Next": "QuotaUsedUpBeforePlanning"
+              }
             ],
             "Next": "AnythingToFetch"
           },
           "AnythingToFetch": {
             "Type": "Choice",
             "Choices": [
-              { "Variable": "$.scheduled", "NumericGreaterThan": 0, "Next": "FetchChunks" }
+              {
+                "Variable": "$.scheduled",
+                "NumericGreaterThan": 0,
+                "Next": "FetchChunks"
+              }
             ],
             "Default": "SeasonSummary"
           },
@@ -36,17 +70,44 @@
             "ItemsPath": "$.chunks",
             "MaxConcurrency": 1,
             "ItemProcessor": {
-              "ProcessorConfig": { "Mode": "INLINE" },
+              "ProcessorConfig": {
+                "Mode": "INLINE"
+              },
               "StartAt": "Fetch",
               "States": {
                 "Fetch": {
                   "Type": "Task",
                   "Resource": "arn:aws:states:::lambda:invoke",
-                  "Parameters": { "FunctionName": "${fetch_function_arn}", "Payload.$": "$" },
-                  "ResultSelector": { "fetched.$": "$.Payload.fetched", "quota_remaining.$": "$.Payload.quota_remaining" },
+                  "Parameters": {
+                    "FunctionName": "${fetch_function_arn}",
+                    "Payload.$": "$"
+                  },
+                  "ResultSelector": {
+                    "fetched.$": "$.Payload.fetched",
+                    "quota_remaining.$": "$.Payload.quota_remaining"
+                  },
                   "Retry": [
-                    { "ErrorEquals": ["RateLimited"], "IntervalSeconds": 65, "BackoffRate": 1.5, "MaxAttempts": 3 },
-                    { "ErrorEquals": ["Lambda.ServiceException", "Lambda.TooManyRequestsException", "Lambda.SdkClientException", "ConnectionError", "ReadTimeout", "HTTPError"], "IntervalSeconds": 15, "BackoffRate": 2, "MaxAttempts": 2 }
+                    {
+                      "ErrorEquals": [
+                        "RateLimited"
+                      ],
+                      "IntervalSeconds": 65,
+                      "BackoffRate": 1.5,
+                      "MaxAttempts": 3
+                    },
+                    {
+                      "ErrorEquals": [
+                        "Lambda.ServiceException",
+                        "Lambda.TooManyRequestsException",
+                        "Lambda.SdkClientException",
+                        "ConnectionError",
+                        "ReadTimeout",
+                        "HTTPError"
+                      ],
+                      "IntervalSeconds": 15,
+                      "BackoffRate": 2,
+                      "MaxAttempts": 2
+                    }
                   ],
                   "End": true
                 }
@@ -54,19 +115,30 @@
             },
             "ResultPath": "$.fetch_results",
             "Catch": [
-              { "ErrorEquals": ["QuotaExhausted"], "ResultPath": "$.error", "Next": "QuotaUsedUpWhileFetching" }
+              {
+                "ErrorEquals": [
+                  "QuotaExhausted"
+                ],
+                "ResultPath": "$.error",
+                "Next": "QuotaUsedUpWhileFetching"
+              }
             ],
             "Next": "SeasonSummary"
           },
           "QuotaUsedUpBeforePlanning": {
             "Type": "Pass",
-            "Parameters": { "season.$": "$.season", "stopped": "quota exhausted before planning" },
+            "Parameters": {
+              "season.$": "$.season",
+              "stopped": "quota exhausted before planning"
+            },
             "End": true
           },
           "QuotaUsedUpWhileFetching": {
             "Type": "Pass",
             "Parameters": {
-              "season.$": "$.season", "pending.$": "$.pending", "scheduled.$": "$.scheduled",
+              "season.$": "$.season",
+              "pending.$": "$.pending",
+              "scheduled.$": "$.scheduled",
               "stopped": "quota exhausted while fetching; the rest is picked up next run"
             },
             "End": true
@@ -75,17 +147,171 @@
             "Type": "Pass",
             "Comment": "Drop the chunk lists so the execution output stays small.",
             "Parameters": {
-              "season.$": "$.season", "pending.$": "$.pending", "scheduled.$": "$.scheduled",
-              "deferred.$": "$.deferred", "new.$": "$.new", "settle.$": "$.settle",
-              "indexes_refreshed.$": "$.indexes_refreshed", "quota_remaining_at_plan.$": "$.quota_remaining"
+              "season.$": "$.season",
+              "pending.$": "$.pending",
+              "scheduled.$": "$.scheduled",
+              "deferred.$": "$.deferred",
+              "new.$": "$.new",
+              "settle.$": "$.settle",
+              "indexes_refreshed.$": "$.indexes_refreshed",
+              "quota_remaining_at_plan.$": "$.quota_remaining"
             },
             "End": true
           }
         }
       },
       "ResultPath": "$.seasons",
-      "Next": "Done"
+      "Next": "Sync"
     },
-    "Done": { "Type": "Succeed" }
+    "Sync": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${sync_function_arn}",
+        "Payload": {}
+      },
+      "ResultSelector": {
+        "objects.$": "$.Payload.objects",
+        "files.$": "$.Payload.files",
+        "more.$": "$.Payload.more",
+        "watermark.$": "$.Payload.watermark"
+      },
+      "ResultPath": "$.sync",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.TooManyRequestsException",
+            "Lambda.SdkClientException",
+            "RuntimeError",
+            "ConnectionError",
+            "ReadTimeout"
+          ],
+          "IntervalSeconds": 30,
+          "BackoffRate": 2,
+          "MaxAttempts": 3
+        }
+      ],
+      "Next": "MoreToSync"
+    },
+    "MoreToSync": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.sync.more",
+          "BooleanEquals": true,
+          "Next": "Sync"
+        }
+      ],
+      "Default": "AnythingSynced"
+    },
+    "AnythingSynced": {
+      "Type": "Choice",
+      "Comment": "Nothing new landed in Databricks: skip the job (gold is already current).",
+      "Choices": [
+        {
+          "Variable": "$.sync.objects",
+          "NumericEquals": 0,
+          "Next": "Done"
+        }
+      ],
+      "Default": "StartDatabricksJob"
+    },
+    "StartDatabricksJob": {
+      "Type": "Task",
+      "Comment": "Start football_daily (bronze -> silver -> DQ gate -> gold).",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${job_function_arn}",
+        "Payload": {
+          "action": "start"
+        }
+      },
+      "ResultSelector": {
+        "run_id.$": "$.Payload.run_id",
+        "url.$": "$.Payload.url"
+      },
+      "ResultPath": "$.job",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 10,
+          "BackoffRate": 2,
+          "MaxAttempts": 3
+        }
+      ],
+      "Next": "WaitForDatabricksJob"
+    },
+    "WaitForDatabricksJob": {
+      "Type": "Wait",
+      "Seconds": 30,
+      "Next": "CheckDatabricksJob"
+    },
+    "CheckDatabricksJob": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${job_function_arn}",
+        "Payload": {
+          "action": "status",
+          "run_id.$": "$.job.run_id"
+        }
+      },
+      "ResultSelector": {
+        "done.$": "$.Payload.done",
+        "succeeded.$": "$.Payload.succeeded",
+        "state.$": "$.Payload.state",
+        "message.$": "$.Payload.message",
+        "url.$": "$.Payload.url"
+      },
+      "ResultPath": "$.job_status",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "RuntimeError",
+            "ConnectionError",
+            "ReadTimeout"
+          ],
+          "IntervalSeconds": 15,
+          "BackoffRate": 2,
+          "MaxAttempts": 3
+        }
+      ],
+      "Next": "DatabricksJobFinished"
+    },
+    "DatabricksJobFinished": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.job_status.done",
+          "BooleanEquals": false,
+          "Next": "WaitForDatabricksJob"
+        },
+        {
+          "Variable": "$.job_status.succeeded",
+          "BooleanEquals": true,
+          "Next": "Done"
+        }
+      ],
+      "Default": "DatabricksJobFailed"
+    },
+    "DatabricksJobFailed": {
+      "Type": "Fail",
+      "Comment": "Job failed, e.g. the DQ gate stopped it. Gold keeps the last good version.",
+      "Error": "DatabricksJobFailed",
+      "CausePath": "$.job_status.message"
+    },
+    "Done": {
+      "Type": "Succeed"
+    }
   }
 }

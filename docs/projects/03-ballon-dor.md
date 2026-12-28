@@ -148,10 +148,10 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
 1. ✅ Repo scaffold and Ballon d'Or ground truth for 2022 to 2026
 2. ✅ API-Football client, bronze cache, silver in DuckDB, DQ checks (free plan, 2024-25)
 3. ✅ (dropped) Temporal ingest workflow, kept in git history for a separate Temporal project
-4. ⬜ Per-match ingest (fixture players, statistics, events, lineups) as Lambda handlers, with an S3-backed cache; tested locally on the free plan with a few 2024-25 matches
-5. ⬜ Terraform: S3, Lambdas, Step Functions (daily + backfill), EventBridge Scheduler, SSM, SNS, budget
-6. ⬜ Databricks Free Edition: Unity Catalog, volume, bronze → silver MERGE + DQ as job `football_daily`, started by Step Functions
-7. ⬜ Gold: player_match / team_match / referee_match; position groups and percentiles; model ranking v1; daily snapshots
+4. ✅ Per-match ingest (fixture players, statistics, events, lineups) as Lambda handlers, with an S3-backed cache; tested locally on the free plan with a few 2024-25 matches
+5. ✅ Terraform: S3, Lambdas, Step Functions (daily + backfill), EventBridge Scheduler, SSM, SNS, budget
+6. ✅ Databricks Free Edition: Unity Catalog, volume, bronze → silver MERGE + DQ as job `football_daily`, started by Step Functions (bundle in `databricks/`)
+7. 🟡 Gold: ✅ player_match / team_match / referee_match; ⬜ position groups and percentiles; model ranking v1; daily snapshots
 8. ⬜ Projected-vote model and leave-one-season-out backtest
 9. ⬜ Explanations with the number-checking guardrail
 10. ⬜ Vue 3 leaderboard on S3 + CloudFront (model vs. projected jury vs. fans, rank-over-time chart)
@@ -192,3 +192,17 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
   `plan_handler` reads the remaining quota from `/status` and never assumes a reset time.
 - `fixtures?ids=` (20 matches per request) is blocked on the free plan. On the free plan one season is about 2,000 requests (about 3 weeks).
   On Pro, with `ids`, it should be about 100 requests. Check `ids` coverage after upgrading.
+
+**2026-12-28: the full backfill in Databricks (23,204 matches, 2015-16 to 2026-27)**
+- Sync → bronze → silver → DQ → gold runs in about 1 minute on the Starter Warehouse (job `football_daily`, 41 s).
+- **Team xG exists only from 2022-23**: about half of 2022-23 team-matches, then nearly all from 2023-24. `goals_prevented` from 2024-25.
+  So the model ranking can't lean on xG for 2015-2021; use goals, shots and ratings there, xG only where present.
+- **Champions League qualifiers have no player stats** (781 matches); the main stage is covered except 13 matches.
+  Only 6 league matches in 11 seasons lack player stats.
+- **Player id 0** = players the API never registered (youth, qualifier squads). Silver stores NULL; their goals still count.
+- **Two ids are shared by brothers**: 26242 (Nico / Keven Schlotterbeck), 21435 (Theo / Lucas Valls). Can't be repaired from the API;
+  the DQ step reports them (INFO). Nico Schlotterbeck's early-career totals under 26242 include his brother's matches.
+- **The source data has ~0.3% goal mismatches**, spread evenly across seasons: 41 matches with a goal event listed twice
+  (e.g. Lazio v Genoa 2020, Radu at 40' and 41'), 75 where a scorer is missing from the player stats.
+  The DQ gate WARNs up to 1% and FAILs above (the wrong-team bug broke ~10%).
+- Sanity check, 2025-26 league goals: Kane 36 (Bayern), Haaland 27, Mbappé 25.

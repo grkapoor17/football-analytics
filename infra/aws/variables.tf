@@ -66,3 +66,20 @@ variable "log_retention_days" {
   type    = number
   default = 14
 }
+
+variable "databricks_host" {
+  description = "Databricks workspace URL, e.g. https://dbc-xxxx.cloud.databricks.com (set in terraform.tfvars)."
+  type        = string
+}
+
+variable "databricks_volume_path" {
+  description = "Unity Catalog volume the sync Lambda writes raw NDJSON parts into."
+  type        = string
+  default     = "/Volumes/football/bronze/raw"
+}
+
+variable "databricks_job_name" {
+  description = "Databricks job started after each sync (deployed by the bundle in databricks/)."
+  type        = string
+  default     = "football_daily"
+}
