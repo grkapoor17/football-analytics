@@ -22,3 +22,6 @@ crash.log
 # build output
 dist
 tfplan
+
+# Databricks bundle local state
+.databricks/

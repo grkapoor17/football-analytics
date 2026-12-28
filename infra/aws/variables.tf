@@ -77,3 +77,9 @@ variable "databricks_volume_path" {
   type        = string
   default     = "/Volumes/football/bronze/raw"
 }
+
+variable "databricks_job_name" {
+  description = "Databricks job started after each sync (deployed by the bundle in databricks/)."
+  type        = string
+  default     = "football_daily"
+}

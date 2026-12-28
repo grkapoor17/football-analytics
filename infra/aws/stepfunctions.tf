@@ -1,4 +1,4 @@
-# The orchestrator. Standard workflow: ~10-20 state transitions per daily run,
+# The orchestrator. Standard workflow: ~50 state transitions per daily run (40 for ingest + sync, ~10 polling the Databricks job),
 # well inside the 4,000/month free tier.
 
 resource "aws_iam_role" "sfn" {
@@ -17,7 +17,7 @@ resource "aws_iam_role_policy" "sfn" {
     Statement = [{
       Effect   = "Allow"
       Action   = "lambda:InvokeFunction"
-      Resource = flatten([for f in concat(values(aws_lambda_function.ingest), [aws_lambda_function.sync]) : [f.arn, "${f.arn}:*"]])
+      Resource = flatten([for f in concat(values(aws_lambda_function.ingest), [aws_lambda_function.sync, aws_lambda_function.databricks_job]) : [f.arn, "${f.arn}:*"]])
     }]
   })
 }
@@ -30,5 +30,6 @@ resource "aws_sfn_state_machine" "ingest" {
     plan_function_arn  = aws_lambda_function.ingest["plan"].arn
     fetch_function_arn = aws_lambda_function.ingest["fetch"].arn
     sync_function_arn  = aws_lambda_function.sync.arn
+    job_function_arn   = aws_lambda_function.databricks_job.arn
   })
 }

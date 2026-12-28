@@ -1,0 +1,29 @@
+# Databricks Asset Bundle: the bronze -> silver -> gold job for football.
+#
+#   cd databricks
+#   databricks bundle validate --profile football
+#   databricks bundle deploy   --profile football
+#   databricks bundle run football_daily --profile football
+#
+# Raw files arrive in /Volumes/football/bronze/raw from the AWS sync Lambda
+# (footdata/sync.py). The catalog `football` and schemas bronze/silver/gold already
+# exist (created once in the UI / CLI); this bundle only owns the job.
+
+bundle:
+  name: football
+
+include:
+  - resources/*.yml
+
+variables:
+  warehouse_id:
+    description: SQL warehouse the job's SQL tasks run on
+    lookup:
+      warehouse: Serverless Starter Warehouse
+
+targets:
+  prod:
+    default: true
+    workspace:
+      profile: football
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}

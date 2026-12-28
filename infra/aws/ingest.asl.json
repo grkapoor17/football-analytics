@@ -1,5 +1,5 @@
 {
-  "Comment": "Daily API-Football ingest. Input: {\"jobs\": [{\"season\": 2024, \"refresh_index\": \"if_missing\"}, ...]} in priority order. Each job plans within the remaining quota, then fetches its chunks one at a time. Running out of quota ends a job cleanly; later jobs then plan zero work. After all seasons, Sync pushes new raw objects into the Databricks bronze volume, looping while it reports more.",
+  "Comment": "Daily API-Football ingest. Input: {\"jobs\": [{\"season\": 2024, \"refresh_index\": \"if_missing\"}, ...]} in priority order. Each job plans within the remaining quota, then fetches its chunks one at a time. Running out of quota ends a job cleanly; later jobs then plan zero work. After all seasons, Sync pushes new raw objects into the Databricks bronze volume, looping while it reports more. Then, if anything was synced, it starts the Databricks job football_daily (bronze -> silver -> DQ gate -> gold) and polls it every 30 s; a failed job (e.g. the DQ gate) fails the run, which sends the alert email.",
   "StartAt": "Seasons",
   "States": {
     "Seasons": {
@@ -163,9 +163,6 @@
       "ResultPath": "$.seasons",
       "Next": "Sync"
     },
-    "Done": {
-      "Type": "Succeed"
-    },
     "Sync": {
       "Type": "Task",
       "Resource": "arn:aws:states:::lambda:invoke",
@@ -206,7 +203,115 @@
           "Next": "Sync"
         }
       ],
-      "Default": "Done"
+      "Default": "AnythingSynced"
+    },
+    "AnythingSynced": {
+      "Type": "Choice",
+      "Comment": "Nothing new landed in Databricks: skip the job (gold is already current).",
+      "Choices": [
+        {
+          "Variable": "$.sync.objects",
+          "NumericEquals": 0,
+          "Next": "Done"
+        }
+      ],
+      "Default": "StartDatabricksJob"
+    },
+    "StartDatabricksJob": {
+      "Type": "Task",
+      "Comment": "Start football_daily (bronze -> silver -> DQ gate -> gold).",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${job_function_arn}",
+        "Payload": {
+          "action": "start"
+        }
+      },
+      "ResultSelector": {
+        "run_id.$": "$.Payload.run_id",
+        "url.$": "$.Payload.url"
+      },
+      "ResultPath": "$.job",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 10,
+          "BackoffRate": 2,
+          "MaxAttempts": 3
+        }
+      ],
+      "Next": "WaitForDatabricksJob"
+    },
+    "WaitForDatabricksJob": {
+      "Type": "Wait",
+      "Seconds": 30,
+      "Next": "CheckDatabricksJob"
+    },
+    "CheckDatabricksJob": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${job_function_arn}",
+        "Payload": {
+          "action": "status",
+          "run_id.$": "$.job.run_id"
+        }
+      },
+      "ResultSelector": {
+        "done.$": "$.Payload.done",
+        "succeeded.$": "$.Payload.succeeded",
+        "state.$": "$.Payload.state",
+        "message.$": "$.Payload.message",
+        "url.$": "$.Payload.url"
+      },
+      "ResultPath": "$.job_status",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "RuntimeError",
+            "ConnectionError",
+            "ReadTimeout"
+          ],
+          "IntervalSeconds": 15,
+          "BackoffRate": 2,
+          "MaxAttempts": 3
+        }
+      ],
+      "Next": "DatabricksJobFinished"
+    },
+    "DatabricksJobFinished": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.job_status.done",
+          "BooleanEquals": false,
+          "Next": "WaitForDatabricksJob"
+        },
+        {
+          "Variable": "$.job_status.succeeded",
+          "BooleanEquals": true,
+          "Next": "Done"
+        }
+      ],
+      "Default": "DatabricksJobFailed"
+    },
+    "DatabricksJobFailed": {
+      "Type": "Fail",
+      "Comment": "Job failed, e.g. the DQ gate stopped it. Gold keeps the last good version.",
+      "Error": "DatabricksJobFailed",
+      "CausePath": "$.job_status.message"
+    },
+    "Done": {
+      "Type": "Succeed"
     }
   }
 }

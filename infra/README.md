@@ -6,13 +6,15 @@ Terraform is at `~/.local/bin/terraform` (or on PATH as `terraform`).
 
 ```
 bootstrap/   S3 bucket for Terraform state (local state, run once)
-aws/         raw bucket, API key + Databricks token parameters, plan/fetch/sync
-             Lambdas, Step Functions, daily schedule, failure alerts
+aws/         raw bucket, API key + Databricks token parameters, plan/fetch/sync/
+             databricks-job Lambdas, Step Functions, daily schedule, failure alerts
 ```
 
 Daily run (00:30 UTC): for each season, plan → fetch new or settled matches into S3;
 then **sync** pushes every new S3 object into the Databricks volume
-`/Volumes/football/bronze/raw` as a few gzipped NDJSON files.
+`/Volumes/football/bronze/raw` as a few gzipped NDJSON files; then, if anything was
+synced, it starts the Databricks job `football_daily` (see `databricks/`) and waits for it.
+A failed job (e.g. the DQ gate) fails the run and sends the alert email.
 
 ## First-time setup
 
