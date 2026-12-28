@@ -53,3 +53,43 @@ export function ordinal(n: number): string {
 export function shortDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 }
+
+// the stat sets in 05_ballon_dor.sql (stat_sets)
+export const STAT_LABELS: Record<string, string> = {
+  npg_90: 'Non-penalty goals', ast_90: 'Assists', shots_on_90: 'Shots on target', key_passes_90: 'Key passes',
+  dribbles_90: 'Dribbles completed', fouls_drawn_90: 'Fouls won', passes_90: 'Passes', passes_acc_90: 'Accurate passes',
+  tkl_int_90: 'Tackles + interceptions', blocks_90: 'Blocks', duels_won_90: 'Duels won', dribbled_past_90: 'Times dribbled past',
+  team_conceded_90: 'Team goals conceded', saves_90: 'Saves', conceded_90: 'Goals conceded', goals_prevented_90: 'Goals prevented',
+  clean_sheet_rate: 'Clean sheets', pen_saved: 'Penalties saved', rating: 'Average rating',
+}
+
+export function statValue(stat: string, v: number | null): string {
+  if (v == null) return '–'
+  if (stat === 'clean_sheet_rate') return pct(v)
+  if (stat === 'pen_saved') return String(Math.round(v))
+  if (stat === 'rating') return v.toFixed(2)
+  if (stat === 'passes_90' || stat === 'passes_acc_90') return `${v.toFixed(1)} / 90`
+  return `${v.toFixed(2)} / 90`
+}
+
+export function roundName(round: string | null): string {
+  if (!round) return ''
+  const md = round.match(/^Regular Season - (\d+)$/)
+  if (md) return `Matchday ${md[1]}`
+  const lp = round.match(/^League Stage - (\d+)$/)
+  if (lp) return `League phase ${lp[1]}`
+  const gs = round.match(/^Group Stage - (\d+)$/)
+  if (gs) return `Group stage ${gs[1]}`
+  if (round === '8th Finals') return 'Round of 16'
+  if (round === 'Play-offs') return 'Knockout play-off'
+  return round
+}
+
+export const COMPETITION_SHORT: Record<string, string> = {
+  'Premier League': 'PL', 'La Liga': 'LaLiga', 'Serie A': 'Serie A', Bundesliga: 'Bundesliga', 'Ligue 1': 'Ligue 1',
+  'Champions League': 'UCL', 'UEFA Champions League': 'UCL',
+}
+
+export function shortDay(iso: string): string {
+  return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+}

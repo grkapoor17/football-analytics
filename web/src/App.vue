@@ -38,6 +38,9 @@ function writeUrl() {
   if (selected.value !== index.value.live_season) q.set('season', String(selected.value))
   if (ranking.value === 'projected') q.set('rank', 'projected')
   if (openId.value != null) q.set('player', String(openId.value))
+  // the breakdown owns &tab=; keep it while the same player stays open
+  const now = new URLSearchParams(location.search)
+  if (openId.value != null && now.get('player') === String(openId.value) && now.get('tab')) q.set('tab', now.get('tab') as string)
   const s = q.toString()
   window.history.replaceState(null, '', s ? `?${s}` : location.pathname)
 }

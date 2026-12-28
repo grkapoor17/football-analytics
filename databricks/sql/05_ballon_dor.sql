@@ -147,32 +147,36 @@ FROM ranked r LEFT JOIN ucl u USING (season, team_id);
 -- top-quarter team. Possible minutes: all of his team's matches in the season, or, for a
 -- player who moved mid-season, his team's matches between his first and last appearance.
 
+CREATE OR REPLACE TABLE football.gold.player_match_model
+COMMENT 'The club matches the model counts (top-5 leagues + UCL main stage), per player: role and big-match weight. The site''s match log reads it.'
+CLUSTER BY (season, player_id)
+AS
+SELECT p.*, r.role, r.from_grid,
+  CASE
+    WHEN p.league_id = 2 AND p.round = 'Final' THEN 2.0
+    WHEN p.league_id = 2 AND p.round = 'Semi-finals' THEN 1.6
+    WHEN p.league_id = 2 AND p.round = 'Quarter-finals' THEN 1.3
+    WHEN p.league_id = 2 AND p.round IN ('Round of 16', '8th Finals') THEN 1.1
+    WHEN p.league_id = 2 AND p.round = 'Play-offs' AND month(p.kickoff_utc) BETWEEN 1 AND 3 THEN 1.0
+    WHEN ot.top_quarter THEN 1.0
+    ELSE 0 END AS big_w,
+  coalesce(p.tackles, 0) + coalesce(p.interceptions, 0) AS tkl_int,
+  -- goals prevented is a team stat (2024-25 on): credit it to the keeper who played the match
+  CASE WHEN r.role = 'GK' AND p.minutes >= 80 THEN tmx.goals_prevented END AS gk_goals_prevented,
+  CASE WHEN r.role = 'GK' AND p.minutes >= 80 AND tmx.goals_prevented IS NOT NULL THEN p.minutes END AS gk_gp_minutes
+FROM football.gold.player_match p
+JOIN football.gold.player_match_role r USING (fixture_id, player_id, team_id)
+LEFT JOIN football.gold.team_match tmx ON tmx.fixture_id = p.fixture_id AND tmx.team_id = p.team_id
+LEFT JOIN (SELECT DISTINCT season, team_id, top_quarter FROM football.gold.team_season) ot
+  ON ot.season = p.season AND ot.team_id = p.opp_id
+WHERE p.player_id IS NOT NULL AND p.played AND NOT p.is_international
+  AND (p.league_id <> 2 OR p.round NOT LIKE '%Qualifying%' AND p.round NOT LIKE 'Preliminary%'
+       AND NOT (p.round = 'Play-offs' AND month(p.kickoff_utc) NOT BETWEEN 1 AND 3));
+
 CREATE OR REPLACE TABLE football.gold.player_season
 COMMENT 'Per player-season (top-5 leagues + UCL main stage): totals, per-90s, availability, role, big-match totals, fair play.'
 AS
-WITH pm AS (
-  SELECT p.*, r.role, r.from_grid,
-    CASE
-      WHEN p.league_id = 2 AND p.round = 'Final' THEN 2.0
-      WHEN p.league_id = 2 AND p.round = 'Semi-finals' THEN 1.6
-      WHEN p.league_id = 2 AND p.round = 'Quarter-finals' THEN 1.3
-      WHEN p.league_id = 2 AND p.round IN ('Round of 16', '8th Finals') THEN 1.1
-      WHEN p.league_id = 2 AND p.round = 'Play-offs' AND month(p.kickoff_utc) BETWEEN 1 AND 3 THEN 1.0
-      WHEN ot.top_quarter THEN 1.0
-      ELSE 0 END AS big_w,
-    coalesce(p.tackles, 0) + coalesce(p.interceptions, 0) AS tkl_int,
-    -- goals prevented is a team stat (2024-25 on): credit it to the keeper who played the match
-    CASE WHEN r.role = 'GK' AND p.minutes >= 80 THEN tmx.goals_prevented END AS gk_goals_prevented,
-    CASE WHEN r.role = 'GK' AND p.minutes >= 80 AND tmx.goals_prevented IS NOT NULL THEN p.minutes END AS gk_gp_minutes
-  FROM football.gold.player_match p
-  JOIN football.gold.player_match_role r USING (fixture_id, player_id, team_id)
-  LEFT JOIN football.gold.team_match tmx ON tmx.fixture_id = p.fixture_id AND tmx.team_id = p.team_id
-  LEFT JOIN (SELECT DISTINCT season, team_id, top_quarter FROM football.gold.team_season) ot
-    ON ot.season = p.season AND ot.team_id = p.opp_id
-  WHERE p.player_id IS NOT NULL AND p.played AND NOT p.is_international
-    AND (p.league_id <> 2 OR p.round NOT LIKE '%Qualifying%' AND p.round NOT LIKE 'Preliminary%'
-         AND NOT (p.round = 'Play-offs' AND month(p.kickoff_utc) NOT BETWEEN 1 AND 3))
-),
+WITH pm AS (SELECT * FROM football.gold.player_match_model),
 spells AS (  -- each team the player played for this season, and the matches it played meanwhile
   SELECT s.season, s.player_id, s.team_id, s.mins,
          count(DISTINCT tm.fixture_id) AS team_matches
@@ -206,9 +210,11 @@ team_parts AS (  -- his share of minutes at each team, with that team's season
     ON ts.season = sp.season AND ts.team_id = sp.team_id
   GROUP BY ALL
 ),
-roles AS (  -- main role = most minutes, grid-based roles first
-  SELECT season, player_id, max_by(role, w) AS role
-  FROM (SELECT season, player_id, role, sum(minutes * CASE WHEN from_grid THEN 1 ELSE 0.25 END) AS w
+roles AS (  -- main role = most minutes, grid-based roles first; a tie goes to the role he
+             -- played most recently (a bare max_by on a tie picked a different role per run)
+  SELECT season, player_id, max_by(role, struct(w, last_ko)) AS role
+  FROM (SELECT season, player_id, role, sum(minutes * CASE WHEN from_grid THEN 1 ELSE 0.25 END) AS w,
+               max(kickoff_utc) AS last_ko
         FROM pm GROUP BY ALL)
   GROUP BY ALL
 ),
@@ -229,7 +235,8 @@ names AS (  -- fullest name the API has used for the player in any season ("Decl
 reds AS (
   SELECT f.season, e.player_id,
          count_if(e.detail = 'Red Card') AS straight_reds,
-         count_if(e.detail = 'Second Yellow card') AS second_yellows
+         count_if(e.detail = 'Second Yellow card') AS second_yellows,
+         count_if(e.detail = 'Yellow Card') AS yellows
   FROM football.silver.fixture_events e JOIN football.silver.fixtures f USING (fixture_id)
   WHERE e.type = 'Card' AND e.player_id IS NOT NULL AND NOT f.is_international
   GROUP BY ALL
@@ -294,7 +301,8 @@ SELECT
   sum(p.tkl_int + coalesce(p.blocks, 0)) / nullif(max(o.team_def_when_played), 0) AS def_share,
   -- fair play
   coalesce(max(rd.straight_reds), 0) AS straight_reds,
-  coalesce(max(rd.second_yellows), 0) AS second_yellows
+  coalesce(max(rd.second_yellows), 0) AS second_yellows,
+  coalesce(max(rd.yellows), 0) AS yellows
 FROM pm p
 JOIN team_parts tp USING (season, player_id)
 JOIN roles ro USING (season, player_id)
@@ -308,8 +316,8 @@ GROUP BY p.season, p.player_id, tp.main_team_id, tp.possible_minutes, tp.team_co
 -- Stat sets per position group (sign -1 = lower is better). Percentiles are within
 -- season x group, among players with at least 900 minutes (the ranking pool).
 
-CREATE OR REPLACE TABLE football.gold.model_ranking
-COMMENT 'Ballon d''Or model ranking v1, every season: score, the five parts, and the facts behind them.'
+CREATE OR REPLACE TABLE football.gold.model_stat_percentiles
+COMMENT 'Per player-season x stat in his position''s set: value and percentile, season and big matches. Ranking pool only (900+ minutes).'
 CLUSTER BY (season)
 AS
 WITH stat_sets AS (
@@ -355,65 +363,80 @@ long AS (  -- one row per player x stat, season and big-match values side by sid
   FROM pool p JOIN stat_sets s ON s.role = p.role
 ),
 ranked AS (  -- missing values are skipped, not ranked last
-  SELECT season, player_id,
+  SELECT season, player_id, role, stat, sign, v, big_v, big_eligible,
     CASE WHEN v IS NOT NULL
          THEN percent_rank() OVER (PARTITION BY season, role, stat, v IS NOT NULL ORDER BY sign * v) END AS pr,
     -- big-match percentile only among players with >= 180 weighted big minutes
     CASE WHEN big_eligible AND big_v IS NOT NULL
          THEN percent_rank() OVER (PARTITION BY season, role, stat, big_eligible AND big_v IS NOT NULL ORDER BY sign * big_v) END AS big_pr
   FROM long
-),
+)
+SELECT * FROM ranked;
+
+-- decisive moments, one row per goal / assist / shootout save, so the site can list them
+CREATE OR REPLACE TABLE football.gold.decisive_events
+COMMENT 'Decisive moments per player: winning goals, late equalisers (scored or assisted) and shootout saves, with the points each earned.'
+CLUSTER BY (season)
+AS
+-- winners and late equalisers, from the running score of each match
+SELECT g.season, g.fixture_id, x.player_id, g.kind, x.is_scorer, g.minute, g.stage_w,
+       (CASE g.kind WHEN 'winner' THEN 1.0 ELSE 0.6 END)
+       * (CASE WHEN g.minute >= 80 THEN 1.5 ELSE 1.0 END)
+       * g.stage_w * (CASE WHEN x.is_scorer THEN 1.0 ELSE 0.5 END) AS pts
+FROM (
+  SELECT e.*, f.season, tm.result, tm.goals_against,
+         CASE WHEN f.league_id = 2 AND f.round = 'Final' THEN 3.0
+              WHEN f.league_id = 2 AND f.round IN ('Semi-finals', 'Quarter-finals', 'Round of 16', '8th Finals') THEN 2.0
+              ELSE 1.0 END AS stage_w,
+         CASE WHEN tm.result = 'W' AND e.team_goal_no = tm.goals_against + 1 THEN 'winner'
+              WHEN tm.result = 'D' AND e.team_goal_no = tm.goals_for AND e.lead_before = -1 THEN 'equaliser' END AS kind
+  FROM (
+    SELECT fixture_id, team_id, player_id, assist_id, minute, detail,
+           row_number() OVER (PARTITION BY fixture_id, team_id ORDER BY minute, coalesce(extra, 0), seq) AS team_goal_no,
+           -- lead before this goal = own goals so far - opponent goals so far
+           (row_number() OVER (PARTITION BY fixture_id, team_id ORDER BY minute, coalesce(extra, 0), seq) - 1)
+           - (row_number() OVER (PARTITION BY fixture_id ORDER BY minute, coalesce(extra, 0), seq) - 1
+              - (row_number() OVER (PARTITION BY fixture_id, team_id ORDER BY minute, coalesce(extra, 0), seq) - 1)) AS lead_before
+    FROM football.silver.fixture_events
+    WHERE type = 'Goal' AND detail <> 'Missed Penalty' AND coalesce(comments, '') <> 'Penalty Shootout'
+  ) e
+  JOIN football.silver.fixtures f USING (fixture_id)
+  JOIN football.gold.team_match tm ON tm.fixture_id = e.fixture_id AND tm.team_id = e.team_id
+  WHERE NOT f.is_international
+) g
+LATERAL VIEW inline(array(
+  named_struct('player_id', CASE WHEN g.detail <> 'Own Goal' THEN g.player_id END, 'is_scorer', true),
+  named_struct('player_id', CASE WHEN g.detail <> 'Own Goal' THEN g.assist_id END, 'is_scorer', false))) x AS player_id, is_scorer
+WHERE g.kind IS NOT NULL AND x.player_id IS NOT NULL
+UNION ALL
+-- a missed shootout kick is credited to the keeper facing it (0.5 x stage)
+SELECT f.season, e.fixture_id, r.player_id, 'shootout_save' AS kind, false AS is_scorer, e.minute,
+       CASE WHEN f.round = 'Final' THEN 3.0 WHEN f.league_id = 2 THEN 2.0 ELSE 1.0 END AS stage_w,
+       0.5 * CASE WHEN f.round = 'Final' THEN 3.0 WHEN f.league_id = 2 THEN 2.0 ELSE 1.0 END AS pts
+FROM football.silver.fixture_events e
+JOIN football.silver.fixtures f USING (fixture_id)
+JOIN football.gold.player_match_role r ON r.fixture_id = e.fixture_id AND r.team_id <> e.team_id AND r.role = 'GK' AND r.from_grid
+WHERE e.type = 'Goal' AND e.detail = 'Missed Penalty' AND e.comments = 'Penalty Shootout' AND NOT f.is_international;
+
+CREATE OR REPLACE TABLE football.gold.model_ranking
+COMMENT 'Ballon d''Or model ranking v1, every season: score, the five parts, and the facts behind them.'
+CLUSTER BY (season)
+AS
+WITH pool AS (SELECT * FROM football.gold.player_season WHERE minutes >= 900),
 pct AS (
-  SELECT season, player_id, avg(pr) AS perf, avg(big_pr) AS big FROM ranked GROUP BY ALL
+  SELECT season, player_id, avg(pr) AS perf, avg(big_pr) AS big FROM football.gold.model_stat_percentiles GROUP BY ALL
 ),
-decisive AS (  -- winners and late equalisers, from the running score of each match
+decisive AS (
   SELECT season, player_id, sum(pts) AS decisive_pts, count_if(kind = 'winner' AND is_scorer) AS winning_goals,
          count_if(kind = 'equaliser' AND is_scorer) AS equalisers
-  FROM (
-    SELECT g.season, x.player_id, g.kind, x.is_scorer,
-           (CASE g.kind WHEN 'winner' THEN 1.0 ELSE 0.6 END)
-           * (CASE WHEN g.minute >= 80 THEN 1.5 ELSE 1.0 END)
-           * g.stage_w * (CASE WHEN x.is_scorer THEN 1.0 ELSE 0.5 END) AS pts
-    FROM (
-      SELECT e.*, f.season, tm.result, tm.goals_against,
-             CASE WHEN f.league_id = 2 AND f.round = 'Final' THEN 3.0
-                  WHEN f.league_id = 2 AND f.round IN ('Semi-finals', 'Quarter-finals', 'Round of 16', '8th Finals') THEN 2.0
-                  ELSE 1.0 END AS stage_w,
-             CASE WHEN tm.result = 'W' AND e.team_goal_no = tm.goals_against + 1 THEN 'winner'
-                  WHEN tm.result = 'D' AND e.team_goal_no = tm.goals_for AND e.lead_before = -1 THEN 'equaliser' END AS kind
-      FROM (
-        SELECT fixture_id, team_id, player_id, assist_id, minute, detail,
-               row_number() OVER (PARTITION BY fixture_id, team_id ORDER BY minute, coalesce(extra, 0), seq) AS team_goal_no,
-               -- lead before this goal = own goals so far - opponent goals so far
-               (row_number() OVER (PARTITION BY fixture_id, team_id ORDER BY minute, coalesce(extra, 0), seq) - 1)
-               - (row_number() OVER (PARTITION BY fixture_id ORDER BY minute, coalesce(extra, 0), seq) - 1
-                  - (row_number() OVER (PARTITION BY fixture_id, team_id ORDER BY minute, coalesce(extra, 0), seq) - 1)) AS lead_before
-        FROM football.silver.fixture_events
-        WHERE type = 'Goal' AND detail <> 'Missed Penalty' AND coalesce(comments, '') <> 'Penalty Shootout'
-      ) e
-      JOIN football.silver.fixtures f USING (fixture_id)
-      JOIN football.gold.team_match tm ON tm.fixture_id = e.fixture_id AND tm.team_id = e.team_id
-      WHERE NOT f.is_international
-    ) g
-    LATERAL VIEW inline(array(
-      named_struct('player_id', CASE WHEN g.detail <> 'Own Goal' THEN g.player_id END, 'is_scorer', true),
-      named_struct('player_id', CASE WHEN g.detail <> 'Own Goal' THEN g.assist_id END, 'is_scorer', false))) x AS player_id, is_scorer
-    WHERE g.kind IS NOT NULL AND x.player_id IS NOT NULL
-  )
-  GROUP BY ALL
+  FROM football.gold.decisive_events WHERE kind IN ('winner', 'equaliser') GROUP BY ALL
 ),
-shootouts AS (  -- a missed shootout kick is credited to the keeper facing it (0.5 x stage)
-  SELECT f.season, r.player_id,
-         sum(0.5 * CASE WHEN f.round = 'Final' THEN 3.0 WHEN f.league_id = 2 THEN 2.0 ELSE 1.0 END) AS shootout_pts,
-         count(*) AS shootout_stops
-  FROM football.silver.fixture_events e
-  JOIN football.silver.fixtures f USING (fixture_id)
-  JOIN football.gold.player_match_role r ON r.fixture_id = e.fixture_id AND r.team_id <> e.team_id AND r.role = 'GK' AND r.from_grid
-  WHERE e.type = 'Goal' AND e.detail = 'Missed Penalty' AND e.comments = 'Penalty Shootout' AND NOT f.is_international
-  GROUP BY ALL
+shootouts AS (
+  SELECT season, player_id, sum(pts) AS shootout_pts, count(*) AS shootout_stops
+  FROM football.gold.decisive_events WHERE kind = 'shootout_save' GROUP BY ALL
 ),
 parts AS (
-  SELECT p.*, c.perf, coalesce(c.big, 0) * least(1.0, p.big_minutes_w / 540) AS big_part,
+  SELECT p.*, c.perf, c.big AS big_raw, coalesce(c.big, 0) * least(1.0, p.big_minutes_w / 540) AS big_part,
          coalesce(d.decisive_pts, 0) + CASE WHEN p.role = 'GK' THEN p.pen_saved + coalesce(so.shootout_pts, 0) ELSE 0 END AS decisive_pts,
          coalesce(so.shootout_stops, 0) AS shootout_stops,
          coalesce(d.winning_goals, 0) AS winning_goals, coalesce(d.equalisers, 0) AS equalisers,
@@ -424,6 +447,7 @@ parts AS (
 scored AS (
   SELECT *,
     percent_rank() OVER (PARTITION BY season, role ORDER BY decisive_pts) AS decisive,
+    percent_rank() OVER (PARTITION BY season, role ORDER BY coalesce(output_share, 0)) AS output_pct,
     0.7 * team_component * availability
       + 0.3 * percent_rank() OVER (PARTITION BY season, role ORDER BY coalesce(output_share, 0)) AS team_part,
     greatest(0.0, 1.0 - 0.3 * straight_reds - 0.1 * second_yellows) AS fair_play
@@ -437,7 +461,11 @@ SELECT
   round(perf * availability, 4) AS season_performance, round(big_part, 4) AS big_match,
   round(decisive, 4) AS decisive_moments, round(team_part, 4) AS team_honours, round(fair_play, 4) AS fair_play,
   goals, non_pen_goals, assists, winning_goals, equalisers, shootout_stops, goals_prevented_90, rating,
-  won_league, won_ucl, ucl_stage, straight_reds, second_yellows
+  won_league, won_ucl, ucl_stage, straight_reds, second_yellows, yellows,
+  -- the inputs behind each part, for the site's breakdown
+  possible_minutes, round(perf, 4) AS perf_pct, round(big_raw, 4) AS big_pct, round(big_minutes_w, 1) AS big_minutes_w, big_apps,
+  round(decisive_pts, 2) AS decisive_pts, pen_saved, round(team_component, 4) AS team_component,
+  round(output_share, 4) AS output_share, round(output_pct, 4) AS output_pct
 FROM (
   SELECT *, 100 * (0.25 * perf * availability + 0.20 * big_part + 0.10 * decisive + 0.35 * team_part + 0.10 * fair_play) AS score
   FROM scored

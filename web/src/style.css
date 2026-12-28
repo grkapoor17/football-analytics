@@ -19,6 +19,9 @@
   --series-model: #52514e;
   --series-jury: #6250d6;
   --track: #e1e0d9;
+  /* rank moves: the other ranking puts him higher (up) or lower (down); arrow + number carry it, colour repeats it */
+  --delta-up: #006300;
+  --delta-down: #c23030;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -40,6 +43,8 @@
     --series-model: #c3c2b7;
     --series-jury: #9085e9;
     --track: #2c2c2a;
+    --delta-up: #0ca30c;
+    --delta-down: #e86161;
   }
 }
 

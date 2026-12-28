@@ -84,7 +84,8 @@ def row(season, pid, model_rank, projected_rank, real_rank=None, progress=1.0):
 def test_build_one_file_per_season_live_is_the_latest():
     lb = [row(2025, 1, 2, 1, real_rank=1), row(2025, 2, 1, 5), row(2026, 1, 3, 1, progress=0.43)]
     files = pub.build(lb, [{"season": 2025, "real_rank": 3, "player": "Messi"}], [], [], {"trained_on": "awards 2022-2026"}, NOW)
-    assert set(files) == {"index.json", "season-2025.json", "season-2026.json", "history.json"}
+    assert set(files) == {"index.json", "season-2025.json", "season-2026.json", "history.json",
+                          "players/2025/1.json", "players/2025/2.json", "players/2026/1.json"}
     idx = files["index.json"]
     assert idx["live_season"] == 2026 and [s["season"] for s in idx["seasons"]] == [2026, 2025]
     assert idx["seasons"][0] == {"season": 2026, "label": "2026-27", "award_year": 2027, "live": True,
@@ -114,7 +115,7 @@ def test_index_is_written_last():
     written = []
     files = pub.build([row(2026, 1, 1, 1)], [], [], [], None, NOW)
     pub.publish(files, lambda name, body: written.append((name, json.loads(body))))
-    assert written[-1][0] == "index.json" and len(written) == 3
+    assert written[-1][0] == "index.json" and len(written) == 4  # + players/2026/1.json
 
 
 def test_rows_say_whether_a_photo_is_stored():
@@ -158,3 +159,35 @@ def test_download_photo_none_on_404_and_png_on_200():
     assert pub.download_photo(278, s) == b"PNG"
     assert s.urls == ["https://media.api-sports.io/football/players/278.png"]
     assert pub.download_photo(9, Session(Resp(404, "text/html"))) is None
+
+
+def test_one_breakdown_file_per_row_with_its_own_detail_only():
+    lb = [row(2026, 1, 1, 1), row(2025, 1, 3, 2)]
+    detail = {
+        "stats": [{"season": 2026, "player_id": 1, "stat": "npg_90", "v": 0.8, "pr": 0.9}],
+        "matches": [{"season": 2026, "player_id": 1, "fixture_id": 11, "match_date": "2026-10-02", "goals": 1},
+                    {"season": 2026, "player_id": 1, "fixture_id": 10, "match_date": "2026-09-01", "goals": 0},
+                    {"season": 2026, "player_id": 9, "fixture_id": 12, "match_date": "2026-09-01", "goals": 3}],
+        "events": [{"season": 2026, "player_id": 1, "fixture_id": 11, "match_date": "2026-10-02", "minute": 88, "kind": "winner"}],
+        "teams": [{"season": 2025, "player_id": 1, "team": "A", "minutes": 100}, {"season": 2025, "player_id": 1, "team": "B", "minutes": 900}],
+    }
+    files = pub.build(lb, [], [], [], None, NOW, detail=detail)
+    f26, f25 = files["players/2026/1.json"], files["players/2025/1.json"]
+    assert [m["fixture_id"] for m in f26["matches"]] == [10, 11]          # by date; player 9's match isn't here
+    assert f26["stats"] == [{"stat": "npg_90", "v": 0.8, "pr": 0.9}]      # season/player_id dropped
+    assert f26["events"][0]["kind"] == "winner" and f26["teams"] == []
+    assert [t["team"] for t in f25["teams"]] == ["B", "A"]                # most minutes first
+    assert "players/2026/9.json" not in files
+
+
+def test_parallel_publish_still_writes_index_last():
+    import threading
+    written, lock = [], threading.Lock()
+    files = pub.build([row(2026, p, p, p) for p in range(1, 30)], [], [], [], None, NOW)
+
+    def write(name, body):
+        with lock:
+            written.append(name)
+
+    assert pub.publish(files, write, workers=8) == len(files)
+    assert written[-1] == "index.json" and len(written) == len(set(written)) == len(files)

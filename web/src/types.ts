@@ -52,6 +52,103 @@ export interface Player {
   real_rank: number | null
   real_points_share: number | null
   photo?: boolean // a headshot is stored at img/players/<player_id>.png
+  // the inputs behind each part (05_ballon_dor.sql)
+  availability: number
+  possible_minutes: number
+  perf_pct: number // average percentile across the position's stat set
+  big_pct: number | null // the same in big matches (null under 180 weighted big minutes)
+  big_minutes_w: number
+  big_apps: number
+  decisive_pts: number
+  pen_saved: number
+  team_component: number
+  output_share: number | null
+  output_pct: number
+  straight_reds: number
+  second_yellows: number
+  yellows: number
+}
+
+// data/players/<season>/<player_id>.json: the breakdown, loaded when a row opens
+export interface StatRow {
+  stat: string
+  sign: 1 | -1 // -1: lower is better
+  v: number | null
+  pr: number | null
+  big_v: number | null
+  big_pr: number | null
+  big_eligible: boolean
+}
+
+export interface MatchRow {
+  fixture_id: number
+  match_date: string
+  competition: string
+  league_id: number
+  round: string
+  team: string
+  opponent: string
+  is_home: boolean
+  team_goals: number
+  team_conceded: number
+  result: 'W' | 'D' | 'L'
+  won_shootout: boolean | null
+  minutes: number
+  substitute: boolean
+  goals: number | null
+  assists: number | null
+  rating: number | null
+  shots_on: number | null
+  key_passes: number | null
+  dribbles_succ: number | null
+  tkl_int: number
+  saves: number | null
+  pen_saved: number | null
+  big_w: number // 0 = not a big match; 1 = top-quarter opponent; up to 2 = Champions League final
+}
+
+export type EventKind = 'winner' | 'equaliser' | 'shootout_save' | 'yellow' | 'second_yellow' | 'red'
+
+export interface EventRow {
+  fixture_id: number
+  kind: EventKind
+  is_scorer: boolean | null
+  minute: number | null
+  stage_w: number | null
+  pts: number | null
+  match_date: string | null
+  competition: string | null
+  round: string | null
+  opponent: string | null
+  is_home: boolean | null
+  team_goals: number | null
+  team_conceded: number | null
+}
+
+export interface TeamRow {
+  team_id: number
+  team: string
+  minutes: number
+  apps: number
+  competition: string | null
+  league_rank: number | null
+  league_teams: number | null
+  played: number | null
+  points: number | null
+  complete: boolean | null
+  league_champion: boolean | null
+  strength: number | null
+  ucl_stage: number | null
+  ucl_winner: boolean | null
+}
+
+export interface PlayerFile {
+  season: number
+  player_id: number
+  stats: StatRow[]
+  matches: MatchRow[]
+  events: EventRow[]
+  teams: TeamRow[]
 }
 
 export interface Outside {
@@ -75,3 +172,5 @@ export interface History {
 }
 
 export type Ranking = 'model' | 'projected'
+
+export type MatchFilter = 'all' | 'big' | 'decisive' | 'cards'
