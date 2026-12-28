@@ -2,8 +2,10 @@
 # the bucket is never public). Two writers:
 #   scripts/deploy_site.sh       index.html + assets/ (the Vue build), by hand on a site change
 #   football-publish Lambda      data/*.json, after every successful Databricks job
-# data/ is served with the objects' own Cache-Control (5 minutes); hashed assets are
-# cached for a year; index.html is revalidated on every load.
+# One cache behaviour (Managed-CachingOptimized), which honours each object's own
+# Cache-Control: data/*.json 5 minutes, hashed assets a year, index.html no-cache.
+# (Not UseOriginCacheControlHeaders: it forwards the viewer Host header, which an
+# S3 origin reads as a bucket name and answers 404.)
 
 resource "aws_s3_bucket" "site" {
   bucket = "${local.name}-leaderboard-site-${local.account_id}"
@@ -40,10 +42,6 @@ data "aws_cloudfront_cache_policy" "optimized" {
   name = "Managed-CachingOptimized"
 }
 
-data "aws_cloudfront_cache_policy" "origin_headers" {
-  name = "UseOriginCacheControlHeaders"
-}
-
 data "aws_cloudfront_response_headers_policy" "security" {
   name = "Managed-SecurityHeadersPolicy"
 }
@@ -71,16 +69,6 @@ resource "aws_cloudfront_distribution" "site" {
     response_headers_policy_id = data.aws_cloudfront_response_headers_policy.security.id
   }
 
-  ordered_cache_behavior {
-    path_pattern               = "data/*"
-    target_origin_id           = "site"
-    viewer_protocol_policy     = "redirect-to-https"
-    allowed_methods            = ["GET", "HEAD"]
-    cached_methods             = ["GET", "HEAD"]
-    compress                   = true
-    cache_policy_id            = data.aws_cloudfront_cache_policy.origin_headers.id
-    response_headers_policy_id = data.aws_cloudfront_response_headers_policy.security.id
-  }
 
   restrictions {
     geo_restriction { restriction_type = "none" }
