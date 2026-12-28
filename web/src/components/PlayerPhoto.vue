@@ -3,6 +3,7 @@
 // or the player's initials when there's no photo or it fails to load. Decorative: the
 // name is always printed next to it, so alt is empty.
 import { computed, ref, watch } from 'vue'
+import { photoUrl } from '../format'
 
 const props = withDefaults(defineProps<{ id: number; name: string; photo?: boolean; size?: number }>(), {
   photo: false, size: 36,
@@ -10,7 +11,7 @@ const props = withDefaults(defineProps<{ id: number; name: string; photo?: boole
 const failed = ref(false)
 watch(() => props.id, () => { failed.value = false })
 
-const src = computed(() => `${import.meta.env.BASE_URL}img/players/${props.id}.png`)
+const src = computed(() => photoUrl(props.id))
 const initials = computed(() => {
   const parts = props.name.split(/\s+/).filter(Boolean)
   return ((parts[0]?.[0] ?? '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase()

@@ -7,13 +7,14 @@ import PlayerPhoto from './PlayerPhoto.vue'
 import PlayerDetail from './PlayerDetail.vue'
 
 const props = defineProps<{
-  players: Player[]; ranking: Ranking; hasResult: boolean; history: History | null; initialOpen?: number | null
+  players: Player[]; ranking: Ranking; hasResult: boolean; history: History | null
 }>()
+// which player's breakdown is open: owned by the page, so the cards above can open one
+const open = defineModel<number | null>('open', { default: null })
 
 const SHOWN = 30
 const showAll = ref(false)
-const open = ref<number | null>(props.initialOpen ?? null) // ?player=<id> opens that row
-watch(() => props.players, () => { open.value = null; showAll.value = false })
+watch(() => props.players, () => { showAll.value = false })
 
 const rankOf = (p: Player) => (props.ranking === 'model' ? p.model_rank : p.projected_rank)
 const otherOf = (p: Player) => (props.ranking === 'model' ? p.projected_rank : p.model_rank)
@@ -24,6 +25,10 @@ const sorted = computed(() =>
     .sort((a, b) => rankOf(a) - rankOf(b) || a.player.localeCompare(b.player)),
 )
 const rows = computed(() => (showAll.value ? sorted.value : sorted.value.slice(0, SHOWN)))
+// an open player below the fold (a link, or a card) expands the list to show him
+watch([open, sorted], () => {
+  if (open.value != null && sorted.value.findIndex((p) => p.player_id === open.value) >= SHOWN) showAll.value = true
+}, { immediate: true })
 const maxShare = computed(() => Math.max(...props.players.map((p) => p.projected_share), 0.0001))
 const otherName = computed(() => (props.ranking === 'model' ? 'Projected vote' : 'Model'))
 const cols = computed(() => (props.hasResult ? 7 : 6))
@@ -68,7 +73,7 @@ function gapLabel(p: Player): string {
       </thead>
       <tbody>
         <template v-for="p in rows" :key="p.player_id">
-          <tr :class="{ open: open === p.player_id }">
+          <tr :id="`row-${p.player_id}`" :class="{ open: open === p.player_id }">
             <td class="rank num">{{ rankOf(p) }}</td>
             <td class="name">
               <button :aria-expanded="open === p.player_id" :aria-controls="`detail-${p.player_id}`"
@@ -119,13 +124,15 @@ function gapLabel(p: Player): string {
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; margin-bottom: 8px; align-items: center; }
 .item { display: inline-flex; align-items: center; gap: 6px; }
 .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
-.wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+.wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow-x: auto; }
+tr { scroll-margin-top: 16px; }
 table { width: 100%; border-collapse: collapse; }
 th { text-align: left; font-weight: 500; font-size: 12px; color: var(--ink-3); padding: 10px 12px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
-td { padding: 8px 12px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
+tbody tr:not(.detail-row):hover td { background: var(--wash); }
 tbody tr:last-child td { border-bottom: 0; }
 tr.open td { background: var(--wash); border-bottom-color: transparent; }
-.rank { width: 44px; text-align: right; font-weight: 600; }
+.rank { width: 44px; text-align: right; font-weight: 700; }
 th.rank { text-align: right; }
 .name button { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; }
 .who { display: flex; flex-direction: column; min-width: 0; }
