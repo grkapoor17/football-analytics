@@ -83,3 +83,9 @@ variable "databricks_job_name" {
   type        = string
   default     = "football_daily"
 }
+
+variable "databricks_warehouse_name" {
+  description = "SQL warehouse the publish Lambda queries (Free Edition has one)."
+  type        = string
+  default     = "Serverless Starter Warehouse"
+}

@@ -4,7 +4,7 @@ resources:
       name: football_daily
       description: >
         bronze (COPY INTO from the raw volume) -> silver (latest version of each match,
-        typed tables) -> data-quality gate -> gold marts -> Ballon d'Or model ranking. Started by the AWS state machine
+        typed tables) -> data-quality gate -> gold marts -> Ballon d'Or model ranking -> projected vote -> leaderboard tables. Started by the AWS state machine
         after the sync step; no schedule of its own.
       max_concurrent_runs: 1
       timeout_seconds: 3600
@@ -47,3 +47,9 @@ resources:
             warehouse_id: ${var.warehouse_id}
             file:
               path: ../sql/06_projected_vote.sql
+        - task_key: leaderboard
+          depends_on: [{ task_key: projected_vote }]
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../sql/07_leaderboard.sql

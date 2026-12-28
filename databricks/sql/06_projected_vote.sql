@@ -148,3 +148,20 @@ SELECT f.season, f.award_year,
        f.goals_so_far AS goals, f.assists_so_far AS assists, f.won_ucl, f.won_league,
        f.won_intl, f.intl_stage, f.season_progress
 FROM football.gold.vote_features f JOIN pred p USING (season, player_id);
+
+-- Daily snapshot of the live season (rank-over-time chart, next to gold.model_ranking_daily).
+CREATE TABLE IF NOT EXISTS football.gold.projected_vote_daily (
+  snapshot_date DATE, season INT, projected_rank INT, player_id BIGINT, player STRING, team STRING,
+  projected_share DOUBLE
+)
+COMMENT 'Top 100 of the live season''s projected vote, one snapshot per day.';
+
+MERGE INTO football.gold.projected_vote_daily t
+USING (
+  SELECT current_date() AS snapshot_date, season, projected_rank, player_id, player, team, projected_share
+  FROM football.gold.projected_vote
+  WHERE season = (SELECT max(season) FROM football.gold.projected_vote) AND projected_rank <= 100
+) s
+ON t.snapshot_date = s.snapshot_date AND t.season = s.season AND t.player_id = s.player_id
+WHEN MATCHED THEN UPDATE SET *
+WHEN NOT MATCHED THEN INSERT *;
