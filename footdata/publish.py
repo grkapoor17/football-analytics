@@ -11,6 +11,12 @@ Files (all under data/ in the site bucket, cached 5 minutes by CloudFront):
     history.json        the live season's daily ranks (model and projected), for the
                         rank-over-time chart
 
+Player photos (img/players/<player_id>.png, cached a week): copied from API-Football's
+media server into the site bucket, so the page never links to theirs. Each run fetches
+the ones the bucket lacks or holds for more than PHOTO_MAX_AGE_DAYS (kits change on a
+transfer); rows carry `photo: true` when one is stored. Media requests don't count
+against the API quota.
+
 All shaping happens in SQL (databricks/sql/07_leaderboard.sql); this only groups rows
 into files. Queries go through the SQL Statement Execution API on the Starter Warehouse
 (found by name), with the same token as the sync.
@@ -22,7 +28,8 @@ import argparse
 import json
 import os
 import time
-from datetime import date, datetime, timezone
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable
 
@@ -32,6 +39,10 @@ from footdata.sync import PLACEHOLDER_TOKEN, DatabricksAuthError, _databricks_to
 
 HISTORY_PLAYERS = 30  # live-season players with a rank-over-time line
 CACHE_CONTROL = "public, max-age=300"
+PHOTO_URL = "https://media.api-sports.io/football/players/{}.png"
+PHOTO_CACHE_CONTROL = "public, max-age=604800"
+PHOTO_MAX_AGE_DAYS = 30
+PHOTO_WORKERS = 8
 
 
 def _value(raw: str | None, type_name: str):
@@ -113,8 +124,10 @@ def season_label(season: int) -> str:
 
 
 def build(leaderboard: list[dict], outside: list[dict], model_daily: list[dict], projected_daily: list[dict],
-          weights: dict | None, now: datetime) -> dict[str, dict]:
-    """File name -> JSON payload. Pure, so it's tested without Databricks."""
+          weights: dict | None, now: datetime, photos: set[int] | frozenset[int] = frozenset()) -> dict[str, dict]:
+    """File name -> JSON payload. Pure, so it's tested without Databricks. `photos`: the
+    player ids with a stored photo."""
+    leaderboard = [{**r, "photo": r["player_id"] in photos} for r in leaderboard]
     seasons = sorted({r["season"] for r in leaderboard})
     if not seasons:
         raise ValueError("gold.leaderboard is empty: refusing to publish an empty site")
@@ -165,6 +178,50 @@ def fetch(wh: Warehouse) -> dict[str, list[dict]]:
     }
 
 
+# --- photos ----------------------------------------------------------------------------------
+
+def download_photo(player_id: int, session: requests.Session | None = None) -> bytes | None:
+    """The PNG, or None when API-Football has no photo for this player (404)."""
+    for attempt in range(3):
+        resp = (session or requests).get(PHOTO_URL.format(player_id), timeout=30)
+        if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image/"):
+            return resp.content
+        if resp.status_code == 404:
+            return None
+        if resp.status_code in (429, 500, 502, 503, 504) and attempt < 2:
+            time.sleep(2 ** attempt)
+            continue
+        raise RuntimeError(f"photo {player_id}: {resp.status_code}")
+    raise AssertionError("unreachable")
+
+
+def sync_photos(player_ids: set[int], stored: dict[int, datetime], now: datetime,
+                download: Callable[[int], bytes | None], put: Callable[[int, bytes], None]) -> tuple[set[int], dict]:
+    """Copy the photos that are missing or stale. Returns (ids with a photo, counts).
+    A failed refresh keeps the old photo; one failed download never fails the publish."""
+    stale_before = now - timedelta(days=PHOTO_MAX_AGE_DAYS)
+    todo = sorted(i for i in player_ids if i not in stored or stored[i] < stale_before)
+    have = {i for i in player_ids if i in stored}
+    counts = {"photos_fetched": 0, "photos_missing": 0, "photos_failed": 0}
+
+    def one(pid: int) -> tuple[int, str]:
+        try:
+            body = download(pid)
+        except Exception:  # noqa: BLE001 - logged as a count; the page falls back to initials
+            return pid, "failed"
+        if body is None:
+            return pid, "missing"
+        put(pid, body)
+        return pid, "fetched"
+
+    with ThreadPoolExecutor(PHOTO_WORKERS) as pool:
+        for pid, result in pool.map(one, todo):
+            counts[f"photos_{result}"] += 1
+            if result == "fetched":
+                have.add(pid)
+    return have, counts
+
+
 def _default(o):
     if isinstance(o, (date, datetime)):
         return o.isoformat()
@@ -203,20 +260,36 @@ def publish_handler(event: dict | None = None, context=None, *, now: datetime | 
         s3.put_object(Bucket=bucket, Key=f"data/{name}", Body=body,
                       ContentType="application/json", CacheControl=CACHE_CONTROL)
 
+    def put_photo(pid: int, body: bytes) -> None:
+        s3.put_object(Bucket=bucket, Key=f"img/players/{pid}.png", Body=body,
+                      ContentType="image/png", CacheControl=PHOTO_CACHE_CONTROL)
+
     try:
         d = fetch(wh)
     except DatabricksAuthError:
         _databricks_token.cache_clear()
         raise
+    now = now or datetime.now(timezone.utc)
+    stored: dict[int, datetime] = {}
+    for page in s3.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix="img/players/"):
+        for o in page.get("Contents", []):
+            stem = o["Key"].rsplit("/", 1)[-1].removesuffix(".png")
+            if stem.isdigit():
+                stored[int(stem)] = o["LastModified"]
+    session = requests.Session()
+    photos, counts = sync_photos({r["player_id"] for r in d["leaderboard"]}, stored, now,
+                                 lambda pid: download_photo(pid, session), put_photo)
     files = build(d["leaderboard"], d["outside"], d["model_daily"], d["projected_daily"],
-                  (d["weights"] or [None])[0], now or datetime.now(timezone.utc))
+                  (d["weights"] or [None])[0], now, photos)
     return {"files": publish(files, write), "bucket": bucket,
-            "players": sum(len(f.get("players", [])) for n, f in files.items() if n.startswith("season-"))}
+            "players": sum(len(f.get("players", [])) for n, f in files.items() if n.startswith("season-")),
+            **counts}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", required=True, help="directory to write the JSON files into")
+    ap.add_argument("--out", required=True, help="directory to write the JSON files into; photos go to "
+                    "../img/players next to it (web/public/img/players for web/public/data)")
     ap.add_argument("--profile", default="football", help="Databricks CLI profile")
     args = ap.parse_args()
     from databricks.sdk import WorkspaceClient
@@ -224,12 +297,21 @@ def main() -> int:
     cfg = WorkspaceClient(profile=args.profile).config
     wh = Warehouse(cfg.host, cfg.authenticate, os.environ.get("DATABRICKS_WAREHOUSE_NAME", "Serverless Starter Warehouse"))
     d = fetch(wh)
-    files = build(d["leaderboard"], d["outside"], d["model_daily"], d["projected_daily"],
-                  (d["weights"] or [None])[0], datetime.now(timezone.utc))
+    now = datetime.now(timezone.utc)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    img = out.parent / "img" / "players"
+    img.mkdir(parents=True, exist_ok=True)
+    stored = {int(f.stem): datetime.fromtimestamp(f.stat().st_mtime, timezone.utc)
+              for f in img.glob("*.png") if f.stem.isdigit()}
+    session = requests.Session()
+    photos, counts = sync_photos({r["player_id"] for r in d["leaderboard"]}, stored, now,
+                                 lambda pid: download_photo(pid, session),
+                                 lambda pid, body: (img / f"{pid}.png").write_bytes(body))
+    files = build(d["leaderboard"], d["outside"], d["model_daily"], d["projected_daily"],
+                  (d["weights"] or [None])[0], now, photos)
     n = publish(files, lambda name, body: (out / name).write_bytes(body))
-    print(f"{n} files -> {out}")
+    print(f"{n} files -> {out}; {len(photos)} photos -> {img} {counts}")
     return 0
 
 
