@@ -1,41 +1,97 @@
-# football-analytics
+# Ballon d'Or leaderboard
 
-Football (soccer) analytics side projects that share one data layer: API-Football → S3 / Databricks (bronze, silver, gold),
-orchestrated with EventBridge Scheduler + Step Functions + Lambda. Architecture: [docs/projects/03-ballon-dor.md](docs/projects/03-ballon-dor.md#architecture-decided-2026-12-11-revised-aws-native-orchestration).
+Who *should* win the Ballon d'Or, and who the jury *will* pick, ranked every night from match data.
 
-| # | Project | Status | Spec |
+**Live:** https://d3saew43kk3ytz.cloudfront.net
+
+![The 2023 award: the model ranking with Messi first, the next four, and the full table](docs/img/leaderboard.png)
+
+Two rankings, side by side:
+
+- **Model ranking**: scores every player in the top-5 leagues on the award's official criteria (individual
+  performance, big matches, decisive moments, team success and honours, fair play). Each player is compared with
+  players in the same position, so a centre-back is judged against centre-backs.
+- **Projected vote**: a ridge regression fitted on how the jury actually voted in 2022–2026, which learns what voters
+  reward (goals, Champions League knockouts, the summer's tournament) beyond the criteria.
+
+The interesting part is where they disagree. Opening a player shows each part of the score with the sum filled in and
+what's behind it: stat percentiles, every big match, every decisive goal with the points it earned, the club's league
+and Champions League finish, cards, and a filterable match log.
+
+![A player's breakdown: the team and honours sum with Messi's numbers, PSG's league title and Argentina's World Cup](docs/img/breakdown.png)
+
+## Results
+
+Backtest on the five awards with full data (2022–2026). The projected vote is tested leave-one-award-out: each award is
+predicted by a model fitted on the other four, ranking the whole player pool as it would live.
+
+| Award | Winner | Model ranking | Projected vote |
 |---|---|---|---|
-| 3 | **Ballon d'Or leaderboard**: model ranking vs. projected vote, with explanations | In progress | [docs/projects/03-ballon-dor.md](docs/projects/03-ballon-dor.md) |
-| 2 | Referee and foul analytics: home bias, cards per foul, per-referee effects | Backlog | [docs/projects/02-referee-analytics.md](docs/projects/02-referee-analytics.md) |
-| 1 | AI referee for disputed decisions: consistent rulings based on the Laws and past cases | Backlog | [docs/projects/01-ai-referee.md](docs/projects/01-ai-referee.md) |
+| 2022 | Karim Benzema | 4th | **1st** |
+| 2023 | Lionel Messi | **1st** | 2nd |
+| 2024 | Rodri | 2nd | 6th |
+| 2025 | Ousmane Dembélé | 4th | 2nd |
+| 2026 | Harry Kane | 2nd | **1st** |
 
-## Setup
+- Projected vote: the winner is in its top 3 for 4 of 5 awards; 20 of the real top 5s are in its top 10, and 42 of the
+  real top 10s in its top 20.
+- The model ranking is deliberately not tuned to the votes: it answers "who should win", so it's a sanity check rather
+  than a target. Adding national-team tournaments took Messi 2023 from 4th to 1st and Rodri 2024 from 5th to 2nd.
 
-```bash
-~/.pyenv/versions/3.11.9/bin/python -m venv .venv.nosync && ln -s .venv.nosync .venv
-mkdir data.nosync && ln -s data.nosync data          # Desktop is iCloud-synced; *.nosync is skipped
-.venv/bin/pip install duckdb pandas requests boto3 pytest "moto[s3,ssm]" databricks-sdk
-cp .env.example .env                                   # add API_FOOTBALL_KEY
+## How it works
+
+```
+EventBridge Scheduler (00:30 UTC)
+  └─ Step Functions: football-ingest
+       ├─ plan    (Lambda)  which fixtures are new or changed, within the API quota
+       ├─ fetch   (Lambda)  API-Football → raw JSON in S3, batched 20 matches per request
+       ├─ sync    (Lambda)  new raw objects → a Databricks volume
+       ├─ job     (Lambda)  runs the Databricks job football_daily and waits
+       │    bronze → silver → data-quality gate → gold → model ranking → projected vote → leaderboard
+       └─ publish (Lambda)  gold tables → small JSON files + player photos in the site bucket
+Site: Vue 3 + TypeScript, private S3 bucket behind CloudFront
 ```
 
-## Commands
+- **Data**: 24,000+ matches and nearly 850,000 player-match rows from 2015-16 on: Premier League, La Liga, Serie A,
+  Bundesliga, Ligue 1, Champions League, and the World Cup, Euros, Copa América, Africa Cup of Nations and Asian Cup.
+- **Data quality**: every run checks score vs. player goals vs. goal events, coverage, full round-robins, key
+  uniqueness and minutes. A FAIL stops the job before gold, so a bad load never reaches the site.
+- **Model ranking** (`databricks/sql/05_ballon_dor.sql`): position-relative percentiles over per-90 stat sets,
+  big-match weighting by round and opponent strength, decisive points from the running score of each match, team
+  honours and strength weighted by minutes at each club.
+- **Projected vote** (`ballon_dor/projected_vote.py`, `databricks/sql/06_projected_vote.sql`): ridge regression on
+  sqrt(points share) with standardised features, fitted offline with numpy; the job scores it with a join.
+- **Infrastructure**: everything in Terraform (`infra/`); secrets in SSM Parameter Store, never in state or git. The
+  whole thing runs inside the AWS and Databricks free tiers.
+
+## Repository
+
+| Path | What's there |
+|---|---|
+| `footdata/` | API-Football client, ingest planning, Lambda handlers, the Databricks sync and publish steps |
+| `databricks/` | the Databricks Asset Bundle: the daily job and its SQL (bronze → leaderboard) |
+| `ballon_dor/` | ground truth from Wikipedia, player matching, the projected-vote fit and backtest |
+| `infra/` | Terraform: Step Functions, Lambdas, scheduler, alerts, S3 + CloudFront site |
+| `web/` | the leaderboard site (Vue 3 + TypeScript + Vite) |
+| `reference/` | small hand-checked reference data: past results, fitted weights, backtest |
+| `docs/projects/` | the design doc and decision log ([Ballon d'Or](docs/projects/03-ballon-dor.md)), plus two planned projects |
+
+## Running it
 
 ```bash
-# ingest (same steps the Step Functions state machine runs: plan, then fetch batches)
-.venv/bin/python -m footdata.run_local --season 2024 --dry-run          # what would be fetched
-.venv/bin/python -m footdata.run_local --season 2024                    # fetch within today's quota
-.venv/bin/python -m footdata.run_local --season 2024 --leagues 39 --teams 49
-
-.venv/bin/python -m footdata.silver_local     # raw per-match JSON -> DuckDB silver (local stand-in for Databricks)
-.venv/bin/python -m footdata.dq               # data-quality checks (per-match goal reconciliation, ...)
-.venv/bin/python -m ballon_dor.ground_truth   # Wikipedia -> reference/ballon_dor_men.csv
-.venv/bin/python -m pytest -q
+python3.11 -m venv .venv && .venv/bin/pip install duckdb pandas requests boto3 pytest "moto[s3,ssm]" databricks-sdk numpy
+cp .env.example .env                                     # API_FOOTBALL_KEY
+.venv/bin/python -m pytest -q                            # unit tests
+.venv/bin/python -m footdata.run_local --season 2025 --dry-run   # what an ingest would fetch
 ```
 
-## Layout
+Deploying needs an AWS account, a Databricks workspace and an API-Football key: see [infra/README.md](infra/README.md)
+and [databricks/README.md](databricks/README.md). The site: [web/README.md](web/README.md).
 
-- `footdata/`: shared data layer: API-Football client, raw store (local / S3), ingest plan, Lambda handlers, local silver + DQ
-- `ballon_dor/`: project 3 code (ground truth now; features and scoring next)
-- `reference/`: small, checked-by-hand reference data kept in git (Ballon d'Or results 2022 to 2026, raw Wikipedia text)
-- `data/`: everything generated (raw JSON under `data/raw/api-football/`, DuckDB); not in git
-- `docs/projects/`: specs for all three projects
+## Data and credits
+
+- Match data and player photos: [API-Football](https://www.api-football.com). Not redistributed here; the pipeline
+  fetches it with your own key.
+- Past Ballon d'Or results: Wikipedia, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+  (`reference/wikipedia/`, `reference/ballon_dor_men.csv`).
+- Not affiliated with the Ballon d'Or, France Football or any club.
