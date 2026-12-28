@@ -24,6 +24,15 @@ COMPETITIONS: dict[int, str] = {
     2: "Champions League",
 }
 
+# National-team tournaments. Not ingested daily: they're one-off backfills (see
+# infra/README.md), since their fixture lists never change once played. Their API season
+# is the calendar year; gold maps each match to the club season it counts for.
+TOURNAMENTS: dict[int, str] = {
+    1: "World Cup",
+    4: "Euro Championship",
+    9: "Copa America",
+}
+
 
 class ApiError(Exception):
     """Base class for API-Football errors."""

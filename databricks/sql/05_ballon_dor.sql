@@ -12,7 +12,10 @@
 -- Every part is on 0..1. Performance parts are percentiles WITHIN the player's position
 -- group (GK, CB, FB, DM/CM, AM/W, ST), so a centre-back is compared with centre-backs.
 --
--- v1 limits, from the data we have (API-Football, no Elo, no cups/internationals):
+-- Club football only: national-team tournaments (is_international) are left out here and
+-- feed the projected vote instead (gold.player_tournament, 06_projected_vote.sql).
+--
+-- v1 limits, from the data we have (API-Football, no Elo, no cups):
 --   * no player xG/xA/progressive passes: stat sets use what the API has (below)
 --   * big matches = opponents in the top quarter of their league table, plus Champions
 --     League knockouts (weighted by round); no Elo
@@ -166,7 +169,7 @@ WITH pm AS (
   LEFT JOIN football.gold.team_match tmx ON tmx.fixture_id = p.fixture_id AND tmx.team_id = p.team_id
   LEFT JOIN (SELECT DISTINCT season, team_id, top_quarter FROM football.gold.team_season) ot
     ON ot.season = p.season AND ot.team_id = p.opp_id
-  WHERE p.player_id IS NOT NULL AND p.played
+  WHERE p.player_id IS NOT NULL AND p.played AND NOT p.is_international
     AND (p.league_id <> 2 OR p.round NOT LIKE '%Qualifying%' AND p.round NOT LIKE 'Preliminary%'
          AND NOT (p.round = 'Play-offs' AND month(p.kickoff_utc) NOT BETWEEN 1 AND 3))
 ),
@@ -228,7 +231,7 @@ reds AS (
          count_if(e.detail = 'Red Card') AS straight_reds,
          count_if(e.detail = 'Second Yellow card') AS second_yellows
   FROM football.silver.fixture_events e JOIN football.silver.fixtures f USING (fixture_id)
-  WHERE e.type = 'Card' AND e.player_id IS NOT NULL
+  WHERE e.type = 'Card' AND e.player_id IS NOT NULL AND NOT f.is_international
   GROUP BY ALL
 )
 SELECT
@@ -390,6 +393,7 @@ decisive AS (  -- winners and late equalisers, from the running score of each ma
       ) e
       JOIN football.silver.fixtures f USING (fixture_id)
       JOIN football.gold.team_match tm ON tm.fixture_id = e.fixture_id AND tm.team_id = e.team_id
+      WHERE NOT f.is_international
     ) g
     LATERAL VIEW inline(array(
       named_struct('player_id', CASE WHEN g.detail <> 'Own Goal' THEN g.player_id END, 'is_scorer', true),
@@ -405,7 +409,7 @@ shootouts AS (  -- a missed shootout kick is credited to the keeper facing it (0
   FROM football.silver.fixture_events e
   JOIN football.silver.fixtures f USING (fixture_id)
   JOIN football.gold.player_match_role r ON r.fixture_id = e.fixture_id AND r.team_id <> e.team_id AND r.role = 'GK' AND r.from_grid
-  WHERE e.type = 'Goal' AND e.detail = 'Missed Penalty' AND e.comments = 'Penalty Shootout'
+  WHERE e.type = 'Goal' AND e.detail = 'Missed Penalty' AND e.comments = 'Penalty Shootout' AND NOT f.is_international
   GROUP BY ALL
 ),
 parts AS (

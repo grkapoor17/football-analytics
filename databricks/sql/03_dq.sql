@@ -77,13 +77,17 @@ c_player_coverage AS (
         FROM m WHERE fixture_id NOT IN (SELECT fixture_id FROM mp) GROUP BY 1)
 ),
 
--- 3. one row per player per match (player id + name: a few ids are shared by two people)
+-- 3. one row per player per match (player id + name: a few ids are shared by two people).
+--    Checked on the API's id: silver drops an id listed twice in one match, which the API
+--    does very rarely (2 people, same id and name); a pipeline bug duplicating rows would
+--    hit thousands, so more than 5 FAILs.
 c_unique AS (
-  SELECT 'unique_keys', CASE WHEN count(*) > 0 THEN 'FAIL' ELSE 'PASS' END,
-         CASE WHEN count(*) > 0 THEN concat(count(*), ' duplicate (match, player id, name) rows')
+  SELECT 'unique_keys', CASE WHEN count(*) > 5 THEN 'FAIL' WHEN count(*) > 0 THEN 'WARN' ELSE 'PASS' END,
+         CASE WHEN count(*) > 0 THEN concat(count(*), ' duplicate (match, player id, name) rows from the API, player id dropped: ',
+                                            array_join(slice(collect_list(concat(player, ' (', fixture_id, ')')), 1, 5), ', '))
               ELSE 'one row per player per match' END
-  FROM (SELECT fixture_id, player_id, player FROM football.silver.fixture_player_stats
-        WHERE player_id IS NOT NULL GROUP BY ALL HAVING count(*) > 1)
+  FROM (SELECT fixture_id, api_player_id, player FROM football.silver.fixture_player_stats
+        WHERE api_player_id IS NOT NULL GROUP BY ALL HAVING count(*) > 1)
 ),
 c_shared_ids AS (
   SELECT 'shared_player_ids', 'INFO',

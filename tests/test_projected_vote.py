@@ -40,3 +40,17 @@ def test_evaluate_counts_players_outside_the_pool_as_misses():
              {"real_rank": 3, "player": "C", "player_id": 3}]
     res = evaluate(2026, ["A", "C", "D"], np.array([1, 3, 4]), np.array([2, 1, 3]), truth)
     assert (res.winner, res.winner_rank, res.top5_in_top10) == ("A", 2, 2)
+
+
+def test_every_fitted_feature_is_scored_in_sql():
+    # a feature missing from the SQL stack() would silently get no weight in the daily job
+    import re
+    from pathlib import Path
+
+    from ballon_dor.projected_vote import FEATURES
+
+    sql = (Path(__file__).resolve().parent.parent / "databricks" / "sql" / "06_projected_vote.sql").read_text()
+    stack = re.search(r"stack\((\d+),(.*?)\) AS feature, value", sql, re.S)
+    names = re.findall(r"'(\w+)', CAST", stack.group(2))
+    assert int(stack.group(1)) == len(names)
+    assert set(FEATURES) <= set(names)

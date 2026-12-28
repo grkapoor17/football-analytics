@@ -75,7 +75,10 @@ SELECT
   CASE f.value:league:id::int
     WHEN 39 THEN 'Premier League' WHEN 140 THEN 'La Liga' WHEN 135 THEN 'Serie A'
     WHEN 78 THEN 'Bundesliga' WHEN 61 THEN 'Ligue 1' WHEN 2 THEN 'Champions League'
+    WHEN 1 THEN 'World Cup' WHEN 4 THEN 'Euros' WHEN 9 THEN 'Copa America'
     ELSE f.value:league:name::string END    AS competition,
+  -- national-team tournaments (footdata/api.py TOURNAMENTS): kept out of the club tables
+  f.value:league:id::int IN (1, 4, 9)       AS is_international,
   f.value:league:season::int                AS season,
   f.value:league:round::string              AS round,
   f.value:fixture:date::timestamp           AS kickoff_utc,
@@ -112,7 +115,11 @@ SELECT
   fixture_id,
   team:team:id::int                          AS team_id,
   team:team:name::string                     AS team,
-  nullif(player:player:id::bigint, 0)        AS player_id,
+  -- id 0 = unknown; an id listed twice in one match can't be told apart either (Copa 2016
+  -- Mexico v Venezuela gives keeper and winger, both "Jesús Corona", id 389): no player id
+  CASE WHEN count(*) OVER (PARTITION BY fixture_id, nullif(player:player:id::bigint, 0)) = 1
+       THEN nullif(player:player:id::bigint, 0) END AS player_id,
+  nullif(player:player:id::bigint, 0)        AS api_player_id,  -- as the API sent it (DQ checks this)
   player:player:name::string                 AS player,
   s:games:position::string                   AS position,   -- G / D / M / F
   s:games:minutes::int                       AS minutes,

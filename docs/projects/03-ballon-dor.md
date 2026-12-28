@@ -91,7 +91,7 @@ What the data allows, versus the plan above:
 | 2025 | Dembélé (4) | 4 | 8 | 24 |
 | 2026 | Kane (2) | 3 | 7 | 17 |
 
-Where it disagrees, it's usually something the data can't see: Rodri 4th in 2026 (941st here) after 1,860 club minutes in 2025-26, so presumably the World Cup; Carvajal 4th in 2024 (29th), probably on Euro 2024, which isn't in the data.
+Where it disagrees, it's usually something the data can't see: Rodri 4th in 2026 (941st here) after 1,860 club minutes in 2025-26, so presumably the World Cup; Carvajal 4th in 2024 (29th), probably on Euro 2024. The model ranking stays club-only; the projected vote now sees the tournaments (Carvajal 5th there, Rodri 2026 49th).
 147 of 150 real top-30 rows link to an API id (`reference/ballon_dor_player_ids.csv`); the other 3 play outside Europe.
 
 **Known v1 limits:** pre-2022 grids are often in list order, so some attackers get the wrong attacking role (Benzema AM/W in 2021-22); mid-season the honours part barely separates players (no titles yet, every UCL side in the league stage), so the live ranking is noisier until spring; no cups or internationals.
@@ -109,38 +109,49 @@ Where it disagrees, it's usually something the data can't see: Rodri 4th in 2026
 - **Features** (`gold.vote_features`, one row per player-season in the model pool): the five model parts; goals and assists
   (scaled to a full season while the season is running); goals and goal contributions in Champions League knockouts;
   won the Champions League / league; Champions League stage reached; attacker / defender / keeper flags; club prestige
-  (share of the previous 5 seasons the club reached the Champions League knockouts). No international tournaments (not in the data).
+  (share of the previous 5 seasons the club reached the Champions League knockouts); and, from the international
+  tournaments below, won a World Cup / Euros / Copa América, stage reached, goals + assists there.
 - **Training:** per award, the real top 30 that are in the pool plus the model's top 100 who weren't nominated (share 0).
   Target sqrt(points share). Ridge, standardised features, strength picked by inner leave-one-season-out.
 - **Fitted offline, scored daily:** the weights go to `reference/projected_vote_weights.csv`, uploaded to the reference
   volume; task `projected_vote` applies them to every season as a weighted sum. Refit once a year after the award:
   add the new top 30 to `reference/ballon_dor_men.csv`, rerun `match_players` and `projected_vote --upload`.
 
-**Backtest (leave one award out; the held-out season's whole pool is ranked, as live):**
+**Backtest (leave one award out; the held-out season's whole pool is ranked, as live).** "Before" = v1 without international
+tournaments (PR #5); the model ranking is club-only and didn't change.
 
-| Award | Winner | Projected rank | Model rank | Real top 5 in top 10 (proj / model) | Spearman, real top 10 (proj / model) |
+| Award | Winner | Projected rank (before → now) | Model rank | Real top 5 in top 10 (proj / model) | Spearman, real top 10 (proj / model) |
 |---|---|---|---|---|---|
-| 2022 | Benzema | **1** | 4 | 4 / 3 | 0.47 / −0.04 |
-| 2023 | Messi | 18 | 4 | 4 / 5 | 0.30 / 0.79 |
-| 2024 | Rodri | 12 | 5 | 3 / 3 | 0.10 / 0.41 |
-| 2025 | Dembélé | 2 | 4 | 3 / 4 | 0.36 / 0.73 |
-| 2026 | Kane | **1** | 2 | 3 / 3 | 0.33 / 0.32 |
-| **Total** | | **2/5 first, 3/5 top 3** | 0/5 first, 1/5 top 3 | 17 / 18 of 25 | 0.31 / 0.44 |
+| 2022 | Benzema | **1** → **1** | 4 | 4 / 3 | 0.39 / −0.04 |
+| 2023 | Messi | 18 → **2** | 4 | 4 / 5 | 0.83 / 0.79 |
+| 2024 | Rodri | 12 → 6 | 5 | 4 / 3 | 0.03 / 0.41 |
+| 2025 | Dembélé | 2 → 2 | 4 | 3 / 4 | 0.37 / 0.73 |
+| 2026 | Kane | **1** → **1** | 2 | 3 / 3 | 0.50 / 0.32 |
+| **Total** | | 2/5 first, 3/5 → **4/5 top 3** | 0/5 first, 1/5 top 3 | 17 → 18 / 18 of 25 | 0.31 → 0.42 / 0.44 |
 
-The projected vote picks the winner more often; the model ranking orders the rest of the top 10 better. The two big misses are
-tournament years: Messi (2022 World Cup) and Rodri (Euro 2024). Without international data the vote model learns "goals", and the
-jury in those years voted on something it can't see. A pairwise logistic ranking (the spec's other option) was tried under the same
-protocol and did worse (12–13 of 25 real top-5 in its top 10, winners Messi/Rodri 30th–58th), so ridge stays.
+Real top 10 in our top 20: 38 → 41 of 50 (model ranking 36). The projected vote picks the winner more often; the model ranking
+still orders the rest of the top 10 slightly better. Rodri 2024 is the remaining miss: a midfielder with 1 Euro goal, behind
+the season's big scorers (Kane 44, Mbappé 35); the jury rewarded control the features don't capture. A pairwise logistic ranking
+(the spec's other option) was tried under the same protocol before the tournaments were added and did worse (12–13 of 25 real
+top-5 in its top 10), so ridge stays.
 
-**What the jury rewards** (final fit, weight per standard deviation of the feature, in sqrt(points share)): goals +0.039 ≫
-Champions League winner +0.017 ≈ UCL knockout goals +0.013 ≈ UCL knockout goal contributions +0.013 > league title +0.009 >
-the model's season performance +0.008 ≈ assists +0.008. Being an attacker is −0.015 *once goals are counted*: the jury rewards the
-goals, not the position. With 5 awards these are rough.
+**What the jury rewards** (final fit, weight per standard deviation of the feature, in sqrt(points share)): goals +0.033 >
+won a World Cup / Euros / Copa America +0.022 ≈ goals + assists at that tournament +0.019 > Champions League winner +0.016 ≈
+UCL knockout goal contributions +0.015 > UCL knockout goals +0.012 ≈ the model's team & honours part +0.011. Being an attacker is
+−0.013 *once goals are counted*: the jury rewards the goals, not the position. Stage reached has a small negative weight because
+it overlaps "won" (a lost final adds nothing beyond the goals scored there). With 5 awards these are rough.
 
-**Next improvement:** international tournaments. API-Football lists the World Cup, Euros and Copa América; about 250 matches
-(2022 World Cup 64, Euro 2024 51, Copa América 2024 32, 2026 World Cup 104) is about 20 requests with `ids=` (player-stat
-coverage for these competitions not checked yet). That gives the "major international trophy"
-feature from the plan and should fix the Messi / Rodri misses.
+### International tournaments (2026-12-28)
+
+- World Cup (league id 1), Euros (4), Copa America (9), every edition from 2016: 10 tournaments, 503 matches + Euro 2020's 262
+  qualifiers (fetched with it, filtered out). Full player stats for all. A one-off backfill (`infra/aws/backfill_tournaments.json`),
+  not part of the daily jobs.
+- **Kept out of the club tables:** `is_international` in silver/gold; `player_season`, decisive moments, shootouts and red cards are
+  club-only, so the model ranking is unchanged.
+- **Season mapping:** a tournament's API season is the calendar year. `club_season` = the season the match falls in (August
+  boundary): Euro 2024 → 2023-24 (2024 award), the 2022 World Cup (Nov–Dec) → 2022-23, the 2026 World Cup → 2025-26.
+- `gold.player_tournament`: one row per player per tournament: apps, minutes, goals, assists, knockout goals + assists, stage
+  reached (like `ucl_stage`; 3rd-place final = semi-final, round of 32 = 0.3), won. A player gets his team's stage if he played.
 
 ## Explanations
 
@@ -220,6 +231,7 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
 6. ✅ Databricks Free Edition: Unity Catalog, volume, bronze → silver MERGE + DQ as job `football_daily`, started by Step Functions (bundle in `databricks/`)
 7. ✅ Gold: player_match / team_match / referee_match; position groups and percentiles; model ranking v1; daily snapshots (`databricks/sql/05_ballon_dor.sql`)
 8. ✅ Projected-vote model and leave-one-season-out backtest (`ballon_dor/projected_vote.py`, `databricks/sql/06_projected_vote.sql`)
+   + ✅ International tournaments (World Cup / Euros / Copa America 2016-2026) as projected-vote features (`gold.player_tournament`)
 9. ⬜ Explanations with the number-checking guardrail
 10. ⬜ Vue 3 leaderboard on S3 + CloudFront (model vs. projected jury vs. fans, rank-over-time chart)
 11. ⬜ Fan votes: Express on Lambda + MongoDB Atlas, CDC into Databricks, MongoDB ↔ Delta count check
@@ -279,3 +291,13 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
 - The role step only trusts a lineup's grid when keeper, back line and front line agree with the letters; about 20–49% of pre-2022 player-matches get a grid role, about 70% from 2022-23.
 - Ligue 1 2025-26 had one awarded match (Nantes v Toulouse, AWD) with no match detail; "season complete" now means every fixture is in a final state (FT/AET/PEN/AWD/WO/CANC/ABD), not every team having played every match.
 - Bounou is "Bono" in the API (manual override in `ballon_dor/match_players.py`).
+
+**2026-12-28: international tournaments**
+- Coverage (`leagues?id=`): events, lineups, team and player stats for every World Cup / Euros / Copa America from 2016 (2014
+  World Cup has no stats). Euro 2020's season includes the 2019-20 qualifiers; only the tournament is used.
+- Checks against known facts: Messi 7 goals + 3 assists at the 2022 World Cup, Mbappé 8; Yamal 1 + 4 and Rodri 1 goal at Euro
+  2024; Kane 6 at the 2018 World Cup; winners Portugal/Chile 2016, France 2018, Brazil 2019, Italy/Argentina 2021, Argentina 2022,
+  Spain/Argentina 2024; the data has Spain winning the 2026 World Cup.
+- **A shared id with the same name:** Copa 2016 Mexico v Venezuela lists the keeper and the winger, both "Jesús Corona", as id 389.
+  Name can't split them, so silver drops the id when it appears twice in one match (`api_player_id` keeps the API's value); the
+  `unique_keys` check runs on the API id and WARNs up to 5 such rows, FAILs above (a pipeline duplication bug would hit thousands).

@@ -1,14 +1,52 @@
 -- Projected vote: who the jury WILL pick (docs/projects/03-ballon-dor.md, "Projected vote").
 --
+-- gold.player_tournament  one row per player per major international tournament (World Cup,
+--                      Euros, Copa America), on the club season / award it counts for.
 -- gold.vote_features   one row per player-season in the model pool: the model's pillar
 --                      scores plus what voters seem to reward (goals, trophies, position,
---                      club prestige, Champions League knockout output).
+--                      club prestige, Champions League knockout output, the summer's
+--                      international tournament).
 -- gold.projected_vote  the live and past seasons scored with the ridge weights fitted by
 --                      ballon_dor/projected_vote.py on past awards (leave-one-season-out
 --                      tested), read from reference/projected_vote_weights.csv.
 --
 -- The weights are fitted offline: the training data (past votes) changes once a year,
 -- and a linear model is just a weighted sum, so scoring it here is one join.
+
+-- Stage reached, like ucl_stage. A player gets his team's stage if he played at least once.
+-- Euro 2020's API season also lists the qualifiers (2019-20); only the tournament counts.
+CREATE OR REPLACE TABLE football.gold.player_tournament
+COMMENT 'Per player per World Cup / Euros / Copa America: stage reached, won, goals, assists; season = the club season (award) it counts for.'
+AS
+WITH tm AS (
+  SELECT * FROM football.gold.team_match
+  WHERE is_international AND round NOT LIKE 'Qualifying%' AND status IN ('FT', 'AET', 'PEN')
+),
+team_stage AS (
+  SELECT league_id, season, team_id,
+    max(CASE
+          WHEN round = 'Final' AND (result = 'W' OR won_shootout) THEN 1.0
+          WHEN round = 'Final' THEN 0.9
+          WHEN round IN ('Semi-finals', '3rd Place Final') THEN 0.8
+          WHEN round = 'Quarter-finals' THEN 0.6
+          WHEN round IN ('Round of 16', '8th Finals') THEN 0.4
+          WHEN round = 'Round of 32' THEN 0.3
+          ELSE 0.2 END) AS stage,
+    coalesce(max(round = 'Final' AND (result = 'W' OR won_shootout)), false) AS won
+  FROM tm GROUP BY ALL
+)
+SELECT p.club_season AS season, p.club_season + 1 AS award_year,
+       p.league_id, p.competition AS tournament, p.season AS edition,
+       p.player_id, max_by(p.player, length(p.player)) AS player, p.team_id, p.team,
+       count(*) AS apps, sum(p.minutes) AS minutes,
+       sum(coalesce(p.goals, 0)) AS goals, sum(coalesce(p.assists, 0)) AS assists,
+       coalesce(sum(CASE WHEN p.round NOT LIKE 'Group%' THEN coalesce(p.goals, 0) + coalesce(p.assists, 0) END), 0) AS ko_contrib,
+       ts.stage, ts.won
+FROM football.gold.player_match p
+JOIN tm ON tm.fixture_id = p.fixture_id AND tm.team_id = p.team_id
+JOIN team_stage ts ON ts.league_id = p.league_id AND ts.season = p.season AND ts.team_id = p.team_id
+WHERE p.played AND p.player_id IS NOT NULL
+GROUP BY p.club_season, p.league_id, p.competition, p.season, p.player_id, p.team_id, p.team, ts.stage, ts.won;
 
 CREATE OR REPLACE TABLE football.gold.vote_features
 COMMENT 'Projected-vote features per player-season (model pool: >= 900 minutes).'
@@ -27,6 +65,11 @@ progress AS (  -- share of the season's league fixtures already played (1.0 once
   FROM football.silver.fixtures
   WHERE league_id <> 2 AND round LIKE 'Regular Season%'
   GROUP BY 1
+),
+intl AS (  -- the season's World Cup / Euros / Copa America (one per player)
+  SELECT season, player_id, max(CAST(won AS INT)) AS won_intl, max(stage) AS intl_stage,
+         sum(goals + assists) AS intl_contrib
+  FROM football.gold.player_tournament GROUP BY ALL
 ),
 prestige AS (  -- share of the previous 5 seasons the club reached the UCL knockouts
   SELECT a.season, a.team_id,
@@ -51,12 +94,16 @@ SELECT
   CAST(m.role IN ('ST', 'AM/W') AS INT) AS is_attacker,
   CAST(m.role IN ('CB', 'FB') AS INT) AS is_defender,
   CAST(m.role = 'GK' AS INT) AS is_keeper,
-  coalesce(pr.club_prestige, 0) AS club_prestige
+  coalesce(pr.club_prestige, 0) AS club_prestige,
+  coalesce(i.won_intl, 0) AS won_intl,
+  coalesce(i.intl_stage, 0) AS intl_stage,
+  coalesce(i.intl_contrib, 0) AS intl_contrib
 FROM football.gold.model_ranking m
 JOIN football.gold.player_season ps USING (season, player_id)
 LEFT JOIN ko USING (season, player_id)
 JOIN progress pg ON pg.season = m.season
-LEFT JOIN prestige pr ON pr.season = m.season AND pr.team_id = ps.main_team_id;
+LEFT JOIN prestige pr ON pr.season = m.season AND pr.team_id = ps.main_team_id
+LEFT JOIN intl i ON i.season = m.season AND i.player_id = m.player_id;
 
 -- Weights: feature, mean, std, weight (+ one row feature = '(intercept)'). Predicts
 -- sqrt(points share); the ranking is by that prediction.
@@ -74,7 +121,7 @@ AS
 WITH long AS (
   SELECT season, player_id, feature, value
   FROM football.gold.vote_features
-  LATERAL VIEW stack(17,
+  LATERAL VIEW stack(20,
     'season_performance', CAST(season_performance AS DOUBLE), 'big_match', CAST(big_match AS DOUBLE),
     'decisive_moments', CAST(decisive_moments AS DOUBLE), 'team_honours', CAST(team_honours AS DOUBLE),
     'fair_play', CAST(fair_play AS DOUBLE), 'model_score', CAST(model_score AS DOUBLE),
@@ -83,7 +130,8 @@ WITH long AS (
     'won_ucl', CAST(won_ucl AS DOUBLE), 'won_league', CAST(won_league AS DOUBLE),
     'ucl_stage', CAST(ucl_stage AS DOUBLE), 'is_attacker', CAST(is_attacker AS DOUBLE),
     'is_defender', CAST(is_defender AS DOUBLE), 'is_keeper', CAST(is_keeper AS DOUBLE),
-    'club_prestige', CAST(club_prestige AS DOUBLE)) AS feature, value
+    'club_prestige', CAST(club_prestige AS DOUBLE), 'won_intl', CAST(won_intl AS DOUBLE),
+    'intl_stage', CAST(intl_stage AS DOUBLE), 'intl_contrib', CAST(intl_contrib AS DOUBLE)) AS feature, value
 ),
 pred AS (
   SELECT l.season, l.player_id,
@@ -97,5 +145,6 @@ SELECT f.season, f.award_year,
        f.player_id, f.player, f.team, f.role, f.model_rank,
        round(pow(greatest(p.sqrt_share_pred, 0), 2), 4) AS projected_share,
        round(p.sqrt_share_pred, 4) AS sqrt_share_pred,
-       f.goals_so_far AS goals, f.assists_so_far AS assists, f.won_ucl, f.won_league, f.season_progress
+       f.goals_so_far AS goals, f.assists_so_far AS assists, f.won_ucl, f.won_league,
+       f.won_intl, f.intl_stage, f.season_progress
 FROM football.gold.vote_features f JOIN pred p USING (season, player_id);
