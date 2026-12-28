@@ -10,6 +10,10 @@ Files (all under data/ in the site bucket, cached 5 minutes by CloudFront):
                         the model can't rank
     history.json        the live season's daily ranks (model and projected), for the
                         rank-over-time chart
+    players/<season>/<player_id>.json
+                        one per leaderboard row, loaded when the breakdown opens: the
+                        position's stat set with percentiles, every match, decisive moments
+                        and cards, and the clubs' league / Champions League finishes
 
 Player photos (img/players/<player_id>.png, cached a week): copied from API-Football's
 media server into the site bucket, so the page never links to theirs. Each run fetches
@@ -123,10 +127,15 @@ def season_label(season: int) -> str:
     return f"{season}-{str(season + 1)[-2:]}"
 
 
+DETAIL_KINDS = ("stats", "matches", "events", "teams")
+
+
 def build(leaderboard: list[dict], outside: list[dict], model_daily: list[dict], projected_daily: list[dict],
-          weights: dict | None, now: datetime, photos: set[int] | frozenset[int] = frozenset()) -> dict[str, dict]:
+          weights: dict | None, now: datetime, photos: set[int] | frozenset[int] = frozenset(),
+          detail: dict[str, list[dict]] | None = None) -> dict[str, dict]:
     """File name -> JSON payload. Pure, so it's tested without Databricks. `photos`: the
-    player ids with a stored photo."""
+    player ids with a stored photo. `detail`: rows of gold.leaderboard_{stats,matches,events,teams},
+    grouped into one breakdown file per player-season."""
     leaderboard = [{**r, "photo": r["player_id"] in photos} for r in leaderboard]
     seasons = sorted({r["season"] for r in leaderboard})
     if not seasons:
@@ -160,6 +169,23 @@ def build(leaderboard: list[dict], outside: list[dict], model_daily: list[dict],
             if p is not None and d["season"] == live:
                 p[kind][pos[str(d["snapshot_date"])]] = d[col]
     files["history.json"] = {"season": live, "generated_at": generated_at, "dates": dates, "players": players}
+
+    # one breakdown file per leaderboard row; season and player_id are in the path, so they're
+    # dropped from the rows
+    grouped: dict[tuple[int, int], dict[str, list[dict]]] = {
+        (r["season"], r["player_id"]): {k: [] for k in DETAIL_KINDS} for r in leaderboard}
+    for kind in DETAIL_KINDS:
+        for row in (detail or {}).get(kind, []):
+            g = grouped.get((row["season"], row["player_id"]))
+            if g is not None:
+                g[kind].append({k: round(v, 3) if isinstance(v, float) else v
+                                for k, v in row.items() if k not in ("season", "player_id")})
+    for (season, pid), g in grouped.items():
+        g["matches"].sort(key=lambda m: str(m["match_date"]))
+        g["events"].sort(key=lambda e: (str(e["match_date"]), e["minute"] or 0))
+        g["teams"].sort(key=lambda t: -t["minutes"])
+        files[f"players/{season}/{pid}.json"] = {"season": season, "player_id": pid, **g}
+
     files["index.json"] = index
     return files
 
@@ -175,7 +201,13 @@ def fetch(wh: Warehouse) -> dict[str, list[dict]]:
         "weights": wh.query(
             "SELECT any_value(trained_on) AS trained_on, any_value(fitted_at) AS fitted_at "
             "FROM football.silver.projected_vote_weights"),
+        **{f"detail_{k}": wh.query(f"SELECT * FROM football.gold.leaderboard_{k}") for k in DETAIL_KINDS},
     }
+
+
+def build_from(d: dict, now: datetime, photos: set[int] | frozenset[int]) -> dict[str, dict]:
+    return build(d["leaderboard"], d["outside"], d["model_daily"], d["projected_daily"],
+                 (d["weights"] or [None])[0], now, photos, {k: d.get(f"detail_{k}", []) for k in DETAIL_KINDS})
 
 
 # --- photos ----------------------------------------------------------------------------------
@@ -232,10 +264,17 @@ def encode(payload: dict) -> bytes:
     return json.dumps(payload, ensure_ascii=False, separators=(",", ":"), default=_default).encode()
 
 
-def publish(files: dict[str, dict], write: Callable[[str, bytes], None]) -> int:
+def publish(files: dict[str, dict], write: Callable[[str, bytes], None], workers: int = 1) -> int:
     # index.json last: a reader never sees an index pointing at a file not yet written
-    for name in sorted(files, key=lambda n: n == "index.json"):
-        write(name, encode(files[name]))
+    rest = [n for n in files if n != "index.json"]
+    if workers > 1:
+        with ThreadPoolExecutor(workers) as pool:
+            list(pool.map(lambda n: write(n, encode(files[n])), rest))
+    else:
+        for n in rest:
+            write(n, encode(files[n]))
+    if "index.json" in files:
+        write("index.json", encode(files["index.json"]))
     return len(files)
 
 
@@ -279,9 +318,8 @@ def publish_handler(event: dict | None = None, context=None, *, now: datetime | 
     session = requests.Session()
     photos, counts = sync_photos({r["player_id"] for r in d["leaderboard"]}, stored, now,
                                  lambda pid: download_photo(pid, session), put_photo)
-    files = build(d["leaderboard"], d["outside"], d["model_daily"], d["projected_daily"],
-                  (d["weights"] or [None])[0], now, photos)
-    return {"files": publish(files, write), "bucket": bucket,
+    files = build_from(d, now, photos)
+    return {"files": publish(files, write, workers=16), "bucket": bucket,
             "players": sum(len(f.get("players", [])) for n, f in files.items() if n.startswith("season-")),
             **counts}
 
@@ -308,9 +346,13 @@ def main() -> int:
     photos, counts = sync_photos({r["player_id"] for r in d["leaderboard"]}, stored, now,
                                  lambda pid: download_photo(pid, session),
                                  lambda pid, body: (img / f"{pid}.png").write_bytes(body))
-    files = build(d["leaderboard"], d["outside"], d["model_daily"], d["projected_daily"],
-                  (d["weights"] or [None])[0], now, photos)
-    n = publish(files, lambda name, body: (out / name).write_bytes(body))
+    files = build_from(d, now, photos)
+
+    def write(name: str, body: bytes) -> None:
+        (out / name).parent.mkdir(parents=True, exist_ok=True)
+        (out / name).write_bytes(body)
+
+    n = publish(files, write)
     print(f"{n} files -> {out}; {len(photos)} photos -> {img} {counts}")
     return 0
 

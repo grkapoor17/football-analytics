@@ -6,6 +6,12 @@
 --                           the model's five parts, and the facts behind them.
 -- gold.leaderboard_outside  real top-30 players the model can't rank (outside the top-5
 --                           leagues or under 900 minutes), so the site can say so.
+--
+-- The player breakdown, for leaderboard players only (one file per player-season on the site):
+-- gold.leaderboard_matches  every match the model counted: score, minutes, output, big-match weight
+-- gold.leaderboard_events   decisive moments (with points) and cards, with their match
+-- gold.leaderboard_teams    each club he played for: league finish, Champions League stage, strength
+-- gold.leaderboard_stats    his position's stat set: value and percentile, season and big matches
 
 CREATE OR REPLACE TABLE football.gold.leaderboard
 COMMENT 'Leaderboard rows per season: model rank and projected-vote rank side by side, score parts, key facts, real result.'
@@ -30,7 +36,11 @@ SELECT
   t.tournament, t.national_team, t.intl_stage, coalesce(t.won_intl, false) AS won_intl,
   t.intl_goals, t.intl_assists,
   b.real_rank, round(b.points_share, 4) AS real_points_share,
-  p.season_progress
+  p.season_progress,
+  -- the inputs behind each part (05_ballon_dor.sql), for the breakdown
+  m.availability, m.possible_minutes, m.perf_pct, m.big_pct, m.big_minutes_w, m.big_apps,
+  m.decisive_pts, m.pen_saved, m.team_component, m.output_share, m.output_pct,
+  m.straight_reds, m.second_yellows, m.yellows
 FROM football.gold.model_ranking m
 JOIN football.gold.projected_vote p USING (season, player_id)
 LEFT JOIN t USING (season, player_id)
@@ -44,3 +54,55 @@ SELECT b.season, b.award_year, b.real_rank, b.player, b.club, b.position, round(
 FROM football.silver.ballon_dor_results b
 LEFT JOIN football.gold.model_ranking m USING (season, player_id)
 WHERE m.player_id IS NULL;
+
+CREATE OR REPLACE TABLE football.gold.leaderboard_matches
+COMMENT 'Every match the model counted, for leaderboard players: the breakdown''s match log.'
+CLUSTER BY (season)
+AS
+SELECT pm.season, pm.player_id, pm.fixture_id, cast(pm.kickoff_utc AS DATE) AS match_date,
+       pm.competition, pm.league_id, pm.round, pm.team, pm.opponent, pm.is_home,
+       pm.team_goals, pm.team_conceded, pm.result, pm.won_shootout,
+       pm.minutes, pm.substitute, pm.goals, pm.assists, round(pm.rating, 1) AS rating,
+       pm.shots_on, pm.key_passes, pm.dribbles_succ, pm.tkl_int, pm.saves, pm.pen_saved, pm.big_w
+FROM football.gold.player_match_model pm
+JOIN (SELECT DISTINCT season, player_id FROM football.gold.leaderboard) l USING (season, player_id);
+
+CREATE OR REPLACE TABLE football.gold.leaderboard_events
+COMMENT 'Decisive moments (winners, late equalisers, shootout saves, with points) and cards, for leaderboard players.'
+CLUSTER BY (season)
+AS
+WITH ev AS (
+  SELECT season, player_id, fixture_id, kind, is_scorer, minute, stage_w, round(pts, 2) AS pts
+  FROM football.gold.decisive_events
+  UNION ALL
+  SELECT f.season, e.player_id, e.fixture_id,
+         CASE e.detail WHEN 'Yellow Card' THEN 'yellow' WHEN 'Second Yellow card' THEN 'second_yellow' ELSE 'red' END,
+         NULL, e.minute, NULL, NULL
+  FROM football.silver.fixture_events e JOIN football.silver.fixtures f USING (fixture_id)
+  WHERE e.type = 'Card' AND e.player_id IS NOT NULL AND NOT f.is_international
+    AND e.detail IN ('Yellow Card', 'Second Yellow card', 'Red Card')
+)
+SELECT ev.*, cast(pm.kickoff_utc AS DATE) AS match_date, pm.competition, pm.round, pm.opponent, pm.is_home,
+       pm.team_goals, pm.team_conceded
+FROM ev
+JOIN (SELECT DISTINCT season, player_id FROM football.gold.leaderboard) l USING (season, player_id)
+LEFT JOIN football.gold.player_match pm ON pm.fixture_id = ev.fixture_id AND pm.player_id = ev.player_id;
+
+CREATE OR REPLACE TABLE football.gold.leaderboard_teams
+COMMENT 'Each club a leaderboard player played for that season: his minutes, the league finish, Champions League stage, strength.'
+AS
+SELECT s.season, s.player_id, s.team_id, s.team, s.minutes, s.apps,
+       ts.competition, ts.league_rank, ts.league_teams, ts.played, ts.points, ts.complete, ts.league_champion,
+       round(ts.strength, 4) AS strength, ts.ucl_stage, ts.ucl_winner
+FROM (SELECT season, player_id, team_id, max(team) AS team, sum(minutes) AS minutes, count(*) AS apps
+      FROM football.gold.player_match_model
+      JOIN (SELECT DISTINCT season, player_id FROM football.gold.leaderboard) l USING (season, player_id)
+      GROUP BY ALL) s
+LEFT JOIN football.gold.team_season ts USING (season, team_id);
+
+CREATE OR REPLACE TABLE football.gold.leaderboard_stats
+COMMENT 'Per leaderboard player: his position''s stat set, value and percentile, season and big matches.'
+AS
+SELECT s.season, s.player_id, s.stat, s.sign, s.v, s.pr, s.big_v, s.big_pr, s.big_eligible
+FROM football.gold.model_stat_percentiles s
+JOIN (SELECT DISTINCT season, player_id FROM football.gold.leaderboard) l USING (season, player_id);

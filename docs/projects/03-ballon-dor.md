@@ -255,6 +255,11 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
   their server; new players are fetched each run and stored ones refreshed after 30 days. Media requests don't use the API
   quota (checked: 0 requests counted). Rows carry `photo: true`; the page falls back to initials. They are current photos, so
   old seasons show players in today's kits.
+- **Player breakdown** (added 2026-12-28): a row opens tabs per part, each showing the part's sum with the player's own
+  numbers, plus a match log. Per player-season file `data/players/<season>/<id>.json` from four tables in
+  `07_leaderboard.sql` (`leaderboard_matches` / `_events` / `_teams` / `_stats`), which read new intermediate tables in
+  `05_ballon_dor.sql` (`player_match_model`, `model_stat_percentiles`, `decisive_events`); `model_ranking` also keeps the
+  inputs behind each part. Checked: the shown sums reproduce every part for all 870 leaderboard rows.
 
 ## Open questions
 
@@ -321,3 +326,10 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
 - **A shared id with the same name:** Copa 2016 Mexico v Venezuela lists the keeper and the winger, both "Jesús Corona", as id 389.
   Name can't split them, so silver drops the id when it appears twice in one match (`api_player_id` keeps the API's value); the
   `unique_keys` check runs on the API id and WARNs up to 5 such rows, FAILs above (a pipeline duplication bug would hit thousands).
+
+**2026-12-28: role ties made deterministic**
+- Saving the model's intermediate steps as tables changed 1,588 ranks between two runs on the same data. The cause was older:
+  a player's main role was `max_by(role, weighted minutes)`, and an exact tie (Castrop 2025-26: 704 weighted minutes at both FB
+  and AM/W; Ginter 2016-17, Holding 2016-17) picked a different role per run, which moves every percentile in both role groups.
+  A tie now goes to the role he played most recently. Against the run before: 4 players change role, six top-50 places swap by
+  one (score changes ≤ 0.08). The rest of the diff is float noise (≤ 0.002 on a part).

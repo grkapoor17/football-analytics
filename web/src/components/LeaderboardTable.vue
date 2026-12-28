@@ -39,6 +39,10 @@ function gapText(p: Player): string {
   if (Math.abs(d) < 3) return ''
   return d > 0 ? `↓${d}` : `↑${-d}`
 }
+function gapClass(p: Player): string {
+  const d = otherOf(p) - rankOf(p)
+  return Math.abs(d) < 3 ? '' : d > 0 ? 'down' : 'up'
+}
 function gapLabel(p: Player): string {
   const d = otherOf(p) - rankOf(p)
   if (Math.abs(d) < 3) return 'about the same'
@@ -87,7 +91,7 @@ function gapLabel(p: Player): string {
             </td>
             <td class="other num">
               {{ otherOf(p) }}
-              <span class="gap muted" :aria-label="gapLabel(p)">{{ gapText(p) }}</span>
+              <span class="gap" :class="gapClass(p)" :aria-label="gapLabel(p)">{{ gapText(p) }}</span>
             </td>
             <td class="score">
               <div class="score-cell">
@@ -141,7 +145,9 @@ th.rank { text-align: right; }
 .player { font-weight: 600; }
 .meta { font-size: 13px; }
 .other { width: 120px; white-space: nowrap; }
-.gap { font-size: 13px; margin-left: 4px; }
+.gap { font-size: 11px; font-weight: 600; margin-left: 3px; vertical-align: 1px; }
+.gap.up { color: var(--delta-up); }
+.gap.down { color: var(--delta-down); }
 .score { width: 260px; }
 .score-cell, .share-cell { display: flex; align-items: center; gap: 10px; }
 .score-cell .value { width: 34px; text-align: right; flex: none; }
