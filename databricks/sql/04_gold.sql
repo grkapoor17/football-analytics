@@ -27,7 +27,7 @@ WITH sides AS (
 )
 SELECT
   s.fixture_id, s.competition, s.league_id, s.season, s.round, s.kickoff_utc, s.status, s.referee,
-  s.is_international,
+  s.is_international, s.is_qualifier,
   -- the club season (= award) a match counts for. API seasons of national-team tournaments
   -- are calendar years: Euro 2024 (June) belongs to 2023-24, the 2022 World Cup (Nov) to 2022-23
   CASE WHEN NOT s.is_international THEN s.season
@@ -54,7 +54,7 @@ CLUSTER BY (player_id, season)
 AS
 SELECT
   p.fixture_id, tm.competition, tm.league_id, tm.season, tm.round, tm.kickoff_utc,
-  tm.is_international, tm.club_season,
+  tm.is_international, tm.is_qualifier, tm.club_season,
   p.player_id, p.player, p.team_id, p.team, tm.is_home, tm.opp_id, tm.opponent,
   tm.goals_for AS team_goals, tm.goals_against AS team_conceded, tm.result, tm.won_shootout,
   tm.xg_for AS team_xg, tm.xg_against AS team_xg_against,

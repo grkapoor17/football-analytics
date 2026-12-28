@@ -12,14 +12,18 @@
 -- Every part is on 0..1. Performance parts are percentiles WITHIN the player's position
 -- group (GK, CB, FB, DM/CM, AM/W, ST), so a centre-back is compared with centre-backs.
 --
--- Club football only: national-team tournaments (is_international) are left out here and
--- feed the projected vote instead (gold.player_tournament, 06_projected_vote.sql).
+-- National-team tournaments (World Cup, Euros, Copa America, Africa Cup of Nations, Asian
+-- Cup; is_international) count where the award's criteria point: knockout matches are big
+-- matches, their winners / late equalisers / shootout saves are decisive moments, winning
+-- one is an honour, and their red cards cost fair play. Season performance, availability,
+-- role and team strength stay club-only: a tournament is 3-7 matches, and not every player
+-- gets one.
 --
 -- v1 limits, from the data we have (API-Football, no Elo, no cups):
 --   * no player xG/xA/progressive passes: stat sets use what the API has (below)
 --   * big matches = opponents in the top quarter of their league table, plus Champions
 --     League knockouts (weighted by round); no Elo
---   * honours = league title + Champions League only
+--   * honours = league title + Champions League + a national-team tournament win (no cups)
 --
 -- Tables (all rebuilt each run; the ranking also gets a daily snapshot):
 --   gold.player_match_role      role per player per match, from formation + grid slot
@@ -142,17 +146,68 @@ SELECT r.season, r.league_id, r.competition, r.team_id, r.team, r.played, r.poin
        coalesce(u.ucl_winner, false) AS ucl_winner
 FROM ranked r LEFT JOIN ucl u USING (season, team_id);
 
+-- 2b. national-team tournaments per player ------------------------------------------------
+-- Stage reached, like ucl_stage. A player gets his team's stage if he played at least once.
+-- Qualifiers come in some tournaments' API seasons (Euro 2020, AFCON 2019); only the finals count.
+-- honour: what winning it adds to his honours (Champions League = 1, league title = 0.6).
+
+CREATE OR REPLACE TABLE football.gold.player_tournament
+COMMENT 'Per player per World Cup / Euros / Copa America / Africa Cup of Nations / Asian Cup: stage reached, won, goals, assists, honour value; season = the club season (award) it counts for.'
+AS
+WITH sides AS (  -- from the fixture list, so an awarded final with no match detail still counts (AFCON 2025: WO)
+  SELECT league_id, season, round, home_team_id AS team_id, home_goals AS gf, away_goals AS ga,
+         status = 'PEN' AND pen_home > pen_away AS won_shootout
+  FROM football.silver.fixtures
+  WHERE is_international AND NOT is_qualifier AND status IN ('FT', 'AET', 'PEN', 'WO', 'AWD')
+  UNION ALL
+  SELECT league_id, season, round, away_team_id, away_goals, home_goals, status = 'PEN' AND pen_away > pen_home
+  FROM football.silver.fixtures
+  WHERE is_international AND NOT is_qualifier AND status IN ('FT', 'AET', 'PEN', 'WO', 'AWD')
+),
+team_stage AS (
+  SELECT league_id, season, team_id,
+    max(CASE
+          WHEN round = 'Final' AND (gf > ga OR won_shootout) THEN 1.0
+          WHEN round = 'Final' THEN 0.9
+          WHEN round = 'Semi-finals' OR lower(round) LIKE '3rd place%' THEN 0.8
+          WHEN round = 'Quarter-finals' THEN 0.6
+          WHEN round IN ('Round of 16', '8th Finals') THEN 0.4
+          WHEN round = 'Round of 32' THEN 0.3
+          ELSE 0.2 END) AS stage,
+    coalesce(max(round = 'Final' AND (gf > ga OR won_shootout)), false) AS won
+  FROM sides GROUP BY ALL
+)
+SELECT p.club_season AS season, p.club_season + 1 AS award_year,
+       p.league_id, p.competition AS tournament, p.season AS edition,
+       p.player_id, max_by(p.player, length(p.player)) AS player, p.team_id, p.team,
+       count(*) AS apps, sum(p.minutes) AS minutes,
+       sum(coalesce(p.goals, 0)) AS goals, sum(coalesce(p.assists, 0)) AS assists,
+       coalesce(sum(CASE WHEN p.round NOT LIKE 'Group%' THEN coalesce(p.goals, 0) + coalesce(p.assists, 0) END), 0) AS ko_contrib,
+       ts.stage, ts.won,
+       CASE WHEN NOT ts.won THEN 0.0 WHEN p.league_id = 1 THEN 1.0 WHEN p.league_id IN (4, 9) THEN 0.8 ELSE 0.6 END AS honour
+FROM football.gold.player_match p
+JOIN team_stage ts ON ts.league_id = p.league_id AND ts.season = p.season AND ts.team_id = p.team_id
+WHERE p.is_international AND NOT p.is_qualifier AND p.played AND p.player_id IS NOT NULL
+GROUP BY p.club_season, p.league_id, p.competition, p.season, p.player_id, p.team_id, p.team, ts.stage, ts.won;
+
 -- 3. player seasons --------------------------------------------------------------------
 -- big match weight: Champions League knockouts by round, or a league/UCL match against a
 -- top-quarter team. Possible minutes: all of his team's matches in the season, or, for a
 -- player who moved mid-season, his team's matches between his first and last appearance.
 
 CREATE OR REPLACE TABLE football.gold.player_match_model
-COMMENT 'The club matches the model counts (top-5 leagues + UCL main stage), per player: role and big-match weight. The site''s match log reads it.'
+COMMENT 'The matches the model counts, per player: top-5 leagues + UCL main stage + national-team tournament finals (is_international), on the club season they count for. Role and big-match weight. The site''s match log reads it.'
 CLUSTER BY (season, player_id)
 AS
-SELECT p.*, r.role, r.from_grid,
+SELECT p.* EXCEPT (season), p.club_season AS season, r.role, r.from_grid,
   CASE
+    -- tournament knockouts, by round like the Champions League; group games aren't big
+    WHEN p.is_international AND p.round = 'Final' THEN 2.0
+    WHEN p.is_international AND p.round = 'Semi-finals' THEN 1.6
+    WHEN p.is_international AND p.round = 'Quarter-finals' THEN 1.3
+    WHEN p.is_international AND p.round IN ('Round of 16', '8th Finals') THEN 1.1
+    WHEN p.is_international AND (p.round = 'Round of 32' OR lower(p.round) LIKE '3rd place%') THEN 1.0
+    WHEN p.is_international THEN 0
     WHEN p.league_id = 2 AND p.round = 'Final' THEN 2.0
     WHEN p.league_id = 2 AND p.round = 'Semi-finals' THEN 1.6
     WHEN p.league_id = 2 AND p.round = 'Quarter-finals' THEN 1.3
@@ -168,15 +223,49 @@ FROM football.gold.player_match p
 JOIN football.gold.player_match_role r USING (fixture_id, player_id, team_id)
 LEFT JOIN football.gold.team_match tmx ON tmx.fixture_id = p.fixture_id AND tmx.team_id = p.team_id
 LEFT JOIN (SELECT DISTINCT season, team_id, top_quarter FROM football.gold.team_season) ot
-  ON ot.season = p.season AND ot.team_id = p.opp_id
-WHERE p.player_id IS NOT NULL AND p.played AND NOT p.is_international
-  AND (p.league_id <> 2 OR p.round NOT LIKE '%Qualifying%' AND p.round NOT LIKE 'Preliminary%'
-       AND NOT (p.round = 'Play-offs' AND month(p.kickoff_utc) NOT BETWEEN 1 AND 3));
+  ON ot.season = p.season AND ot.team_id = p.opp_id AND NOT p.is_international
+WHERE p.player_id IS NOT NULL AND p.played
+  AND (p.is_international AND NOT p.is_qualifier
+       OR NOT p.is_international
+          AND (p.league_id <> 2 OR p.round NOT LIKE '%Qualifying%' AND p.round NOT LIKE 'Preliminary%'
+               AND NOT (p.round = 'Play-offs' AND month(p.kickoff_utc) NOT BETWEEN 1 AND 3)));
 
 CREATE OR REPLACE TABLE football.gold.player_season
-COMMENT 'Per player-season (top-5 leagues + UCL main stage): totals, per-90s, availability, role, big-match totals, fair play.'
+COMMENT 'Per player-season (top-5 leagues + UCL main stage): totals, per-90s, availability, role; big-match totals and honours also count national-team tournaments.'
 AS
-WITH pm AS (SELECT * FROM football.gold.player_match_model),
+WITH pm AS (SELECT * FROM football.gold.player_match_model WHERE NOT is_international),  -- club matches
+big AS (  -- big matches: club and tournament knockouts (weighted)
+  SELECT season, player_id,
+    sum(minutes * big_w)                                AS big_minutes_w,
+    count(*)                                            AS big_apps,
+    sum(non_pen_goals * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_npg_90,
+    sum(coalesce(assists, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_ast_90,
+    sum(coalesce(shots_on, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_shots_on_90,
+    sum(coalesce(key_passes, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_key_passes_90,
+    sum(coalesce(dribbles_succ, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_dribbles_90,
+    sum(coalesce(fouls_drawn, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_fouls_drawn_90,
+    sum(coalesce(passes, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_passes_90,
+    sum(coalesce(passes_accurate, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_passes_acc_90,
+    sum(tkl_int * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_tkl_int_90,
+    sum(coalesce(blocks, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_blocks_90,
+    sum(coalesce(duels_won, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_duels_won_90,
+    sum(coalesce(dribbled_past, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_dribbled_past_90,
+    sum(team_conceded * minutes / 90.0 * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_team_conceded_90,
+    sum(coalesce(saves, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_saves_90,
+    sum(coalesce(conceded, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_conceded_90,
+    sum(coalesce(pen_saved, 0) * big_w) AS big_pen_saved,
+    sum(gk_goals_prevented * big_w) * 90 / nullif(sum(gk_gp_minutes * big_w), 0) AS big_goals_prevented_90,
+    sum(CASE WHEN clean_sheet THEN big_w END) / nullif(sum(big_w), 0) AS big_clean_sheet_rate,
+    sum(rating * minutes * big_w) / nullif(sum(CASE WHEN rating IS NOT NULL THEN minutes * big_w END), 0) AS big_rating,
+    count_if(is_international) AS big_intl_apps
+  FROM football.gold.player_match_model WHERE big_w > 0
+  GROUP BY ALL
+),
+intl AS (  -- the season's tournament honour (at most one tournament per player-season)
+  SELECT season, player_id, max(honour) AS intl_honour,
+         CASE WHEN max(honour) > 0 THEN max_by(tournament, honour) END AS intl_won
+  FROM football.gold.player_tournament GROUP BY ALL
+),
 spells AS (  -- each team the player played for this season, and the matches it played meanwhile
   SELECT s.season, s.player_id, s.team_id, s.mins,
          count(DISTINCT tm.fixture_id) AS team_matches
@@ -194,11 +283,12 @@ team_parts AS (  -- his share of minutes at each team, with that team's season
   SELECT sp.season, sp.player_id,
          sum(sp.team_matches) * 90 AS possible_minutes,
          -- minutes-weighted team context
-         -- honours: Champions League 1.0 + league title 0.6, scaled so the double = 1
-         sum(sp.mins * (0.45 * (CASE WHEN ts.ucl_winner THEN 1.0 ELSE 0 END
-                                + CASE WHEN ts.league_champion THEN 0.6 ELSE 0 END) / 1.6
-                        + 0.30 * coalesce(ts.ucl_stage, 0)
-                        + 0.25 * coalesce(ts.strength, 0))) / sum(sp.mins) AS team_component,
+         -- honours: Champions League 1.0 + league title 0.6 (+ a tournament win, below),
+         -- scaled so the double = 1, capped at 1
+         sum(sp.mins * (CASE WHEN ts.ucl_winner THEN 1.0 ELSE 0 END
+                        + CASE WHEN ts.league_champion THEN 0.6 ELSE 0 END)) / sum(sp.mins) AS club_honours,
+         sum(sp.mins * coalesce(ts.ucl_stage, 0)) / sum(sp.mins) AS stage_w,
+         sum(sp.mins * coalesce(ts.strength, 0)) / sum(sp.mins) AS strength_w,
          max_by(sp.team_id, sp.mins) AS main_team_id,
          max(coalesce(ts.league_champion, false)) AS won_league,
          max(coalesce(ts.ucl_winner, false)) AS won_ucl,
@@ -233,14 +323,17 @@ names AS (  -- fullest name the API has used for the player in any season ("Decl
   FROM football.silver.fixture_player_stats WHERE player_id IS NOT NULL GROUP BY 1
 ),
 reds AS (
-  SELECT f.season, e.player_id,
+  SELECT CASE WHEN NOT f.is_international THEN f.season
+              WHEN month(f.kickoff_utc) >= 8 THEN year(f.kickoff_utc) ELSE year(f.kickoff_utc) - 1 END AS season,
+         e.player_id,
          count_if(e.detail = 'Red Card') AS straight_reds,
          count_if(e.detail = 'Second Yellow card') AS second_yellows,
          count_if(e.detail = 'Yellow Card') AS yellows
   FROM football.silver.fixture_events e JOIN football.silver.fixtures f USING (fixture_id)
-  WHERE e.type = 'Card' AND e.player_id IS NOT NULL AND NOT f.is_international
+  WHERE e.type = 'Card' AND e.player_id IS NOT NULL AND (NOT f.is_international OR NOT f.is_qualifier)
   GROUP BY ALL
-)
+),
+club AS (  -- club totals, per-90s, availability, team context
 SELECT
   p.season, p.player_id,
   coalesce(max(nm.full_name), max_by(p.player, p.kickoff_utc)) AS player,
@@ -273,30 +366,8 @@ SELECT
   sum(p.gk_goals_prevented) * 90 / nullif(sum(p.gk_gp_minutes), 0) AS goals_prevented_90,
   count_if(p.clean_sheet) / count(*)                      AS clean_sheet_rate,
   sum(p.rating * p.minutes) / sum(CASE WHEN p.rating IS NOT NULL THEN p.minutes END) AS rating,
-  -- big matches (weighted)
-  sum(p.minutes * p.big_w)                                AS big_minutes_w,
-  count_if(p.big_w > 0)                                   AS big_apps,
-  sum(p.non_pen_goals * p.big_w) * 90 / nullif(sum(p.minutes * p.big_w), 0) AS big_npg_90,
-  sum(coalesce(p.assists, 0) * p.big_w) * 90 / nullif(sum(p.minutes * p.big_w), 0) AS big_ast_90,
-  sum(coalesce(p.shots_on, 0) * p.big_w) * 90 / nullif(sum(p.minutes * p.big_w), 0) AS big_shots_on_90,
-  sum(coalesce(p.key_passes, 0) * p.big_w) * 90 / nullif(sum(p.minutes * p.big_w), 0) AS big_key_passes_90,
-  sum(coalesce(p.dribbles_succ, 0) * p.big_w) * 90 / nullif(sum(p.minutes * p.big_w), 0) AS big_dribbles_90,
-  sum(coalesce(p.fouls_drawn, 0) * p.big_w) * 90 / nullif(sum(p.minutes * p.big_w), 0) AS big_fouls_drawn_90,
-  sum(coalesce(p.passes, 0) * p.big_w) * 90 / nullif(sum(p.minutes * p.big_w), 0) AS big_passes_90,
-  sum(coalesce(p.passes_accurate, 0) * p.big_w) * 90 / nullif(sum(p.minutes * p.big_w), 0) AS big_passes_acc_90,
-  sum(p.tkl_int * p.big_w) * 90 / nullif(sum(p.minutes * p.big_w), 0) AS big_tkl_int_90,
-  sum(coalesce(p.blocks, 0) * p.big_w) * 90 / nullif(sum(p.minutes * p.big_w), 0) AS big_blocks_90,
-  sum(coalesce(p.duels_won, 0) * p.big_w) * 90 / nullif(sum(p.minutes * p.big_w), 0) AS big_duels_won_90,
-  sum(coalesce(p.dribbled_past, 0) * p.big_w) * 90 / nullif(sum(p.minutes * p.big_w), 0) AS big_dribbled_past_90,
-  sum(p.team_conceded * p.minutes / 90.0 * p.big_w) * 90 / nullif(sum(p.minutes * p.big_w), 0) AS big_team_conceded_90,
-  sum(coalesce(p.saves, 0) * p.big_w) * 90 / nullif(sum(p.minutes * p.big_w), 0) AS big_saves_90,
-  sum(coalesce(p.conceded, 0) * p.big_w) * 90 / nullif(sum(p.minutes * p.big_w), 0) AS big_conceded_90,
-  sum(coalesce(p.pen_saved, 0) * p.big_w) AS big_pen_saved,
-  sum(p.gk_goals_prevented * p.big_w) * 90 / nullif(sum(p.gk_gp_minutes * p.big_w), 0) AS big_goals_prevented_90,
-  sum(CASE WHEN p.big_w > 0 AND p.clean_sheet THEN p.big_w END) / nullif(sum(CASE WHEN p.big_w > 0 THEN p.big_w END), 0) AS big_clean_sheet_rate,
-  sum(p.rating * p.minutes * p.big_w) / nullif(sum(CASE WHEN p.rating IS NOT NULL THEN p.minutes * p.big_w END), 0) AS big_rating,
   -- team and honours
-  tp.team_component, tp.won_league, tp.won_ucl, tp.ucl_stage,
+  tp.club_honours, tp.stage_w, tp.strength_w, tp.won_league, tp.won_ucl, tp.ucl_stage,
   (sum(coalesce(p.goals, 0)) + sum(coalesce(p.assists, 0))) / nullif(max(o.team_goals_when_played), 0) AS goal_share,
   sum(p.tkl_int + coalesce(p.blocks, 0)) / nullif(max(o.team_def_when_played), 0) AS def_share,
   -- fair play
@@ -309,8 +380,42 @@ JOIN roles ro USING (season, player_id)
 LEFT JOIN team_out o USING (season, player_id)
 LEFT JOIN reds rd USING (season, player_id)
 LEFT JOIN names nm USING (player_id)
-GROUP BY p.season, p.player_id, tp.main_team_id, tp.possible_minutes, tp.team_component,
-         tp.won_league, tp.won_ucl, tp.ucl_stage, ro.role;
+GROUP BY p.season, p.player_id, tp.main_team_id, tp.possible_minutes, tp.club_honours, tp.stage_w, tp.strength_w,
+         tp.won_league, tp.won_ucl, tp.ucl_stage, ro.role
+),
+final AS (
+  SELECT c.* EXCEPT (club_honours, stage_w, strength_w),
+    -- team component: 0.45 honours (club titles + a tournament win, the double = 1, capped at 1)
+    -- + 0.30 Champions League stage + 0.25 league strength
+    0.45 * least(1.0, (c.club_honours + coalesce(i.intl_honour, 0)) / 1.6) + 0.30 * c.stage_w + 0.25 * c.strength_w AS team_component,
+    coalesce(i.intl_honour, 0) AS intl_honour, i.intl_won,
+    coalesce(b.big_minutes_w, 0) AS big_minutes_w,
+    coalesce(b.big_apps, 0) AS big_apps,
+    b.big_npg_90,
+    b.big_ast_90,
+    b.big_shots_on_90,
+    b.big_key_passes_90,
+    b.big_dribbles_90,
+    b.big_fouls_drawn_90,
+    b.big_passes_90,
+    b.big_passes_acc_90,
+    b.big_tkl_int_90,
+    b.big_blocks_90,
+    b.big_duels_won_90,
+    b.big_dribbled_past_90,
+    b.big_team_conceded_90,
+    b.big_saves_90,
+    b.big_conceded_90,
+    coalesce(b.big_pen_saved, 0) AS big_pen_saved,
+    b.big_goals_prevented_90,
+    b.big_clean_sheet_rate,
+    b.big_rating,
+    coalesce(b.big_intl_apps, 0) AS big_intl_apps
+  FROM club c
+  LEFT JOIN big b USING (season, player_id)
+  LEFT JOIN intl i USING (season, player_id)
+)
+SELECT * FROM final;
 
 -- 4. the ranking ---------------------------------------------------------------------------
 -- Stat sets per position group (sign -1 = lower is better). Percentiles are within
@@ -384,9 +489,11 @@ SELECT g.season, g.fixture_id, x.player_id, g.kind, x.is_scorer, g.minute, g.sta
        * (CASE WHEN g.minute >= 80 THEN 1.5 ELSE 1.0 END)
        * g.stage_w * (CASE WHEN x.is_scorer THEN 1.0 ELSE 0.5 END) AS pts
 FROM (
-  SELECT e.*, f.season, tm.result, tm.goals_against,
-         CASE WHEN f.league_id = 2 AND f.round = 'Final' THEN 3.0
-              WHEN f.league_id = 2 AND f.round IN ('Semi-finals', 'Quarter-finals', 'Round of 16', '8th Finals') THEN 2.0
+  SELECT e.*, tm.club_season AS season, tm.result, tm.goals_against,
+         -- Champions League and tournament knockouts count double, finals triple
+         CASE WHEN (f.league_id = 2 OR f.is_international) AND f.round = 'Final' THEN 3.0
+              WHEN (f.league_id = 2 OR f.is_international)
+                   AND (f.round IN ('Semi-finals', 'Quarter-finals', 'Round of 16', '8th Finals', 'Round of 32') OR lower(f.round) LIKE '3rd place%') THEN 2.0
               ELSE 1.0 END AS stage_w,
          CASE WHEN tm.result = 'W' AND e.team_goal_no = tm.goals_against + 1 THEN 'winner'
               WHEN tm.result = 'D' AND e.team_goal_no = tm.goals_for AND e.lead_before = -1 THEN 'equaliser' END AS kind
@@ -402,7 +509,7 @@ FROM (
   ) e
   JOIN football.silver.fixtures f USING (fixture_id)
   JOIN football.gold.team_match tm ON tm.fixture_id = e.fixture_id AND tm.team_id = e.team_id
-  WHERE NOT f.is_international
+  WHERE NOT f.is_international OR NOT f.is_qualifier
 ) g
 LATERAL VIEW inline(array(
   named_struct('player_id', CASE WHEN g.detail <> 'Own Goal' THEN g.player_id END, 'is_scorer', true),
@@ -410,13 +517,16 @@ LATERAL VIEW inline(array(
 WHERE g.kind IS NOT NULL AND x.player_id IS NOT NULL
 UNION ALL
 -- a missed shootout kick is credited to the keeper facing it (0.5 x stage)
-SELECT f.season, e.fixture_id, r.player_id, 'shootout_save' AS kind, false AS is_scorer, e.minute,
-       CASE WHEN f.round = 'Final' THEN 3.0 WHEN f.league_id = 2 THEN 2.0 ELSE 1.0 END AS stage_w,
-       0.5 * CASE WHEN f.round = 'Final' THEN 3.0 WHEN f.league_id = 2 THEN 2.0 ELSE 1.0 END AS pts
+SELECT CASE WHEN NOT f.is_international THEN f.season
+            WHEN month(f.kickoff_utc) >= 8 THEN year(f.kickoff_utc) ELSE year(f.kickoff_utc) - 1 END AS season,
+       e.fixture_id, r.player_id, 'shootout_save' AS kind, false AS is_scorer, e.minute,
+       CASE WHEN f.round = 'Final' THEN 3.0 WHEN f.league_id = 2 OR f.is_international THEN 2.0 ELSE 1.0 END AS stage_w,
+       0.5 * CASE WHEN f.round = 'Final' THEN 3.0 WHEN f.league_id = 2 OR f.is_international THEN 2.0 ELSE 1.0 END AS pts
 FROM football.silver.fixture_events e
 JOIN football.silver.fixtures f USING (fixture_id)
 JOIN football.gold.player_match_role r ON r.fixture_id = e.fixture_id AND r.team_id <> e.team_id AND r.role = 'GK' AND r.from_grid
-WHERE e.type = 'Goal' AND e.detail = 'Missed Penalty' AND e.comments = 'Penalty Shootout' AND NOT f.is_international;
+WHERE e.type = 'Goal' AND e.detail = 'Missed Penalty' AND e.comments = 'Penalty Shootout'
+  AND (NOT f.is_international OR NOT f.is_qualifier);
 
 CREATE OR REPLACE TABLE football.gold.model_ranking
 COMMENT 'Ballon d''Or model ranking v1, every season: score, the five parts, and the facts behind them.'
@@ -465,7 +575,8 @@ SELECT
   -- the inputs behind each part, for the site's breakdown
   possible_minutes, round(perf, 4) AS perf_pct, round(big_raw, 4) AS big_pct, round(big_minutes_w, 1) AS big_minutes_w, big_apps,
   round(decisive_pts, 2) AS decisive_pts, pen_saved, round(team_component, 4) AS team_component,
-  round(output_share, 4) AS output_share, round(output_pct, 4) AS output_pct
+  round(output_share, 4) AS output_share, round(output_pct, 4) AS output_pct,
+  intl_honour, intl_won, big_intl_apps
 FROM (
   SELECT *, 100 * (0.25 * perf * availability + 0.20 * big_part + 0.10 * decisive + 0.35 * team_part + 0.10 * fair_play) AS score
   FROM scored

@@ -67,6 +67,9 @@ export interface Player {
   straight_reds: number
   second_yellows: number
   yellows: number
+  intl_honour: number // what a tournament win added to honours (World Cup 1, Euros / Copa 0.8, AFCON / Asian Cup 0.6)
+  intl_won: string | null
+  big_intl_apps: number // big matches that were tournament knockouts
 }
 
 // data/players/<season>/<player_id>.json: the breakdown, loaded when a row opens
@@ -104,7 +107,8 @@ export interface MatchRow {
   tkl_int: number
   saves: number | null
   pen_saved: number | null
-  big_w: number // 0 = not a big match; 1 = top-quarter opponent; up to 2 = Champions League final
+  big_w: number // 0 = not a big match; 1 = top-quarter opponent; up to 2 = a Champions League or tournament final
+  is_international: boolean
 }
 
 export type EventKind = 'winner' | 'equaliser' | 'shootout_save' | 'yellow' | 'second_yellow' | 'red'

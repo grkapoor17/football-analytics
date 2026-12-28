@@ -69,6 +69,14 @@ CREATE OR REPLACE TABLE football.silver.fixtures
 COMMENT 'One row per scheduled match, from the latest fixture list of its league-season.'
 CLUSTER BY (season, league_id)
 AS
+-- is_qualifier: a tournament's API season can include its qualifiers (Euro 2020, AFCON 2019,
+-- whose qualifying groups are also called "Group Stage"). Anything more than 60 days before
+-- that edition's final, or in a qualifying / preliminary round, is a qualifier.
+SELECT *,
+  coalesce(is_international AND (round LIKE 'Qualif%' OR round LIKE 'Preliminary%'
+           OR kickoff_utc < max(CASE WHEN round = 'Final' THEN kickoff_utc END) OVER (PARTITION BY league_id, season)
+                            - INTERVAL 60 DAYS), false) AS is_qualifier
+FROM (
 SELECT
   f.value:fixture:id::bigint                AS fixture_id,
   f.value:league:id::int                    AS league_id,
@@ -76,9 +84,10 @@ SELECT
     WHEN 39 THEN 'Premier League' WHEN 140 THEN 'La Liga' WHEN 135 THEN 'Serie A'
     WHEN 78 THEN 'Bundesliga' WHEN 61 THEN 'Ligue 1' WHEN 2 THEN 'Champions League'
     WHEN 1 THEN 'World Cup' WHEN 4 THEN 'Euros' WHEN 9 THEN 'Copa America'
+    WHEN 6 THEN 'Africa Cup of Nations' WHEN 7 THEN 'Asian Cup'
     ELSE f.value:league:name::string END    AS competition,
   -- national-team tournaments (footdata/api.py TOURNAMENTS): kept out of the club tables
-  f.value:league:id::int IN (1, 4, 9)       AS is_international,
+  f.value:league:id::int IN (1, 4, 9, 6, 7) AS is_international,
   f.value:league:season::int                AS season,
   f.value:league:round::string              AS round,
   f.value:fixture:date::timestamp           AS kickoff_utc,
@@ -97,7 +106,8 @@ SELECT
   f.value:score:penalty:away::int           AS pen_away,
   d.fetched_at                              AS index_fetched_at
 FROM football.silver.fixture_index_docs d,
-LATERAL variant_explode(d.doc:response) f;
+LATERAL variant_explode(d.doc:response) f
+);
 
 -- 2b. player stats: one row per player per match ---------------------------------------
 

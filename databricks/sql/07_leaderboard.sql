@@ -40,7 +40,8 @@ SELECT
   -- the inputs behind each part (05_ballon_dor.sql), for the breakdown
   m.availability, m.possible_minutes, m.perf_pct, m.big_pct, m.big_minutes_w, m.big_apps,
   m.decisive_pts, m.pen_saved, m.team_component, m.output_share, m.output_pct,
-  m.straight_reds, m.second_yellows, m.yellows
+  m.straight_reds, m.second_yellows, m.yellows,
+  m.intl_honour, m.intl_won, m.big_intl_apps
 FROM football.gold.model_ranking m
 JOIN football.gold.projected_vote p USING (season, player_id)
 LEFT JOIN t USING (season, player_id)
@@ -63,7 +64,7 @@ SELECT pm.season, pm.player_id, pm.fixture_id, cast(pm.kickoff_utc AS DATE) AS m
        pm.competition, pm.league_id, pm.round, pm.team, pm.opponent, pm.is_home,
        pm.team_goals, pm.team_conceded, pm.result, pm.won_shootout,
        pm.minutes, pm.substitute, pm.goals, pm.assists, round(pm.rating, 1) AS rating,
-       pm.shots_on, pm.key_passes, pm.dribbles_succ, pm.tkl_int, pm.saves, pm.pen_saved, pm.big_w
+       pm.shots_on, pm.key_passes, pm.dribbles_succ, pm.tkl_int, pm.saves, pm.pen_saved, pm.big_w, pm.is_international
 FROM football.gold.player_match_model pm
 JOIN (SELECT DISTINCT season, player_id FROM football.gold.leaderboard) l USING (season, player_id);
 
@@ -75,11 +76,13 @@ WITH ev AS (
   SELECT season, player_id, fixture_id, kind, is_scorer, minute, stage_w, round(pts, 2) AS pts
   FROM football.gold.decisive_events
   UNION ALL
-  SELECT f.season, e.player_id, e.fixture_id,
+  SELECT CASE WHEN NOT f.is_international THEN f.season
+              WHEN month(f.kickoff_utc) >= 8 THEN year(f.kickoff_utc) ELSE year(f.kickoff_utc) - 1 END,
+         e.player_id, e.fixture_id,
          CASE e.detail WHEN 'Yellow Card' THEN 'yellow' WHEN 'Second Yellow card' THEN 'second_yellow' ELSE 'red' END,
          NULL, e.minute, NULL, NULL
   FROM football.silver.fixture_events e JOIN football.silver.fixtures f USING (fixture_id)
-  WHERE e.type = 'Card' AND e.player_id IS NOT NULL AND NOT f.is_international
+  WHERE e.type = 'Card' AND e.player_id IS NOT NULL AND (NOT f.is_international OR NOT f.is_qualifier)
     AND e.detail IN ('Yellow Card', 'Second Yellow card', 'Red Card')
 )
 SELECT ev.*, cast(pm.kickoff_utc AS DATE) AS match_date, pm.competition, pm.round, pm.opponent, pm.is_home,
@@ -97,6 +100,7 @@ SELECT s.season, s.player_id, s.team_id, s.team, s.minutes, s.apps,
 FROM (SELECT season, player_id, team_id, max(team) AS team, sum(minutes) AS minutes, count(*) AS apps
       FROM football.gold.player_match_model
       JOIN (SELECT DISTINCT season, player_id FROM football.gold.leaderboard) l USING (season, player_id)
+      WHERE NOT is_international
       GROUP BY ALL) s
 LEFT JOIN football.gold.team_season ts USING (season, team_id);
 

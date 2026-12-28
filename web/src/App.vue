@@ -143,7 +143,8 @@ const outsideWinner = computed(() => season.value?.outside_pool.find((o) => o.re
     </main>
 
     <footer class="muted">
-      Data and photos: API-Football, top-5 leagues + Champions League + World Cup / Euros / Copa América.
+      Data and photos: API-Football, top-5 leagues + Champions League + World Cup / Euros / Copa América / Africa Cup of
+      Nations / Asian Cup.
       Rebuilt every night.<template v-if="index"> Last build {{ shortDate(index.generated_at) }}.</template>
     </footer>
   </div>
