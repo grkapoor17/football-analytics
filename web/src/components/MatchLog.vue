@@ -27,7 +27,7 @@ const isCard = (e: EventRow) => e.kind === 'yellow' || e.kind === 'second_yellow
 function keep(m: MatchRow, f: MatchFilter): boolean {
   const ev = byFixture.value.get(m.fixture_id) ?? []
   if (f === 'big') return m.big_w > 0
-  if (f === 'decisive') return ev.some(isDecisive) || (props.keeper && (m.pen_saved ?? 0) > 0)
+  if (f === 'decisive') return ev.some(isDecisive) || (props.keeper && !m.is_international && (m.pen_saved ?? 0) > 0)
   if (f === 'cards') return ev.some(isCard)
   return true
 }
@@ -64,7 +64,7 @@ function tags(m: MatchRow): Tag[] {
     else if (e.kind === 'second_yellow') out.push({ text: `Second yellow${at}`, kind: 'red' })
     else if (e.kind === 'red') out.push({ text: `Red card${at}`, kind: 'red' })
   }
-  if (props.keeper && (m.pen_saved ?? 0) > 0) out.push({ text: `Penalty saved${(m.pen_saved ?? 0) > 1 ? ` ×${m.pen_saved}` : ''}`, kind: 'decisive' })
+  if (props.keeper && !m.is_international && (m.pen_saved ?? 0) > 0) out.push({ text: `Penalty saved${(m.pen_saved ?? 0) > 1 ? ` ×${m.pen_saved}` : ''}`, kind: 'decisive' })
   return out
 }
 </script>
@@ -94,7 +94,7 @@ function tags(m: MatchRow): Tag[] {
             <td class="date num muted">{{ shortDay(m.match_date) }}</td>
             <td class="match">
               <span>{{ m.is_home ? 'vs' : 'at' }} <strong>{{ m.opponent }}</strong></span>
-              <span class="muted sub">{{ COMPETITION_SHORT[m.competition] ?? m.competition }} · {{ roundName(m.round) }}</span>
+              <span class="muted sub"><template v-if="m.is_international">{{ m.team }} · </template>{{ COMPETITION_SHORT[m.competition] ?? m.competition }} · {{ roundName(m.round) }}</span>
             </td>
             <td class="score num"><span class="res" :class="m.result" :aria-label="{ W: 'Won', D: 'Drew', L: 'Lost' }[m.result]">{{ m.result }}</span>{{ score(m) }}</td>
             <td class="r num">{{ m.minutes }}<span v-if="m.substitute" class="muted" title="came off the bench">*</span></td>
@@ -116,7 +116,7 @@ function tags(m: MatchRow): Tag[] {
         </tbody>
       </table>
     </div>
-    <p class="muted foot">* came off the bench. Big matches: Champions League knockouts (weighted by round) and games against teams in the top quarter of their league.</p>
+    <p class="muted foot">* came off the bench. Big matches: Champions League and national-team tournament knockouts (weighted by round), and league or Champions League games against teams in the top quarter of their league.</p>
   </div>
 </template>
 

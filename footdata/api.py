@@ -31,6 +31,8 @@ TOURNAMENTS: dict[int, str] = {
     1: "World Cup",
     4: "Euro Championship",
     9: "Copa America",
+    6: "Africa Cup of Nations",
+    7: "Asian Cup",
 }
 
 

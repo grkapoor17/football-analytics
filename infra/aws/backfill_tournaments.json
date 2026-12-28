@@ -1,11 +1,13 @@
 {
   "jobs": [
     {"season": 2026, "leagues": [1], "refresh_index": "if_missing"},
+    {"season": 2025, "leagues": [6], "refresh_index": "if_missing"},
     {"season": 2024, "leagues": [4, 9], "refresh_index": "if_missing"},
+    {"season": 2023, "leagues": [6, 7], "refresh_index": "if_missing"},
     {"season": 2022, "leagues": [1], "refresh_index": "if_missing"},
-    {"season": 2021, "leagues": [9], "refresh_index": "if_missing"},
+    {"season": 2021, "leagues": [6, 9], "refresh_index": "if_missing"},
     {"season": 2020, "leagues": [4], "refresh_index": "if_missing"},
-    {"season": 2019, "leagues": [9], "refresh_index": "if_missing"},
+    {"season": 2019, "leagues": [6, 9], "refresh_index": "if_missing"},
     {"season": 2018, "leagues": [1], "refresh_index": "if_missing"},
     {"season": 2016, "leagues": [4, 9], "refresh_index": "if_missing"}
   ]

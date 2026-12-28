@@ -119,7 +119,8 @@ const decisive = computed<EventRow[]>(() =>
   (file.value?.events ?? []).filter((e) => e.kind === 'winner' || e.kind === 'equaliser' || e.kind === 'shootout_save'))
 const cards = computed<EventRow[]>(() =>
   (file.value?.events ?? []).filter((e) => e.kind === 'yellow' || e.kind === 'second_yellow' || e.kind === 'red'))
-const penSaves = computed(() => (keeper.value ? (file.value?.matches ?? []).filter((m) => (m.pen_saved ?? 0) > 0) : []))
+// in-match penalty saves count for club matches (player_season.pen_saved); tournament shootouts are events
+const penSaves = computed(() => (keeper.value ? (file.value?.matches ?? []).filter((m) => !m.is_international && (m.pen_saved ?? 0) > 0) : []))
 function eventText(e: EventRow): string {
   if (e.kind === 'winner') return e.is_scorer ? 'Winning goal' : 'Assisted the winner'
   if (e.kind === 'equaliser') return e.is_scorer ? 'Late equaliser' : 'Assisted the equaliser'
@@ -129,7 +130,7 @@ function eventText(e: EventRow): string {
   return 'Straight red'
 }
 function teamHonours(t: TeamRow): number {
-  return ((t.ucl_winner ? 1 : 0) + (t.league_champion ? 0.6 : 0)) / 1.6
+  return (t.ucl_winner ? 1 : 0) + (t.league_champion ? 0.6 : 0)
 }
 const defensive = computed(() => ['CB', 'FB', 'GK'].includes(props.player.role))
 </script>
@@ -188,6 +189,7 @@ const defensive = computed(() => ['CB', 'FB', 'GK'].includes(props.player.role))
               <dd v-if="t.sub" class="sub muted">{{ t.sub }}</dd>
             </div>
           </dl>
+          <p class="muted small tiles-note">Club matches.<template v-if="player.tournament"> {{ player.tournament }} games are in the match log.</template></p>
           <ul class="facts">
             <li>Projected vote {{ ordinal(player.projected_rank) }}: {{ pct(player.projected_share, 1) }} of jury points</li>
             <li v-if="player.real_rank">Real result {{ ordinal(player.real_rank) }}: {{ pct(player.real_points_share ?? 0, 1) }} of points</li>
@@ -236,8 +238,10 @@ const defensive = computed(() => ['CB', 'FB', 'GK'].includes(props.player.role))
             </p>
             <p v-else class="eq">Under 180 weighted big-match minutes, so no big-match percentile: <strong>0 points</strong>.</p>
             <p class="muted small">
-              {{ player.big_apps }} big matches: Champions League knockouts count ×1.1 (round of 16) up to ×2 (final), and games
-              against teams in the top quarter of their league ×1. Full weight from 540 weighted minutes (six full big matches).
+              {{ player.big_apps }} big matches<template v-if="player.big_intl_apps">, {{ player.big_intl_apps }} of them for
+              {{ player.national_team ?? 'his country' }}</template>. Champions League and national-team tournament knockouts count
+              ×1.1 (round of 16) up to ×2 (final); league and Champions League games against teams in the top quarter of their
+              league ×1. Full weight from 540 weighted minutes (six full big matches).
             </p>
           </div>
           <StatPercentiles v-if="player.big_pct != null" :stats="file.stats" which="big" :peers="peers" color="var(--part-2)" />
@@ -255,7 +259,7 @@ const defensive = computed(() => ['CB', 'FB', 'GK'].includes(props.player.role))
             </p>
             <p class="muted small">
               The percentile is among {{ peers }}. A winning goal is worth 1, a late equaliser 0.6; ×1.5 from the 80th minute,
-              ×2 in Champions League knockouts, ×3 in the final; setting one up earns half.<template v-if="keeper"> Keepers also get
+              ×2 in Champions League and national-team tournament knockouts, ×3 in a final; setting one up earns half.<template v-if="keeper"> Keepers also get
               1 per penalty saved and 0.5 × stage per shootout save.</template>
             </p>
           </div>
@@ -292,8 +296,10 @@ const defensive = computed(() => ['CB', 'FB', 'GK'].includes(props.player.role))
               <strong>{{ points[3].toFixed(1) }} points</strong>
             </p>
             <p class="muted small">
-              Team = 0.45 × honours (Champions League 1, league title 0.6, the double = 1) + 0.30 × how far in the Champions League
+              Team = 0.45 × honours + 0.30 × how far in the Champions League
               + 0.25 × league strength (points per game, percentile across the top-5 leagues), weighted by his minutes at each club.
+              Honours: Champions League 1, league title 0.6, a tournament win (World Cup 1, Euros or Copa América 0.8, Africa Cup
+              of Nations or Asian Cup 0.6), added up and divided by 1.6 (so the double = 1), capped at 1.
               Share: his {{ defensive ? 'tackles, interceptions and blocks were' : 'goals + assists were' }}
               {{ pct(player.output_share ?? 0) }} of his team's {{ defensive ? 'defensive actions' : 'goals' }} in the matches he played.
             </p>
@@ -322,12 +328,20 @@ const defensive = computed(() => ['CB', 'FB', 'GK'].includes(props.player.role))
                 <div><dt>Honours value</dt><dd class="num">{{ f2(teamHonours(t)) }}</dd></div>
               </dl>
             </div>
+            <div v-if="player.tournament" class="team">
+              <h3>{{ player.national_team }} <span class="muted small">{{ player.tournament }}</span></h3>
+              <dl>
+                <div><dt>Reached</dt><dd>{{ intlStage }} <span v-if="player.won_intl" class="badge">Winners</span></dd></div>
+                <div><dt>Goals + assists</dt><dd class="num">{{ player.intl_goals ?? 0 }} + {{ player.intl_assists ?? 0 }}</dd></div>
+                <div><dt>Honours value</dt><dd class="num">+{{ f2(player.intl_honour) }}</dd></div>
+              </dl>
+            </div>
           </div>
-          <p v-if="player.tournament" class="muted small">
-            {{ player.tournament }} with {{ player.national_team }}: {{ intlStage }}.
-            National-team football isn't in the model ranking; it feeds the projected vote.
+          <p class="muted small">
+            A tournament win adds to the club honours above. Its knockout games also count as big matches and its winning goals
+            as decisive moments; its group games, minutes and per-90s don't count for season performance. Domestic cups aren't
+            in the data yet.
           </p>
-          <p class="muted small">Domestic cups aren't in the data yet.</p>
         </div>
 
         <!-- fair play -->
@@ -397,6 +411,7 @@ h3 { font-size: 13px; font-weight: 600; margin: 12px 0 8px; color: var(--ink-2);
 .tile dd { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.15; }
 .tile .sub { order: 2; font-size: 11px; font-weight: 400; line-height: 1.3; }
 .facts { margin: 12px 0 8px; padding-left: 18px; font-size: 14px; }
+.tiles-note { margin: 6px 0 0; }
 .facts li { margin: 2px 0; }
 .link { border: 0; background: none; padding: 0; margin-top: 8px; font-weight: 600; cursor: pointer; color: var(--ink-1); font-size: 14px; }
 .link:hover { text-decoration: underline; text-underline-offset: 3px; }

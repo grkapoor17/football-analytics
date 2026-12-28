@@ -1,7 +1,7 @@
 -- Projected vote: who the jury WILL pick (docs/projects/03-ballon-dor.md, "Projected vote").
 --
--- gold.player_tournament  one row per player per major international tournament (World Cup,
---                      Euros, Copa America), on the club season / award it counts for.
+-- (gold.player_tournament, one row per player per national-team tournament, is built in
+--  05_ballon_dor.sql: the model's honours use it too.)
 -- gold.vote_features   one row per player-season in the model pool: the model's pillar
 --                      scores plus what voters seem to reward (goals, trophies, position,
 --                      club prestige, Champions League knockout output, the summer's
@@ -12,41 +12,6 @@
 --
 -- The weights are fitted offline: the training data (past votes) changes once a year,
 -- and a linear model is just a weighted sum, so scoring it here is one join.
-
--- Stage reached, like ucl_stage. A player gets his team's stage if he played at least once.
--- Euro 2020's API season also lists the qualifiers (2019-20); only the tournament counts.
-CREATE OR REPLACE TABLE football.gold.player_tournament
-COMMENT 'Per player per World Cup / Euros / Copa America: stage reached, won, goals, assists; season = the club season (award) it counts for.'
-AS
-WITH tm AS (
-  SELECT * FROM football.gold.team_match
-  WHERE is_international AND round NOT LIKE 'Qualifying%' AND status IN ('FT', 'AET', 'PEN')
-),
-team_stage AS (
-  SELECT league_id, season, team_id,
-    max(CASE
-          WHEN round = 'Final' AND (result = 'W' OR won_shootout) THEN 1.0
-          WHEN round = 'Final' THEN 0.9
-          WHEN round IN ('Semi-finals', '3rd Place Final') THEN 0.8
-          WHEN round = 'Quarter-finals' THEN 0.6
-          WHEN round IN ('Round of 16', '8th Finals') THEN 0.4
-          WHEN round = 'Round of 32' THEN 0.3
-          ELSE 0.2 END) AS stage,
-    coalesce(max(round = 'Final' AND (result = 'W' OR won_shootout)), false) AS won
-  FROM tm GROUP BY ALL
-)
-SELECT p.club_season AS season, p.club_season + 1 AS award_year,
-       p.league_id, p.competition AS tournament, p.season AS edition,
-       p.player_id, max_by(p.player, length(p.player)) AS player, p.team_id, p.team,
-       count(*) AS apps, sum(p.minutes) AS minutes,
-       sum(coalesce(p.goals, 0)) AS goals, sum(coalesce(p.assists, 0)) AS assists,
-       coalesce(sum(CASE WHEN p.round NOT LIKE 'Group%' THEN coalesce(p.goals, 0) + coalesce(p.assists, 0) END), 0) AS ko_contrib,
-       ts.stage, ts.won
-FROM football.gold.player_match p
-JOIN tm ON tm.fixture_id = p.fixture_id AND tm.team_id = p.team_id
-JOIN team_stage ts ON ts.league_id = p.league_id AND ts.season = p.season AND ts.team_id = p.team_id
-WHERE p.played AND p.player_id IS NOT NULL
-GROUP BY p.club_season, p.league_id, p.competition, p.season, p.player_id, p.team_id, p.team, ts.stage, ts.won;
 
 CREATE OR REPLACE TABLE football.gold.vote_features
 COMMENT 'Projected-vote features per player-season (model pool: >= 900 minutes).'

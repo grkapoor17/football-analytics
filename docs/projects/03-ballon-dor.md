@@ -143,11 +143,21 @@ it overlaps "won" (a lost final adds nothing beyond the goals scored there). Wit
 
 ### International tournaments (2026-12-28)
 
-- World Cup (league id 1), Euros (4), Copa America (9), every edition from 2016: 10 tournaments, 503 matches + Euro 2020's 262
-  qualifiers (fetched with it, filtered out). Full player stats for all. A one-off backfill (`infra/aws/backfill_tournaments.json`),
-  not part of the daily jobs.
-- **Kept out of the club tables:** `is_international` in silver/gold; `player_season`, decisive moments, shootouts and red cards are
-  club-only, so the model ranking is unchanged.
+- World Cup (league id 1), Euros (4), Copa America (9), every edition from 2016; Africa Cup of Nations (6) 2019, 2021, 2023, 2025
+  and Asian Cup (7) 2023 (AFCON 2017 and Asian Cup 2019 have no player stats). One-off backfills
+  (`infra/aws/backfill_tournaments.json`), not part of the daily jobs.
+- **Qualifiers:** some API seasons include them (Euro 2020; AFCON 2019, whose qualifying groups are also called "Group Stage").
+  `silver.fixtures.is_qualifier` = a qualifying / preliminary round, or more than 60 days before that edition's final.
+- **In the model ranking (since 2026-12-28)**, where the award's criteria point; season performance, availability, role and team
+  strength stay club-only (3-7 matches, and not every player gets a tournament):
+  - big matches: tournament knockouts, weighted like the Champions League (×1.1 round of 16 … ×2 final; round of 32 and the
+    third-place match ×1); group games aren't big;
+  - decisive moments: winners, late equalisers and shootout saves; knockouts ×2, the final ×3;
+  - team and honours: a win adds to the club honours (World Cup 1, Euros / Copa 0.8, AFCON / Asian Cup 0.6; Champions League 1,
+    league 0.6), divided by 1.6 and capped at 1;
+  - fair play: tournament reds and second yellows count.
+- **An awarded final counts:** the data has the AFCON 2025 final as a walkover (Morocco 3–0 Senegal, status WO, no match
+  detail), so tournament stages come from the fixture list, not from matches with detail.
 - **Season mapping:** a tournament's API season is the calendar year. `club_season` = the season the match falls in (August
   boundary): Euro 2024 → 2023-24 (2024 award), the 2022 World Cup (Nov–Dec) → 2022-23, the 2026 World Cup → 2025-26.
 - `gold.player_tournament`: one row per player per tournament: apps, minutes, goals, assists, knockout goals + assists, stage
@@ -231,7 +241,7 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
 6. ✅ Databricks Free Edition: Unity Catalog, volume, bronze → silver MERGE + DQ as job `football_daily`, started by Step Functions (bundle in `databricks/`)
 7. ✅ Gold: player_match / team_match / referee_match; position groups and percentiles; model ranking v1; daily snapshots (`databricks/sql/05_ballon_dor.sql`)
 8. ✅ Projected-vote model and leave-one-season-out backtest (`ballon_dor/projected_vote.py`, `databricks/sql/06_projected_vote.sql`)
-   + ✅ International tournaments (World Cup / Euros / Copa America 2016-2026) as projected-vote features (`gold.player_tournament`)
+   + ✅ International tournaments (World Cup / Euros / Copa America / AFCON / Asian Cup) as projected-vote features and in the model ranking (`gold.player_tournament`)
 9. ⬜ Explanations with the number-checking guardrail
 10. 🟡 Vue 3 leaderboard on S3 + CloudFront (model vs. projected jury vs. fans, rank-over-time chart): built (`web/`, `footdata/publish.py`, `infra/aws/site.tf`); fans column waits for milestone 11
 11. ⬜ Fan votes: Express on Lambda + MongoDB Atlas, CDC into Databricks, MongoDB ↔ Delta count check
@@ -333,3 +343,12 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
   and AM/W; Ginter 2016-17, Holding 2016-17) picked a different role per run, which moves every percentile in both role groups.
   A tie now goes to the role he played most recently. Against the run before: 4 players change role, six top-50 places swap by
   one (score changes ≤ 0.08). The rest of the diff is float noise (≤ 0.002 on a part).
+
+**2026-12-28: tournaments in the model ranking**
+- Real winners' model rank, before → after: Benzema 2022 4 → 4, Messi 2023 4 → 1, Rodri 2024 5 → 2, Dembélé 2025 4 → 4,
+  Kane 2026 2 → 2 (winner in the top 3: 1/5 → 3/5). Mané 2022 (2nd) 29 → 14 with AFCON. Carvajal 2024 (4th) 29 → 49: his
+  honours were already capped (Champions League + La Liga), and his Euro quarter-final red now costs fair play.
+- Rank correlation with the real top 30, per award: 0.39/0.57/0.39/0.51/0.34 → 0.42/0.57/0.39/0.51/0.37.
+- Projected vote refitted (alpha 100): real top 5 in our top 10 18 → 20 of 25, top 10 in top 20 41 → 42 of 50, mean Spearman
+  (top 10) 0.42 → 0.46; winners' projected rank unchanged (1, 2, 6, 2, 1). The live 2026-27 season has no tournament, so its
+  model ranking doesn't change; the projected vote now has Mbappé 1st and Raphinha 2nd.

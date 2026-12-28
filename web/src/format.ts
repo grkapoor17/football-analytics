@@ -88,6 +88,7 @@ export function roundName(round: string | null): string {
 export const COMPETITION_SHORT: Record<string, string> = {
   'Premier League': 'PL', 'La Liga': 'LaLiga', 'Serie A': 'Serie A', Bundesliga: 'Bundesliga', 'Ligue 1': 'Ligue 1',
   'Champions League': 'UCL', 'UEFA Champions League': 'UCL',
+  'World Cup': 'World Cup', Euros: 'Euros', 'Copa America': 'Copa América', 'Africa Cup of Nations': 'AFCON', 'Asian Cup': 'Asian Cup',
 }
 
 export function shortDay(iso: string): string {
