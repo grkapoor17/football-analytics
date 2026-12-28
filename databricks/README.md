@@ -9,6 +9,17 @@ sql/01_bronze.sql   COPY INTO bronze.api_football_raw from /Volumes/football/bro
 sql/02_silver.sql   MERGE latest doc per match / per fixture list; rebuild the 5 typed tables
 sql/03_dq.sql       checks → silver.dq_results; raises (stops the job) if any FAIL
 sql/04_gold.sql     gold.team_match, gold.player_match, gold.referee_match
+sql/05_ballon_dor.sql  roles, team seasons, player seasons, gold.model_ranking (+ daily
+                    snapshot), backtest against the real votes
+```
+
+**Reference data:** `reference/ballon_dor_player_ids.csv` (real top 30 per award linked to
+API ids) is read from the `football.bronze.reference` volume. After changing it:
+
+```bash
+.venv/bin/python -m ballon_dor.match_players <pool.json>   # pool = export of gold.player_season
+databricks fs cp reference/ballon_dor_player_ids.csv \
+  dbfs:/Volumes/football/bronze/reference/ballon_dor_player_ids.csv --overwrite --profile football
 ```
 
 ```bash
@@ -23,7 +34,7 @@ documents, and the silver/gold tables are rebuilt atomically (`CREATE OR REPLACE
 table history).
 
 **One-time setup (already done):** catalog `football` (UI, Default Storage), schemas
-`bronze` / `silver` / `gold`, managed volume `football.bronze.raw`.
+`bronze` / `silver` / `gold`, managed volumes `football.bronze.raw` and `football.bronze.reference`.
 
 **When the DQ gate fails:** the job and the AWS run both fail and email you; gold keeps the
 last good version. See what failed:

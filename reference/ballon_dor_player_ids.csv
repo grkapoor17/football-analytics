@@ -1,0 +1,151 @@
+award_year,season,rank,player,nationality,position,club,points,api_player_id,api_name,method
+2022,2021-22,1,Karim Benzema,France,Forward,Real Madrid,549,759,Karim Benzema,exact
+2022,2021-22,2,Sadio Mané,Senegal,Forward,Liverpool,193,304,Sadio Mané,exact
+2022,2021-22,3,Kevin De Bruyne,Belgium,Midfielder,Manchester City,175,629,Kevin De Bruyne,exact
+2022,2021-22,4,Robert Lewandowski,Poland,Forward,Bayern Munich,170,521,Robert Lewandowski,exact
+2022,2021-22,5,Mohamed Salah,Egypt,Forward,Liverpool,116,306,Mohamed Salah,exact
+2022,2021-22,6,Kylian Mbappé,France,Forward,Paris Saint-Germain,85,278,Kylian Mbappé,exact
+2022,2021-22,7,Thibaut Courtois,Belgium,Goalkeeper,Real Madrid,82,730,Thibaut Courtois,exact
+2022,2021-22,8,Vinícius Júnior,Brazil,Forward,Real Madrid,61,762,Vinícius Júnior,exact
+2022,2021-22,9,Luka Modrić,Croatia,Midfielder,Real Madrid,20,754,Luka Modrić,exact
+2022,2021-22,10,Erling Haaland,Norway,Forward,Borussia Dortmund,18,1100,Erling Braut Haaland,surname+initial
+2022,2021-22,11,Son Heung-min,South Korea,Forward,Tottenham Hotspur,5,186,Heung-min Son,all parts+club
+2022,2021-22,12,Riyad Mahrez,Algeria,Midfielder,Manchester City,4,635,Riyad Mahrez,exact
+2022,2021-22,13,Sébastien Haller,Ivory Coast,Forward,Ajax,2,1826,Sébastien Haller,exact
+2022,2021-22,14,Fabinho,Brazil,Midfielder,Liverpool,2,299,Fabinho,exact
+2022,2021-22,14,Rafael Leão,Portugal,Forward,AC Milan,2,22236,Rafael Leão,exact
+2022,2021-22,16,Virgil van Dijk,Netherlands,Defender,Liverpool,1,290,Virgil van Dijk,exact
+2022,2021-22,17,Casemiro,Brazil,Midfielder,Real Madrid,1,747,Casemiro,exact
+2022,2021-22,17,Luis Díaz,Colombia,Midfielder,Liverpool,1,2489,Luis Díaz,exact
+2022,2021-22,17,Dušan Vlahović,Serbia,Forward,Juventus,1,30415,Dušan Vlahović,exact
+2022,2021-22,20,Cristiano Ronaldo,Portugal,Forward,Manchester United,0,874,Cristiano Ronaldo,exact
+2022,2021-22,20,Harry Kane,England,Forward,Tottenham Hotspur,0,184,Harry Kane,exact
+2022,2021-22,20,Trent Alexander-Arnold,England,Defender,Liverpool,0,283,Trent Alexander-Arnold,exact
+2022,2021-22,20,Phil Foden,England,Midfielder,Manchester City,0,631,Phil Foden,exact
+2022,2021-22,20,Bernardo Silva,Portugal,Midfielder,Manchester City,0,636,Bernardo Silva,exact
+2022,2021-22,20,João Cancelo,Portugal,Defender,Manchester City,0,855,João Cancelo,exact
+2022,2021-22,20,Joshua Kimmich,Germany,Midfielder,Bayern Munich,0,502,Joshua Kimmich,exact
+2022,2021-22,20,Mike Maignan,France,Goalkeeper,AC Milan,0,22221,Mike Maignan,exact
+2022,2021-22,20,Christopher Nkunku,France,Forward,RB Leipzig,0,269,Christopher Nkunku,exact
+2022,2021-22,20,Darwin Núñez,Uruguay,Forward,Benfica,0,51617,Darwin Núñez,exact
+2022,2021-22,20,Antonio Rüdiger,Germany,Defender,Chelsea,0,2285,Antonio Rüdiger,exact
+2023,2022-23,1,Lionel Messi,Argentina,Forward,Inter Miami,462,154,Lionel Messi,exact
+2023,2022-23,2,Erling Haaland,Norway,Forward,Manchester City,357,1100,Erling Haaland,exact
+2023,2022-23,3,Kylian Mbappé,France,Forward,Paris Saint-Germain,270,278,Kylian Mbappé,exact
+2023,2022-23,4,Kevin De Bruyne,Belgium,Midfielder,Manchester City,100,629,Kevin De Bruyne,exact
+2023,2022-23,5,Rodri,Spain,Midfielder,Manchester City,57,44,Rodri,exact
+2023,2022-23,6,Vinícius Júnior,Brazil,Forward,Real Madrid,49,762,Vinícius Júnior,exact
+2023,2022-23,7,Julián Álvarez,Argentina,Forward,Manchester City,28,6009,Julián Álvarez,exact
+2023,2022-23,8,Victor Osimhen,Nigeria,Forward,Napoli,24,2780,Victor Osimhen,exact
+2023,2022-23,9,Bernardo Silva,Portugal,Midfielder,Manchester City,20,636,Bernardo Silva,exact
+2023,2022-23,10,Luka Modrić,Croatia,Midfielder,Real Madrid,19,754,Luka Modrić,exact
+2023,2022-23,11,Mohamed Salah,Egypt,Forward,Liverpool,13,306,Mohamed Salah,exact
+2023,2022-23,12,Robert Lewandowski,Poland,Forward,Barcelona,12,521,Robert Lewandowski,exact
+2023,2022-23,13,Yassine Bounou,Morocco,Goalkeeper,Sevilla,10,2701,Bono,override
+2023,2022-23,14,İlkay Gündoğan,Germany,Midfielder,Manchester City,8,633,İlkay Gündoğan,exact
+2023,2022-23,15,Emiliano Martínez,Argentina,Goalkeeper,Aston Villa,7,19599,Emiliano Martínez,exact
+2023,2022-23,16,Karim Benzema,France,Forward,Real Madrid,6,759,Karim Benzema,exact
+2023,2022-23,17,Khvicha Kvaratskhelia,Georgia,Forward,Napoli,6,483,Khvicha Kvaratskhelia,exact
+2023,2022-23,18,Jude Bellingham,England,Midfielder,Borussia Dortmund,5,129718,Jude Bellingham,exact
+2023,2022-23,19,Harry Kane,England,Forward,Tottenham Hotspur,4,184,Harry Kane,exact
+2023,2022-23,20,Lautaro Martínez,Argentina,Forward,Inter Milan,4,217,Lautaro Martínez,exact
+2023,2022-23,21,Antoine Griezmann,France,Forward,Atlético Madrid,4,56,Antoine Griezmann,exact
+2023,2022-23,22,Kim Min-jae,South Korea,Defender,Napoli,3,2897,Min-jae Kim,all parts
+2023,2022-23,23,André Onana,Cameroon,Goalkeeper,Inter Milan,2,526,André Onana,exact
+2023,2022-23,24,Bukayo Saka,England,Forward,Arsenal,1,1460,Bukayo Saka,exact
+2023,2022-23,25,Joško Gvardiol,Croatia,Defender,RB Leipzig,1,129033,Joško Gvardiol,exact
+2023,2022-23,26,Jamal Musiala,|,Midfielder,Bayern Munich,0,181812,Jamal Musiala,exact
+2023,2022-23,27,Nicolò Barella,Italy,Midfielder,Inter Milan,0,30558,Nicolò Barella,exact
+2023,2022-23,28,Randal Kolo Muani,France,Forward,Eintracht Frankfurt,0,21104,Randal Kolo Muani,exact
+2023,2022-23,28,Martin Ødegaard,Norway,Midfielder,Arsenal,0,37127,Martin Ødegaard,exact
+2023,2022-23,30,Rúben Dias,Portugal,Defender,Manchester City,0,567,Rúben Dias,exact
+2024,2023-24,1,Rodri,Spain,Midfielder,Manchester City,1170,44,Rodri,exact
+2024,2023-24,2,Vinícius Júnior,Brazil,Forward,Real Madrid,1129,762,Vinícius Júnior,exact
+2024,2023-24,3,Jude Bellingham,England,Midfielder,Real Madrid,917,129718,Jude Bellingham,exact
+2024,2023-24,4,Dani Carvajal,Spain,Defender,Real Madrid,550,733,Daniel Carvajal,surname+initial
+2024,2023-24,5,Erling Haaland,Norway,Forward,Manchester City,432,1100,Erling Haaland,exact
+2024,2023-24,6,Kylian Mbappé,France,Forward,Paris Saint-Germain,420,278,Kylian Mbappé,exact
+2024,2023-24,7,Lautaro Martínez,Argentina,Forward,Inter Milan,402,217,Lautaro Martínez,exact
+2024,2023-24,8,Lamine Yamal,Spain,Forward,Barcelona,383,386828,Lamine Yamal,exact
+2024,2023-24,9,Toni Kroos,Germany,Midfielder,Real Madrid,291,752,Toni Kroos,exact
+2024,2023-24,10,Harry Kane,England,Forward,Bayern Munich,201,184,Harry Kane,exact
+2024,2023-24,11,Phil Foden,England,Midfielder,Manchester City,157,631,Phil Foden,exact
+2024,2023-24,12,Florian Wirtz,Germany,Midfielder,Bayer Leverkusen,101,203224,Florian Wirtz,exact
+2024,2023-24,13,Dani Olmo,Spain,Midfielder,RB Leipzig,86,1323,Dani Olmo,exact
+2024,2023-24,14,Ademola Lookman,Nigeria,Forward,Atalanta,82,18767,Ademola Lookman,exact
+2024,2023-24,15,Nico Williams,Spain,Forward,Athletic Bilbao,73,183799,Nico Williams,exact
+2024,2023-24,16,Granit Xhaka,,Midfielder,Bayer Leverkusen,60,1464,Granit Xhaka,exact
+2024,2023-24,17,Federico Valverde,Uruguay,Midfielder,Real Madrid,58,756,Federico Valverde,exact
+2024,2023-24,18,Emiliano Martínez,Argentina,Goalkeeper,Aston Villa,28,19599,Emiliano Martínez,exact
+2024,2023-24,19,Martin Ødegaard,Norway,Midfielder,Arsenal,16,37127,Martin Ødegaard,exact
+2024,2023-24,20,Hakan Çalhanoğlu,Turkey,Midfielder,Inter Milan,15,1640,Hakan Çalhanoğlu,exact
+2024,2023-24,21,Bukayo Saka,England,Forward,Arsenal,14,1460,Bukayo Saka,exact
+2024,2023-24,22,Antonio Rüdiger,Germany,Defender,Real Madrid,13,2285,Antonio Rüdiger,exact
+2024,2023-24,23,Rúben Dias,Portugal,Defender,Manchester City,8,567,Rúben Dias,exact
+2024,2023-24,24,William Saliba,France,Defender,Arsenal,8,22090,William Saliba,exact
+2024,2023-24,25,Cole Palmer,England,Forward,Chelsea,7,152982,Cole Palmer,exact
+2024,2023-24,26,Declan Rice,England,Midfielder,Arsenal,5,2937,Declan Rice,exact
+2024,2023-24,27,Vitinha,Portugal,Midfielder,Paris Saint-Germain,5,128384,Vitinha,exact+club
+2024,2023-24,28,Álex Grimaldo,Spain,Defender,Bayer Leverkusen,2,563,Alejandro Grimaldo,surname+initial
+2024,2023-24,29,Artem Dovbyk,Ukraine,Forward,Girona,0,15811,Artem Dovbyk,exact
+2024,2023-24,29,Mats Hummels,Germany,Defender,Borussia Dortmund,0,501,Mats Hummels,exact
+2025,2024-25,1,Ousmane Dembélé,France,Forward,Paris Saint-Germain,1380,153,Ousmane Dembélé,exact
+2025,2024-25,2,Lamine Yamal,Spain,Forward,Barcelona,1059,386828,Lamine Yamal,exact
+2025,2024-25,3,Vitinha,Portugal,Midfielder,Paris Saint-Germain,703,128384,Vitinha,exact+club
+2025,2024-25,4,Mohamed Salah,Egypt,Forward,Liverpool,657,306,Mohamed Salah,exact
+2025,2024-25,5,Raphinha,Brazil,Forward,Barcelona,620,1496,Raphinha,exact
+2025,2024-25,6,Achraf Hakimi,Morocco,Defender,Paris Saint-Germain,484,9,Achraf Hakimi,exact
+2025,2024-25,7,Kylian Mbappé,France,Forward,Real Madrid,378,278,Kylian Mbappé,exact
+2025,2024-25,8,Cole Palmer,England,Forward,Chelsea,211,152982,Cole Palmer,exact
+2025,2024-25,9,Gianluigi Donnarumma,Italy,Goalkeeper,Paris Saint-Germain,172,1622,Gianluigi Donnarumma,exact
+2025,2024-25,10,Nuno Mendes,Portugal,Defender,Paris Saint-Germain,171,263482,Nuno Mendes,exact
+2025,2024-25,11,Pedri,Spain,Midfielder,Barcelona,124,133609,Pedri,exact
+2025,2024-25,12,Khvicha Kvaratskhelia,Georgia,Forward,Napoli<br> Paris Saint-Germain,123,483,Khvicha Kvaratskhelia,exact
+2025,2024-25,13,Harry Kane,England,Forward,Bayern Munich,112,184,Harry Kane,exact
+2025,2024-25,14,Désiré Doué,France,Midfielder,Paris Saint-Germain,74,343027,Désiré Doué,exact
+2025,2024-25,15,Viktor Gyökeres,Sweden,Forward,Sporting CP,56,18979,Viktor Gyökeres,exact
+2025,2024-25,16,Vinícius Júnior,Brazil,Forward,Real Madrid,51,762,Vinícius Júnior,exact
+2025,2024-25,17,Robert Lewandowski,Poland,Forward,Barcelona,49,521,Robert Lewandowski,exact
+2025,2024-25,18,Scott McTominay,Scotland,Midfielder,Manchester United<br> Napoli,45,903,Scott McTominay,exact
+2025,2024-25,19,João Neves,Portugal,Midfielder,Paris Saint-Germain,40,335051,João Neves,exact
+2025,2024-25,20,Lautaro Martínez,Argentina,Forward,Inter Milan,37,217,Lautaro Martínez,exact
+2025,2024-25,21,Serhou Guirassy,Guinea,Forward,Borussia Dortmund,25,21393,Serhou Guirassy,exact
+2025,2024-25,22,Alexis Mac Allister,Argentina,Midfielder,Liverpool,21,6716,Alexis Mac Allister,exact
+2025,2024-25,23,Jude Bellingham,England,Midfielder,Real Madrid,21,129718,Jude Bellingham,exact
+2025,2024-25,24,Fabián Ruiz,Spain,Midfielder,Paris Saint-Germain,20,328,Fabián Ruiz,exact
+2025,2024-25,25,Denzel Dumfries,Netherlands,Defender,Inter Milan,20,226,Denzel Dumfries,exact
+2025,2024-25,26,Erling Haaland,Norway,Forward,Manchester City,18,1100,Erling Haaland,exact
+2025,2024-25,27,Declan Rice,England,Midfielder,Arsenal,13,2937,Declan Rice,exact
+2025,2024-25,28,Virgil van Dijk,Netherlands,Defender,Liverpool,7,290,Virgil van Dijk,exact
+2025,2024-25,29,Florian Wirtz,Germany,Midfielder,Bayer Leverkusen,5,203224,Florian Wirtz,exact
+2025,2024-25,30,Michael Olise,France,Forward,Bayern Munich,4,19617,Michael Olise,exact
+2026,2025-26,1,Harry Kane,England,Forward,Bayern Munich,1055,184,Harry Kane,exact
+2026,2025-26,2,Kylian Mbappé,France,Forward,Real Madrid,1027,278,Kylian Mbappé,exact
+2026,2025-26,3,Lamine Yamal,Spain,Forward,Barcelona,881,386828,Lamine Yamal,exact
+2026,2025-26,4,Rodri,Spain,Midfielder,Manchester City,726,44,Rodri,exact
+2026,2025-26,5,Lionel Messi,Argentina,Forward,Inter Miami,612,,,not in the top-5 leagues / UCL pool
+2026,2025-26,6,Khvicha Kvaratskhelia,Georgia,Forward,Paris Saint-Germain,541,483,Khvicha Kvaratskhelia,exact
+2026,2025-26,7,Ousmane Dembélé,France,Forward,Paris Saint-Germain,418,153,Ousmane Dembélé,exact
+2026,2025-26,8,Erling Haaland,Norway,Forward,Manchester City,378,1100,Erling Haaland,exact
+2026,2025-26,9,Michael Olise,France,Forward,Bayern Munich,296,19617,Michael Olise,exact
+2026,2025-26,10,Fabián Ruiz,Spain,Midfielder,Paris Saint-Germain,201,328,Fabián Ruiz,exact
+2026,2025-26,11,Jude Bellingham,England,Midfielder,Real Madrid,107,129718,Jude Bellingham,exact
+2026,2025-26,12,Pau Cubarsí,Spain,Defender,Barcelona,101,396623,Pau Cubarsí,exact
+2026,2025-26,13,Achraf Hakimi,Morocco,Defender,Paris Saint-Germain,65,9,Achraf Hakimi,exact
+2026,2025-26,14,Vitinha,Portugal,Midfielder,Paris Saint-Germain,59,128384,Vitinha,exact+club
+2026,2025-26,15,Declan Rice,England,Midfielder,Arsenal,57,2937,Declan Rice,exact
+2026,2025-26,16,Ferran Torres,Spain,Forward,Barcelona,44,931,Ferran Torres,exact
+2026,2025-26,17,Vinícius Júnior,Brazil,Forward,Real Madrid,26,762,Vinicius Júnior,exact
+2026,2025-26,18,Marc Cucurella,Spain,Defender,Chelsea,16,47380,Marc Cucurella,exact
+2026,2025-26,19,João Neves,Portugal,Midfielder,Paris Saint-Germain,15,335051,João Neves,exact
+2026,2025-26,20,Willian Pacho,Ecuador,Defender,Paris Saint-Germain,12,16367,Willian Pacho,exact
+2026,2025-26,21,Gabriel Magalhães,Brazil,Defender,Arsenal,11,22224,Gabriel Magalhães,exact
+2026,2025-26,22,Lautaro Martínez,Argentina,Forward,Inter Milan,11,217,Lautaro Martínez,exact
+2026,2025-26,23,Nuno Mendes,Portugal,Defender,Paris Saint-Germain,8,263482,Nuno Mendes,exact
+2026,2025-26,24,Luis Díaz,Colombia,Forward,Bayern Munich,8,2489,Luis Díaz,exact
+2026,2025-26,25,Marquinhos,Brazil,Defender,Paris Saint-Germain,7,257,Marquinhos,exact
+2026,2025-26,26,Dayot Upamecano,France,Defender,Bayern Munich,5,1149,Dayot Upamecano,exact
+2026,2025-26,27,Bruno Fernandes,Portugal,Midfielder,Manchester United,5,1485,Bruno Fernandes,exact
+2026,2025-26,28,Julián Quiñones,Mexico,Forward,Al-Qadsiah,4,,,not in the top-5 leagues / UCL pool
+2026,2025-26,29,Sadio Mané,Senegal,Forward,Al Nassr,2,,,not in the top-5 leagues / UCL pool
+2026,2025-26,29,William Saliba,France,Defender,Arsenal,2,22090,William Saliba,exact
