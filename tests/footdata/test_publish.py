@@ -115,3 +115,46 @@ def test_index_is_written_last():
     files = pub.build([row(2026, 1, 1, 1)], [], [], [], None, NOW)
     pub.publish(files, lambda name, body: written.append((name, json.loads(body))))
     assert written[-1][0] == "index.json" and len(written) == 3
+
+
+def test_rows_say_whether_a_photo_is_stored():
+    files = pub.build([row(2026, 1, 1, 1), row(2026, 2, 2, 2)], [], [], [], None, NOW, photos={1})
+    assert [(p["player_id"], p["photo"]) for p in files["season-2026.json"]["players"]] == [(1, True), (2, False)]
+
+
+def test_photo_sync_fetches_only_missing_or_stale_and_survives_failures():
+    from datetime import timedelta
+    fresh, stale = NOW - timedelta(days=2), NOW - timedelta(days=pub.PHOTO_MAX_AGE_DAYS + 1)
+    stored = {1: fresh, 2: stale, 3: stale}
+    asked, put = [], {}
+
+    def download(pid):
+        asked.append(pid)
+        if pid == 3:
+            raise RuntimeError("media server down")
+        return None if pid == 5 else f"png{pid}".encode()
+
+    have, counts = pub.sync_photos({1, 2, 3, 4, 5}, stored, NOW, download, put.__setitem__)
+    assert sorted(asked) == [2, 3, 4, 5]          # 1 is fresh: not fetched again
+    assert put == {2: b"png2", 4: b"png4"}
+    assert have == {1, 2, 3, 4}                   # 3 keeps its old photo; 5 has none
+    assert counts == {"photos_fetched": 2, "photos_missing": 1, "photos_failed": 1}
+
+
+def test_download_photo_none_on_404_and_png_on_200():
+    class Resp:
+        def __init__(self, code, ctype, body=b""):
+            self.status_code, self.headers, self.content = code, {"content-type": ctype}, body
+
+    class Session:
+        def __init__(self, resp):
+            self.resp, self.urls = resp, []
+
+        def get(self, url, timeout):
+            self.urls.append(url)
+            return self.resp
+
+    s = Session(Resp(200, "image/png", b"PNG"))
+    assert pub.download_photo(278, s) == b"PNG"
+    assert s.urls == ["https://media.api-sports.io/football/players/278.png"]
+    assert pub.download_photo(9, Session(Resp(404, "text/html"))) is None

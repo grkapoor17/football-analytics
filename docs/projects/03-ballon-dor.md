@@ -249,7 +249,12 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
   breakdown, the facts and the rank-over-time chart. Links: `?season=&rank=projected&player=`. Past seasons' projections are
   in-sample (the final fit has seen them); the page says so and points to the backtest.
 - **Hosting:** private S3 bucket + CloudFront (origin access control, default `*.cloudfront.net` domain, PriceClass_100).
-  `scripts/deploy_site.sh` uploads the build; it never touches `data/`.
+  `scripts/deploy_site.sh` uploads the build; it never touches `data/` or `img/`.
+- **Player photos** (added 2026-12-28): the publish step copies API-Football's headshots
+  (`media.api-sports.io/football/players/<id>.png`, 150×150) into `img/players/` in the site bucket, so the page never links to
+  their server; new players are fetched each run and stored ones refreshed after 30 days. Media requests don't use the API
+  quota (checked: 0 requests counted). Rows carry `photo: true`; the page falls back to initials. They are current photos, so
+  old seasons show players in today's kits.
 
 ## Open questions
 

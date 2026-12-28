@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import type { History, Player } from '../types'
 import { PARTS, ROLE_NAMES, ordinal, partPoints, pct, stageName } from '../format'
 import RankChart from './RankChart.vue'
+import PlayerPhoto from './PlayerPhoto.vue'
 
 const props = defineProps<{ player: Player; history: History | null }>()
 const points = computed(() => partPoints(props.player))
@@ -25,6 +26,18 @@ const line = computed(() => props.history?.players[String(props.player.player_id
 
 <template>
   <div class="detail">
+    <div class="head wide">
+      <PlayerPhoto :id="player.player_id" :name="player.player" :photo="player.photo" :size="88" />
+      <div>
+        <p class="name">{{ player.player }}</p>
+        <p class="muted">{{ player.team }} · {{ ROLE_NAMES[player.role] }}</p>
+        <p class="ranks secondary">
+          Model <strong class="num">{{ ordinal(player.model_rank) }}</strong> ·
+          projected vote <strong class="num">{{ ordinal(player.projected_rank) }}</strong>
+          <template v-if="player.real_rank"> · real <strong class="num">{{ ordinal(player.real_rank) }}</strong></template>
+        </p>
+      </div>
+    </div>
     <div class="col">
       <h3>Model score {{ player.score.toFixed(1) }}</h3>
       <table class="parts">
@@ -78,6 +91,10 @@ const line = computed(() => props.history?.players[String(props.player.player_id
 <style scoped>
 .detail { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(220px, 1fr); gap: 16px 40px; padding-top: 8px; }
 .wide { grid-column: 1 / -1; }
+.head { display: flex; align-items: center; gap: 16px; padding-top: 8px; }
+.head p { margin: 0; }
+.head .name { font-size: 20px; font-weight: 650; line-height: 1.2; }
+.head .ranks { margin-top: 4px; font-size: 14px; }
 h3 { font-size: 13px; font-weight: 600; margin: 8px 0; color: var(--ink-2); }
 .parts { border-collapse: collapse; width: 100%; font-size: 14px; }
 .parts th, .parts td { padding: 3px 0; border: 0; text-align: left; font-weight: 400; }

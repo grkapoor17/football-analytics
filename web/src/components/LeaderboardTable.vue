@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import type { History, Player, Ranking } from '../types'
 import { PARTS, ROLE_NAMES, pct } from '../format'
 import PartsBar from './PartsBar.vue'
+import PlayerPhoto from './PlayerPhoto.vue'
 import PlayerDetail from './PlayerDetail.vue'
 
 const props = defineProps<{
@@ -72,8 +73,11 @@ function gapLabel(p: Player): string {
             <td class="name">
               <button :aria-expanded="open === p.player_id" :aria-controls="`detail-${p.player_id}`"
                       @click="open = open === p.player_id ? null : p.player_id">
-                <span class="player">{{ p.player }}</span>
-                <span class="meta muted">{{ p.team }} · {{ ROLE_NAMES[p.role] }}</span>
+                <PlayerPhoto :id="p.player_id" :name="p.player" :photo="p.photo" :size="40" />
+                <span class="who">
+                  <span class="player">{{ p.player }}</span>
+                  <span class="meta muted">{{ p.team }} · {{ ROLE_NAMES[p.role] }}</span>
+                </span>
               </button>
             </td>
             <td class="other num">
@@ -123,7 +127,8 @@ tbody tr:last-child td { border-bottom: 0; }
 tr.open td { background: var(--wash); border-bottom-color: transparent; }
 .rank { width: 44px; text-align: right; font-weight: 600; }
 th.rank { text-align: right; }
-.name button { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; display: flex; flex-direction: column; }
+.name button { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; }
+.who { display: flex; flex-direction: column; min-width: 0; }
 .name button:hover .player { text-decoration: underline; text-underline-offset: 3px; }
 .name button:focus-visible { outline: 2px solid var(--series-jury); outline-offset: 2px; border-radius: 4px; }
 .player { font-weight: 600; }
@@ -138,11 +143,13 @@ th.rank { text-align: right; }
 .real { width: 56px; text-align: right; }
 .ga { width: 110px; white-space: nowrap; }
 .detail-row td { background: var(--wash); padding: 4px 16px 20px 56px; }
+td.rank { font-size: 15px; }
 .more { margin-top: 12px; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
 .note { font-size: 13px; margin-top: 8px; }
 @media (max-width: 720px) {
   .hide-sm { display: none; }
   .score { width: 160px; }
   .detail-row td { padding-left: 16px; }
+  .name button { gap: 8px; }
 }
 </style>

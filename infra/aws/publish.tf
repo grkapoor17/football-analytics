@@ -1,6 +1,7 @@
 # football-publish: after the Databricks job succeeds, reads the leaderboard tables through
 # the SQL Statement API and writes data/*.json into the site bucket
-# (footdata.publish.publish_handler). Its role can write only under data/ in that bucket.
+# (footdata.publish.publish_handler), and copies player photos from API-Football's media
+# server to img/players/. Its role can write only under data/ and img/players/ in that bucket.
 
 resource "aws_iam_role" "publish" {
   name = "${local.name}-publish-lambda"
@@ -37,7 +38,14 @@ resource "aws_iam_role_policy" "publish" {
         Sid      = "WriteSiteData"
         Effect   = "Allow"
         Action   = "s3:PutObject"
-        Resource = "${aws_s3_bucket.site.arn}/data/*"
+        Resource = ["${aws_s3_bucket.site.arn}/data/*", "${aws_s3_bucket.site.arn}/img/players/*"]
+      },
+      {
+        Sid       = "ListStoredPhotos"
+        Effect    = "Allow"
+        Action    = "s3:ListBucket"
+        Resource  = aws_s3_bucket.site.arn
+        Condition = { StringLike = { "s3:prefix" = ["img/players/*"] } }
       },
     ]
   })

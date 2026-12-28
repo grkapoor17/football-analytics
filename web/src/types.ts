@@ -51,6 +51,7 @@ export interface Player {
   intl_assists: number | null
   real_rank: number | null
   real_points_share: number | null
+  photo?: boolean // a headshot is stored at img/players/<player_id>.png
 }
 
 export interface Outside {
