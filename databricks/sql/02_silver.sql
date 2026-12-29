@@ -144,7 +144,11 @@ SELECT
   s:shots:on::int                            AS shots_on,
   s:passes:total::int                        AS passes,
   s:passes:key::int                          AS key_passes,
-  try_cast(s:passes:accuracy::string AS INT) AS passes_accurate,  -- a count per match, despite the name
+  -- a count per match, despite the name; before 2020-21 the API sends a percentage ("86%") instead,
+  -- so the count is worked out from the total
+  CASE WHEN endswith(s:passes:accuracy::string, '%')
+       THEN CAST(round(s:passes:total::int * try_cast(replace(s:passes:accuracy::string, '%', '') AS DOUBLE) / 100) AS INT)
+       ELSE try_cast(s:passes:accuracy::string AS INT) END AS passes_accurate,
   s:tackles:total::int                       AS tackles,
   s:tackles:blocks::int                      AS blocks,
   s:tackles:interceptions::int               AS interceptions,
