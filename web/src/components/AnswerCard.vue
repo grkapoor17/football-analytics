@@ -39,13 +39,13 @@ const answer = computed<Seg[]>(() => {
   if (props.meta.live) {
     if (props.ranking === 'model') {
       return same
-        ? [{ t: m.player, b: true }, { t: ` tops the model ranking on ${m.score.toFixed(1)} and leads the projected vote too.` }]
-        : [{ t: m.player, b: true }, { t: ` tops the model ranking on ${m.score.toFixed(1)}. The projected vote has ` }, { t: v.player, b: true }, { t: ' first.' }]
+        ? [{ t: m.player, b: true }, { t: ` tops the merit ranking on ${m.score.toFixed(1)} and leads the jury forecast too.` }]
+        : [{ t: m.player, b: true }, { t: ` tops the merit ranking on ${m.score.toFixed(1)}. The jury forecast has ` }, { t: v.player, b: true }, { t: ' first.' }]
     }
-    return [{ t: v.player, b: true }, { t: `, with ${pct(v.projected_share, 1)} of the jury's points. The model ranking has him ${ordinal(v.model_rank)}.` }]
+    return [{ t: v.player, b: true }, { t: `, with ${pct(v.projected_share, 1)} of the jury's points. The merit ranking has him ${ordinal(v.model_rank)}.` }]
   }
   const lead = props.ranking === 'model' ? m : v
-  const how = props.ranking === 'model' ? `The model picks ` : `The projected vote has `
+  const how = props.ranking === 'model' ? `The merit ranking picks ` : `The jury forecast has `
   const detail = props.ranking === 'model' ? ` (score ${m.score.toFixed(1)})` : ` first (${pct(v.projected_share, 1)} of points)`
   if (w && w.player_id === lead.player_id) {
     return [{ t: how }, { t: lead.player, b: true }, { t: `${detail}, and the jury agreed.` }]
@@ -64,7 +64,7 @@ const stats = computed(() => {
   const p = leader.value
   return [
     props.ranking === 'model'
-      ? { label: 'Model score', value: p.score.toFixed(1) }
+      ? { label: 'Merit score', value: p.score.toFixed(1) }
       : { label: 'Share of jury points', value: pct(p.projected_share, 1) },
     { label: 'Goals', value: String(p.goals) },
     { label: 'Assists', value: String(p.assists) },
@@ -98,7 +98,7 @@ watchEffect(async () => {
       <p class="foot">
         <button class="link" @click="emit('open', leader.player_id)">See {{ leader.player }}'s breakdown</button>
         <span v-if="meta.live"> · {{ pct(meta.season_progress) }} of the league season played · data as of {{ shortDate(generatedAt) }}</span>
-        <span v-else-if="ranking === 'projected'"> · past projections have seen the result</span>
+        <span v-else-if="ranking === 'projected'"> · past forecasts have seen the result</span>
       </p>
     </div>
     <div class="who">

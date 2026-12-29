@@ -13,6 +13,8 @@ A weekly leaderboard of the top Ballon d'Or candidates, with two rankings side b
 | **Model ranking** | Who *should* win, judged on the official criteria with every position treated fairly | Neutral by design |
 | **Projected vote** | Who *will* win, given how the jury has actually voted | Learned from past voting, so it includes the jury's lean toward forwards and trophies |
 
+On the site these are labelled **Merit ranking** and **Jury forecast** (since 2026-12-29), so a reader doesn't need to know what "the model" is. Code, tables and URLs keep `model` / `projected`.
+
 Where the two disagree is the story ("the model has Saliba 4th; voters will have him 19th").
 Every ranked player gets a breakdown of their score plus a short written explanation.
 

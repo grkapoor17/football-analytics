@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Rank over time, model vs projected vote, for one player. Rank 1 at the top.
+// Rank over time, merit ranking vs jury forecast, for one player. Rank 1 at the top.
 // 2px lines, end dots with a surface ring, direct end labels + a legend, and a
 // crosshair that snaps to the nearest day with one tooltip for both series.
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
@@ -10,7 +10,7 @@ const props = defineProps<{ dates: string[]; model: (number | null)[]; projected
 const el = ref<HTMLDivElement | null>(null)
 const width = ref(560)
 const H = 180
-const M = { top: 14, right: 96, bottom: 26, left: 36 }
+const M = { top: 14, right: 112, bottom: 26, left: 36 }
 let ro: ResizeObserver | null = null
 onMounted(() => {
   if (!el.value) return
@@ -20,8 +20,8 @@ onMounted(() => {
 onBeforeUnmount(() => ro?.disconnect())
 
 const series = computed(() => [
-  { key: 'model', name: 'Model', color: 'var(--series-model)', values: props.model },
-  { key: 'projected', name: 'Projected vote', color: 'var(--series-jury)', values: props.projected },
+  { key: 'model', name: 'Merit ranking', color: 'var(--series-model)', values: props.model },
+  { key: 'projected', name: 'Jury forecast', color: 'var(--series-jury)', values: props.projected },
 ])
 const worst = computed(() => Math.max(5, ...[...props.model, ...props.projected].filter((v): v is number => v != null)))
 const yMax = computed(() => Math.ceil(worst.value / 5) * 5)
@@ -88,7 +88,7 @@ const tipLeft = computed(() => (hover.value == null ? 0 : Math.min(x(hover.value
       </span>
     </div>
     <svg :width="width" :height="H" role="img"
-         :aria-label="`Rank over time: model ${model.filter((v) => v != null).length ? ordinal(last(model)?.v ?? 0) : 'n/a'}, projected vote ${projected.filter((v) => v != null).length ? ordinal(last(projected)?.v ?? 0) : 'n/a'} on the latest day`">
+         :aria-label="`Rank over time: merit ranking ${model.filter((v) => v != null).length ? ordinal(last(model)?.v ?? 0) : 'n/a'}, jury forecast ${projected.filter((v) => v != null).length ? ordinal(last(projected)?.v ?? 0) : 'n/a'} on the latest day`">
       <g class="grid">
         <line v-for="t in ticks" :key="t" :x1="M.left" :x2="M.left + iw" :y1="y(t)" :y2="y(t)" />
       </g>
@@ -102,7 +102,7 @@ const tipLeft = computed(() => (hover.value == null ? 0 : Math.min(x(hover.value
         <path :d="path(s.values)" fill="none" :stroke="s.color" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
         <template v-if="s.end">
           <circle :cx="x(s.end.i)" :cy="y(s.end.v)" r="4" :fill="s.color" stroke="var(--surface)" stroke-width="2" />
-          <text class="end" :x="x(s.end.i) + 10" :y="s.ly + 4">{{ s.name === 'Model' ? 'Model' : 'Vote' }} {{ ordinal(s.end.v) }}</text>
+          <text class="end" :x="x(s.end.i) + 10" :y="s.ly + 4">{{ s.key === 'model' ? 'Merit' : 'Forecast' }} {{ ordinal(s.end.v) }}</text>
         </template>
       </g>
       <rect :x="M.left - 8" :y="M.top" :width="iw + 16" :height="ih" fill="transparent" tabindex="0"
