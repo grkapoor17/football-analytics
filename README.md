@@ -52,13 +52,14 @@ EventBridge Scheduler (00:30 UTC)
 Site: Vue 3 + TypeScript, private S3 bucket behind CloudFront, served on jury.football by a Cloudflare Worker
 ```
 
-- **Data**: 24,000+ matches and nearly 850,000 player-match rows from 2015-16 on: Premier League, La Liga, Serie A,
-  Bundesliga, Ligue 1, Champions League, and the World Cup, Euros, Copa América, Africa Cup of Nations and Asian Cup.
+- **Data**: 26,000+ matches and 900,000+ player-match rows from 2015-16 on: Premier League, La Liga, Serie A,
+  Bundesliga, Ligue 1, Champions League, the domestic cups (FA Cup, Copa del Rey, Coppa Italia, DFB-Pokal, Coupe de
+  France: only ties with a top-flight club), and the World Cup, Euros, Copa América, Africa Cup of Nations and Asian Cup.
 - **Data quality**: every run checks score vs. player goals vs. goal events, coverage, full round-robins, key
   uniqueness and minutes. A FAIL stops the job before gold, so a bad load never reaches the site.
 - **Merit ranking** (`databricks/sql/05_ballon_dor.sql`): position-relative percentiles over per-90 stat sets,
   big-match weighting by round and opponent strength, decisive points from the running score of each match, team
-  honours and strength weighted by minutes at each club.
+  honours (league, Champions League, domestic cup, national-team tournament) and strength weighted by minutes at each club.
 - **Jury forecast** (`ballon_dor/projected_vote.py`, `databricks/sql/06_projected_vote.sql`): ridge regression on
   sqrt(points share) with standardised features, fitted offline with numpy; the job scores it with a join.
 - **Infrastructure**: everything in Terraform (`infra/`); secrets in SSM Parameter Store, never in state or git. The

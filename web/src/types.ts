@@ -42,6 +42,8 @@ export interface Player {
   rating: number | null
   won_league: boolean
   won_ucl: boolean
+  won_cup: boolean
+  cup_won: string | null // the domestic cup he won (FA Cup, Copa del Rey, ...)
   ucl_stage: number
   tournament: string | null
   national_team: string | null
@@ -109,6 +111,7 @@ export interface MatchRow {
   pen_saved: number | null
   big_w: number // 0 = not a big match; 1 = top-quarter opponent; up to 2 = a Champions League or tournament final
   is_international: boolean
+  is_cup: boolean // a domestic cup match
 }
 
 export type EventKind = 'winner' | 'equaliser' | 'shootout_save' | 'yellow' | 'second_yellow' | 'red'
@@ -144,6 +147,9 @@ export interface TeamRow {
   strength: number | null
   ucl_stage: number | null
   ucl_winner: boolean | null
+  cup_competition: string | null
+  cup_round: string | null // the last round the club played in the cup
+  cup_winner: boolean | null
 }
 
 export interface PlayerFile {

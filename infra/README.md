@@ -66,6 +66,10 @@ eval "$(terraform -chdir=infra/aws output -raw run_now)"
   the next run picks it up. Nothing is lost: the sync cursor only moves after a
   successful upload, so the next run sends everything it missed.
 - **Re-send everything to Databricks:** delete `s3://<raw bucket>/state/sync_watermark.json`.
+- **Domestic cups** (FA Cup 45, Copa del Rey 143, Coppa Italia 137, DFB-Pokal 81, Coupe de France 66)
+  are part of the daily jobs, like the leagues, but only matches with a club from that country's top
+  flight are fetched (planned from the league's stored fixture list): about 230 a season, not the
+  hundreds of amateur ties in the early rounds. A cup waits until its league's list is stored.
 - **International tournaments** (World Cup, Euros, Copa America, league ids 1/4/9) are a
   one-off backfill, not part of the daily jobs: once played, their fixtures never change.
   `backfill_tournaments.json` lists every edition from 2016 (~40 requests with `ids=`). Run it

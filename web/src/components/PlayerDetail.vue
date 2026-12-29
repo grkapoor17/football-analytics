@@ -4,7 +4,7 @@
 // (data/players/<season>/<id>.json) loads when the breakdown opens.
 import { computed, ref, watch } from 'vue'
 import type { EventRow, History, MatchFilter, Player, PlayerFile, TeamRow } from '../types'
-import { COMPETITION_SHORT, PARTS, ROLE_NAMES, ROLE_PLURAL, ordinal, partPoints, pct, roundName, shortDay, stageName } from '../format'
+import { COMPETITION_SHORT, PARTS, ROLE_NAMES, ROLE_PLURAL, cupStage, ordinal, partPoints, pct, roundName, shortDay, stageName } from '../format'
 import MatchLog from './MatchLog.vue'
 import PlayerPhoto from './PlayerPhoto.vue'
 import RankChart from './RankChart.vue'
@@ -97,6 +97,7 @@ const honours = computed(() => {
   const p = props.player
   const out: string[] = []
   if (p.won_league) out.push('League champion')
+  if (p.cup_won) out.push(`${p.cup_won} winner`)
   const ucl = uclStage(p.ucl_stage)
   if (ucl) out.push(ucl === 'won it' ? 'Champions League winner' : `Champions League: ${ucl}`)
   if (p.tournament) out.push(`${p.tournament} with ${p.national_team}: ${intlStage.value}, ${p.intl_goals ?? 0} goals + ${p.intl_assists ?? 0} assists`)
@@ -121,8 +122,8 @@ const decisive = computed<EventRow[]>(() =>
   (file.value?.events ?? []).filter((e) => e.kind === 'winner' || e.kind === 'equaliser' || e.kind === 'shootout_save'))
 const cards = computed<EventRow[]>(() =>
   (file.value?.events ?? []).filter((e) => e.kind === 'yellow' || e.kind === 'second_yellow' || e.kind === 'red'))
-// in-match penalty saves count for club matches (player_season.pen_saved); tournament shootouts are events
-const penSaves = computed(() => (keeper.value ? (file.value?.matches ?? []).filter((m) => !m.is_international && (m.pen_saved ?? 0) > 0) : []))
+// in-match penalty saves count for league + UCL matches (player_season.pen_saved); cup and tournament shootouts are events
+const penSaves = computed(() => (keeper.value ? (file.value?.matches ?? []).filter((m) => !m.is_international && !m.is_cup && (m.pen_saved ?? 0) > 0) : []))
 function eventText(e: EventRow): string {
   if (e.kind === 'winner') return e.is_scorer ? 'Winning goal' : 'Assisted the winner'
   if (e.kind === 'equaliser') return e.is_scorer ? 'Late equaliser' : 'Assisted the equaliser'
@@ -132,7 +133,7 @@ function eventText(e: EventRow): string {
   return 'Straight red'
 }
 function teamHonours(t: TeamRow): number {
-  return (t.ucl_winner ? 1 : 0) + (t.league_champion ? 0.6 : 0)
+  return (t.ucl_winner ? 1 : 0) + (t.league_champion ? 0.6 : 0) + (t.cup_winner ? 0.2 : 0)
 }
 const defensive = computed(() => ['CB', 'FB', 'GK'].includes(props.player.role))
 const verdicts = computed(() => {
@@ -198,7 +199,7 @@ const verdicts = computed(() => {
               <dd v-if="t.sub" class="sub muted">{{ t.sub }}</dd>
             </div>
           </dl>
-          <p class="muted small tiles-note">Club matches.<template v-if="player.tournament"> {{ player.tournament }} games are in the match log.</template></p>
+          <p class="muted small tiles-note">League and Champions League matches. Cup<template v-if="player.tournament"> and {{ player.tournament }}</template> games are in the match log.</p>
           <ul class="facts">
             <li>Jury forecast {{ ordinal(player.projected_rank) }}: {{ pct(player.projected_share, 1) }} of jury points</li>
             <li v-if="player.real_rank">Real result {{ ordinal(player.real_rank) }}: {{ pct(player.real_points_share ?? 0, 1) }} of points</li>
@@ -248,9 +249,10 @@ const verdicts = computed(() => {
               <strong>{{ points[1].toFixed(1) }} points</strong>
             </p>
             <ul>
-              <li>Big matches: Champions League and national-team tournament knockouts, plus league and Champions League games
-                against teams in the top quarter of their league.</li>
-              <li>Later rounds count more: round of 16 ×1.1, quarter-final ×1.3, semi-final ×1.6, final ×2.</li>
+              <li>Big matches: Champions League and national-team tournament knockouts, domestic cup semi-finals and finals, plus
+                any club game against a team in the top quarter of its league.</li>
+              <li>Later rounds count more: round of 16 ×1.1, quarter-final ×1.3, semi-final ×1.6, final ×2. Domestic cups a notch
+                less: semi-final ×1.3, final ×1.6.</li>
               <li>The same stats as season performance, in those games only, compared with {{ peers }}.</li>
               <li>Full weight after about six full big matches; fewer and it's scaled down, under two and it scores nothing.</li>
               <li>Worth up to 20 of the 100 points.</li>
@@ -271,7 +273,8 @@ const verdicts = computed(() => {
             </p>
             <ul>
               <li>A winning goal is worth 1 point, a late equaliser 0.6.</li>
-              <li>From the 80th minute ×1.5; in Champions League and tournament knockouts ×2; in a final ×3.</li>
+              <li>From the 80th minute ×1.5; in Champions League and tournament knockouts ×2; in a final ×3. In domestic cups: semi-final
+                ×1.5, final ×2, and earlier rounds only count against top-flight sides.</li>
               <li>Setting one up earns half.<template v-if="keeper"> Keepers also get 1 per penalty saved, and half a knockout's
                 worth per shootout save.</template></li>
               <li>His points are then ranked against {{ peers }}: 1 means the most of anyone. Worth up to 10 of the 100 points.</li>
@@ -311,7 +314,7 @@ const verdicts = computed(() => {
             </p>
             <ul>
               <li>70% is his team's season, scaled by how much he played. Trophies count most: Champions League 1, league title
-                0.6, World Cup 1, Euros or Copa América 0.8, Africa Cup of Nations or Asian Cup 0.6 (added up, with the double
+                0.6, domestic cup 0.2, World Cup 1, Euros or Copa América 0.8, Africa Cup of Nations or Asian Cup 0.6 (added up, with the double
                 as the maximum). Then how far his team went in the Champions League, and how strong it was in its league.</li>
               <li>30% is his share of what his team did when he played ({{ defensive ? 'tackles, interceptions and blocks' :
                 'goals plus assists against its goals' }}), ranked against {{ peers }}.</li>
@@ -338,6 +341,10 @@ const verdicts = computed(() => {
                     <span v-if="t.ucl_winner" class="badge">Winners</span>
                   </dd>
                 </div>
+                <div v-if="t.cup_competition">
+                  <dt>{{ t.cup_competition }}</dt>
+                  <dd>{{ cupStage(t.cup_round, t.cup_winner) }} <span v-if="t.cup_winner" class="badge">Winners</span></dd>
+                </div>
                 <div><dt>Points per game</dt><dd>better than {{ Math.round((t.strength ?? 0) * 100) }}% of top-5 league teams</dd></div>
                 <div><dt>Trophy value</dt><dd class="num">{{ f2(teamHonours(t)) }}</dd></div>
               </dl>
@@ -352,9 +359,9 @@ const verdicts = computed(() => {
             </div>
           </div>
           <p class="muted small">
-            A tournament win adds to the club honours above. Its knockout games also count as big matches and its winning goals
-            as decisive moments; its group games, minutes and per-90s don't count for season performance. Domestic cups aren't
-            in the data yet.
+            Cups and tournaments count where the award's criteria point: winning one adds to the honours above, their knockout
+            games count as big matches, and their winning goals as decisive moments. Their minutes and per-90s don't count for
+            season performance, minutes played or his share of the team's output: those stay league and Champions League.
           </p>
         </div>
 

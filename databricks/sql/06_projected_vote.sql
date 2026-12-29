@@ -28,7 +28,7 @@ progress AS (  -- share of the season's league fixtures already played (1.0 once
   SELECT season,
          count_if(status IN ('FT', 'AET', 'PEN', 'AWD', 'WO', 'CANC', 'ABD')) / count(*) AS season_progress
   FROM football.silver.fixtures
-  WHERE league_id <> 2 AND round LIKE 'Regular Season%'
+  WHERE league_id IN (39, 140, 135, 78, 61) AND round LIKE 'Regular Season%'
   GROUP BY 1
 ),
 intl AS (  -- the season's World Cup / Euros / Copa America (one per player)

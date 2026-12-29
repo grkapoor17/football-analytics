@@ -10,7 +10,7 @@
 -- The player breakdown, for leaderboard players only (one file per player-season on the site):
 -- gold.leaderboard_matches  every match the model counted: score, minutes, output, big-match weight
 -- gold.leaderboard_events   decisive moments (with points) and cards, with their match
--- gold.leaderboard_teams    each club he played for: league finish, Champions League stage, strength
+-- gold.leaderboard_teams    each club he played for: league finish, Champions League stage, cup run, strength
 -- gold.leaderboard_stats    his position's stat set: value and percentile, season and big matches
 
 CREATE OR REPLACE TABLE football.gold.leaderboard
@@ -32,7 +32,7 @@ SELECT
   p.projected_share,
   m.minutes, m.apps, m.goals, m.assists, m.winning_goals, m.equalisers, m.shootout_stops,
   round(m.rating, 2) AS rating,
-  m.won_league, m.won_ucl, m.ucl_stage,
+  m.won_league, m.won_ucl, m.ucl_stage, m.won_cup, m.cup_won,
   t.tournament, t.national_team, t.intl_stage, coalesce(t.won_intl, false) AS won_intl,
   t.intl_goals, t.intl_assists,
   b.real_rank, round(b.points_share, 4) AS real_points_share,
@@ -64,7 +64,7 @@ SELECT pm.season, pm.player_id, pm.fixture_id, cast(pm.kickoff_utc AS DATE) AS m
        pm.competition, pm.league_id, pm.round, pm.team, pm.opponent, pm.is_home,
        pm.team_goals, pm.team_conceded, pm.result, pm.won_shootout,
        pm.minutes, pm.substitute, pm.goals, pm.assists, round(pm.rating, 1) AS rating,
-       pm.shots_on, pm.key_passes, pm.dribbles_succ, pm.tkl_int, pm.saves, pm.pen_saved, pm.big_w, pm.is_international
+       pm.shots_on, pm.key_passes, pm.dribbles_succ, pm.tkl_int, pm.saves, pm.pen_saved, pm.big_w, pm.is_international, pm.is_cup
 FROM football.gold.player_match_model pm
 JOIN (SELECT DISTINCT season, player_id FROM football.gold.leaderboard) l USING (season, player_id);
 
@@ -92,15 +92,16 @@ JOIN (SELECT DISTINCT season, player_id FROM football.gold.leaderboard) l USING 
 LEFT JOIN football.gold.player_match pm ON pm.fixture_id = ev.fixture_id AND pm.player_id = ev.player_id;
 
 CREATE OR REPLACE TABLE football.gold.leaderboard_teams
-COMMENT 'Each club a leaderboard player played for that season: his minutes, the league finish, Champions League stage, strength.'
+COMMENT 'Each club a leaderboard player played for that season: his league + UCL minutes, the league finish, Champions League stage, domestic cup run, strength.'
 AS
 SELECT s.season, s.player_id, s.team_id, s.team, s.minutes, s.apps,
        ts.competition, ts.league_rank, ts.league_teams, ts.played, ts.points, ts.complete, ts.league_champion,
-       round(ts.strength, 4) AS strength, ts.ucl_stage, ts.ucl_winner
+       round(ts.strength, 4) AS strength, ts.ucl_stage, ts.ucl_winner,
+       ts.cup_competition, ts.cup_round, ts.cup_winner
 FROM (SELECT season, player_id, team_id, max(team) AS team, sum(minutes) AS minutes, count(*) AS apps
       FROM football.gold.player_match_model
       JOIN (SELECT DISTINCT season, player_id FROM football.gold.leaderboard) l USING (season, player_id)
-      WHERE NOT is_international
+      WHERE NOT is_international AND NOT is_cup
       GROUP BY ALL) s
 LEFT JOIN football.gold.team_season ts USING (season, team_id);
 

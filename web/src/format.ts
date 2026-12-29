@@ -89,6 +89,16 @@ export const COMPETITION_SHORT: Record<string, string> = {
   'Premier League': 'PL', 'La Liga': 'LaLiga', 'Serie A': 'Serie A', Bundesliga: 'Bundesliga', 'Ligue 1': 'Ligue 1',
   'Champions League': 'UCL', 'UEFA Champions League': 'UCL',
   'World Cup': 'World Cup', Euros: 'Euros', 'Copa America': 'Copa América', 'Africa Cup of Nations': 'AFCON', 'Asian Cup': 'Asian Cup',
+  'FA Cup': 'FA Cup', 'Copa del Rey': 'Copa del Rey', 'Coppa Italia': 'Coppa Italia', 'DFB-Pokal': 'DFB-Pokal', 'Coupe de France': 'Coupe de France',
+}
+
+/** How far a club went in its domestic cup: "won it", "lost the final", "semi-finals", "3rd round". */
+export function cupStage(round: string | null, winner: boolean | null): string | null {
+  if (!round) return null
+  if (winner) return 'won it'
+  if (round === 'Final') return 'lost the final'
+  const r = round.replace(/ Round$/, ' round')
+  return r.charAt(0).toLowerCase() + r.slice(1)
 }
 
 export function shortDay(iso: string): string {

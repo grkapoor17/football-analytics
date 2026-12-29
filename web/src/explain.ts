@@ -4,7 +4,7 @@
 // Pure functions, so they're checked against every leaderboard player (see the PR).
 
 import type { EventRow, MatchRow, Player, PlayerFile, StatRow, TeamRow } from './types'
-import { ROLE_PLURAL, STAT_LABELS, ordinal, stageName } from './format'
+import { ROLE_PLURAL, STAT_LABELS, cupStage, ordinal, stageName } from './format'
 
 export type Seg = { t: string; b?: boolean }
 export interface Verdict { lead: Seg[]; detail: string[] }
@@ -88,10 +88,11 @@ export function decisiveVerdict(p: Player, f: PlayerFile): Verdict {
 }
 
 export function clubPenSaves(matches: MatchRow[]): number {
-  return matches.filter((m) => !m.is_international).reduce((s, m) => s + (m.pen_saved ?? 0), 0)
+  return matches.filter((m) => !m.is_international && !m.is_cup).reduce((s, m) => s + (m.pen_saved ?? 0), 0)
 }
 
-const WITH_THE = new Set(['Premier League', 'Bundesliga', 'World Cup', 'Euros', 'Copa America', 'Africa Cup of Nations', 'Asian Cup'])
+const WITH_THE = new Set(['Premier League', 'Bundesliga', 'World Cup', 'Euros', 'Copa America', 'Africa Cup of Nations', 'Asian Cup',
+  'FA Cup', 'Copa del Rey', 'Coppa Italia', 'DFB-Pokal', 'Coupe de France'])
 const titleName = (c: string) => (WITH_THE.has(c) ? `the ${c === 'Copa America' ? 'Copa América' : c}` : c)
 
 function uclPhrase(stage: number | null, season: number): string {
@@ -105,6 +106,7 @@ export function teamVerdict(p: Player, f: PlayerFile): Verdict {
   const peers = ROLE_PLURAL[p.role]
   const won: string[] = []
   for (const t of f.teams) if (t.league_champion && t.competition) won.push(titleName(t.competition))
+  for (const t of f.teams) if (t.cup_winner && t.cup_competition) won.push(titleName(t.cup_competition))
   if (f.teams.some((t) => t.ucl_winner)) won.push('the Champions League')
   if (p.intl_won) won.push(titleName(p.intl_won))
   const inProgress = f.teams.some((t) => t.complete === false)
@@ -114,7 +116,8 @@ export function teamVerdict(p: Player, f: PlayerFile): Verdict {
   const detail: string[] = []
   const main: TeamRow | undefined = f.teams[0]
   if (main?.competition && main.league_rank) {
-    detail.push(`${main.team}: ${ordinal(main.league_rank)} in ${titleName(main.competition)}${main.complete ? '' : ' so far'}; ${uclPhrase(main.ucl_stage, p.season)}.`)
+    const cup = main.cup_competition && !main.cup_winner ? `; ${main.cup_competition}: ${cupStage(main.cup_round, false)}` : ''
+    detail.push(`${main.team}: ${ordinal(main.league_rank)} in ${titleName(main.competition)}${main.complete ? '' : ' so far'}; ${uclPhrase(main.ucl_stage, p.season)}${cup}.`)
   }
   const defensive = ['CB', 'FB', 'GK'].includes(p.role)
   const what = defensive ? 'tackles, interceptions and blocks were' : 'goals plus assists equalled'
