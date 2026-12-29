@@ -19,6 +19,9 @@ aws s3 sync web/dist/assets "s3://$BUCKET/assets" --profile football --delete --
   --cache-control "public, max-age=31536000, immutable"
 # icons: fixed names, so a day's cache (a new icon shows up by the next day at the latest)
 aws s3 sync web/dist/icons "s3://$BUCKET/icons" --profile football --exclude "* 2.*" --cache-control "public, max-age=86400"
+# self-hosted fonts: the names don't change with the file, so a day's cache rather than a year's
+aws s3 sync web/dist/fonts "s3://$BUCKET/fonts" --profile football --delete --exclude "*" --include "*.woff2" --exclude "* 2.*" \
+  --content-type "font/woff2" --cache-control "public, max-age=86400"
 aws s3 cp web/dist/favicon.ico "s3://$BUCKET/favicon.ico" --profile football --cache-control "public, max-age=86400"
 aws s3 cp web/dist/index.html "s3://$BUCKET/index.html" --profile football \
   --cache-control "no-cache" --content-type "text/html; charset=utf-8"

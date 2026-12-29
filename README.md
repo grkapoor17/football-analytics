@@ -4,7 +4,7 @@ Who *should* win the Ballon d'Or, and who the jury *will* pick, ranked every nig
 
 **Live:** https://jury.football
 
-![The 2023 award: the merit ranking with Messi first, the next four, and the full table](docs/img/leaderboard.png)
+![The 2023 award as a ballot: the merit ranking printed with Messi first, the jury forecast written over it in pen](docs/img/leaderboard.png)
 
 Two rankings, side by side:
 

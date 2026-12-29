@@ -94,7 +94,7 @@ function tags(m: MatchRow): Tag[] {
             <td class="date num muted">{{ shortDay(m.match_date) }}</td>
             <td class="match">
               <span>{{ m.is_home ? 'vs' : 'at' }} <strong>{{ m.opponent }}</strong></span>
-              <span class="muted sub"><template v-if="m.is_international">{{ m.team }} · </template>{{ COMPETITION_SHORT[m.competition] ?? m.competition }} · {{ roundName(m.round) }}</span>
+              <span class="muted sub"><template v-if="m.is_international">{{ m.team }}, </template>{{ COMPETITION_SHORT[m.competition] ?? m.competition }}, {{ roundName(m.round) }}</span>
             </td>
             <td class="score num"><span class="res" :class="m.result" :aria-label="{ W: 'Won', D: 'Drew', L: 'Lost' }[m.result]">{{ m.result }}</span>{{ score(m) }}</td>
             <td class="r num">{{ m.minutes }}<span v-if="m.substitute" class="muted" title="came off the bench">*</span></td>
@@ -122,11 +122,11 @@ function tags(m: MatchRow): Tag[] {
 
 <style scoped>
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-.chips button { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; color: var(--ink-2); }
+.chips button { border: 1.5px solid var(--ink-3); background: var(--surface); padding: 3px 11px; font-size: 13px; cursor: pointer; color: var(--ink-2); }
 .chips button.on { background: var(--ink-1); color: var(--page); border-color: var(--ink-1); }
 .chips button:disabled { opacity: 0.45; cursor: default; }
 .chips .n { margin-left: 4px; opacity: 0.75; }
-.wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; max-height: 440px; overflow-y: auto; }
+.wrap { overflow-x: auto; background: var(--surface); border-top: 2px solid var(--ink-1); max-height: 440px; overflow-y: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
 th { position: sticky; top: 0; background: var(--surface); text-align: left; font-weight: 500; font-size: 12px; color: var(--ink-3); padding: 8px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
 td { padding: 7px 10px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
@@ -143,7 +143,7 @@ tbody tr:last-child td { border-bottom: 0; }
 .res.L { background: var(--delta-down); }
 .strong { font-weight: 700; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; min-width: 180px; }
-.tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--ink-2); white-space: nowrap; }
+.tag { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 0 7px; border: 1px solid var(--border); color: var(--ink-2); white-space: nowrap; }
 .tag.decisive { border-color: var(--part-3); color: var(--ink-1); }
 .tag.big { border-color: var(--part-2); }
 .card { width: 7px; height: 10px; border-radius: 1.5px; display: inline-block; }

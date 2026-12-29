@@ -130,6 +130,6 @@ svg { display: block; overflow: visible; }
 .end { fill: var(--ink-2); font-size: 12px; }
 .crosshair { stroke: var(--axis); stroke-width: 1; }
 rect:focus-visible { outline: 2px solid var(--series-model); }
-.tip { position: absolute; top: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 13px; pointer-events: none; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); min-width: 150px; }
+.tip { position: absolute; top: 28px; background: var(--surface); border: 1px solid var(--border); padding: 8px 10px; font-size: 13px; pointer-events: none; box-shadow: var(--shadow); min-width: 150px; }
 .tip-row { display: flex; align-items: center; gap: 8px; }
 </style>

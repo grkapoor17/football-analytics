@@ -29,9 +29,9 @@ defineProps<{ n: number; label: string; points: number; max: number; verdict: Ve
 <style scoped>
 .ps { margin-bottom: 18px; }
 .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-h3 { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink-1); }
+h3 { margin: 0; font-size: 26px; font-weight: 850; font-stretch: 70%; line-height: 1; color: var(--ink-1); }
 .pts { font-size: 14px; color: var(--ink-2); }
-.pts strong { font-size: 20px; color: var(--ink-1); }
+.pts strong { font-size: 24px; font-weight: 800; font-stretch: 72%; color: var(--ink-1); }
 .track { height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; margin: 8px 0 12px; max-width: 520px; }
 .fill { display: block; height: 100%; background: var(--c); border-radius: 999px; }
 .lead { margin: 0 0 4px; font-size: 16px; line-height: 1.45; max-width: 760px; }
@@ -40,8 +40,8 @@ h3 { margin: 0; font-size: 17px; font-weight: 700; color: var(--ink-1); }
 .how { margin-top: 10px; }
 .how summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-2); width: fit-content; }
 .how summary:hover { color: var(--ink-1); }
-.how summary:focus-visible { outline: 2px solid var(--series-jury); outline-offset: 2px; border-radius: 4px; }
-.how-body { margin-top: 10px; border-left: 3px solid var(--c); background: var(--surface); border-radius: 0 12px 12px 0; padding: 12px 16px; }
+.how summary:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.how-body { margin-top: 10px; border-left: 3px solid var(--c); background: var(--surface); padding: 12px 16px; }
 .how-body :deep(ul) { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
 .how-body :deep(li) { margin: 3px 0; }
 </style>
