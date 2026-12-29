@@ -27,7 +27,7 @@ import os
 from datetime import datetime, timezone
 from functools import lru_cache
 
-from footdata.api import COMPETITIONS, ApiFootballClient
+from footdata.api import COMPETITIONS, CUP_LEAGUE, CUPS, ApiFootballClient
 from footdata.ingest import fetch_details, fetched_times, latest_index, refresh_index
 from footdata.plan import batches, plan
 from footdata.store import store_from_env
@@ -67,11 +67,16 @@ def plan_handler(event: dict, context=None, *, client: ApiFootballClient | None 
     """Event: {"season": 2024, "leagues"?: [39, ...], "teams"?: [49], "max_fetch"?: 50,
     "refresh_index"?: true | false | "if_missing"}
 
+    leagues defaults to the leagues, the Champions League and the domestic cups. A cup only
+    fetches matches with a club from its country's top flight that season (from the
+    league's stored fixture list, so leagues are listed first); with no league list stored
+    yet, the cup waits for a later run.
+
     refresh_index: true for the current season (fixtures get rescheduled), "if_missing"
     for finished seasons (their fixture list never changes, so don't pay for it daily).
     """
     season = int(event["season"])
-    leagues = [int(x) for x in event.get("leagues") or COMPETITIONS]
+    leagues = [int(x) for x in event.get("leagues") or [*COMPETITIONS, *CUPS]]
     teams = set(int(t) for t in event.get("teams") or []) or None
     reserve = int(os.environ.get("API_FOOTBALL_RESERVE", "2"))
     batch_size = int(os.environ.get("API_FOOTBALL_BATCH_SIZE", "1"))
@@ -85,6 +90,15 @@ def plan_handler(event: dict, context=None, *, client: ApiFootballClient | None 
     todo = []
     indexes_refreshed = 0
     for league in leagues:
+        league_teams = teams
+        if league in CUP_LEAGUE:
+            top_flight = latest_index(store, CUP_LEAGUE[league], season)
+            if not top_flight:
+                continue
+            clubs = {t for r in top_flight for t in (r.home_team_id, r.away_team_id)}
+            league_teams = clubs & teams if teams else clubs
+            if not league_teams:
+                continue
         stored = None if refresh is True else latest_index(store, league, season)
         want_refresh = refresh is True or (refresh == "if_missing" and stored is None)
         if want_refresh and remaining > reserve:
@@ -93,7 +107,7 @@ def plan_handler(event: dict, context=None, *, client: ApiFootballClient | None 
             indexes_refreshed += 1
         else:
             refs = stored if stored is not None else (latest_index(store, league, season) or [])
-        todo += plan(refs, fetched_times(store, league, season), now, teams=teams)
+        todo += plan(refs, fetched_times(store, league, season), now, teams=league_teams)
     todo.sort(key=lambda t: t.ref.kickoff, reverse=True)
 
     budget = max(0, remaining - reserve)

@@ -39,7 +39,7 @@ league_seasons AS (
          count(DISTINCT home_team_id) AS teams,
          count(DISTINCT home_team_id || '-' || away_team_id) AS pairs
   FROM football.silver.fixtures
-  WHERE league_id <> 2 AND round LIKE 'Regular Season%'
+  WHERE league_id IN (39, 140, 135, 78, 61) AND round LIKE 'Regular Season%'
   GROUP BY ALL
 ),
 c_counts AS (
@@ -55,7 +55,9 @@ c_counts AS (
 ),
 
 -- 2. every finished match older than 4 days has its detail (ingest fetches after
---    kickoff and re-fetches at +72h; anything older and still missing is a gap)
+--    kickoff and re-fetches at +72h; anything older and still missing is a gap). Cup
+--    matches only count when a club from that season's top-5 leagues played: the rest are
+--    never fetched (footdata/handlers.py).
 c_coverage AS (
   SELECT 'coverage' AS check_name,
          CASE WHEN count_if(d.fixture_id IS NULL AND f.kickoff_utc < current_timestamp() - INTERVAL 4 DAYS) > 0
@@ -65,6 +67,10 @@ c_coverage AS (
                 ' missing that are older than 4 days')
   FROM football.silver.fixtures f LEFT JOIN football.silver.fixture_docs d USING (fixture_id)
   WHERE f.status IN ('FT', 'AET', 'PEN')
+    AND (NOT f.is_cup OR EXISTS (
+      SELECT 1 FROM football.silver.fixtures l
+      WHERE l.league_id IN (39, 140, 135, 78, 61) AND l.season = f.season
+        AND l.home_team_id IN (f.home_team_id, f.away_team_id)))
 ),
 
 c_player_coverage AS (
@@ -101,10 +107,15 @@ c_shared_ids AS (
            AND count(*) > count(DISTINCT fixture_id))  -- appears twice in the same match
 ),
 
--- 4. every player row belongs to one of the two teams in its match
+-- 4. every player row belongs to one of the two teams in its match. In league and Champions
+--    League matches a stray row means a pipeline bug (FAIL). The API has filed one lower-league
+--    cup side under another club (Leioa as Albacete, Copa del Rey 2020-21): WARN, since gold joins
+--    player rows to the match by team and drops them.
 c_belong AS (
-  SELECT 'players_belong_to_match', CASE WHEN count(*) > 0 THEN 'FAIL' ELSE 'PASS' END,
-         CASE WHEN count(*) > 0 THEN concat(count(*), ' player rows for a team not in the match')
+  SELECT 'players_belong_to_match',
+         CASE WHEN count_if(NOT f.is_cup) > 0 THEN 'FAIL' WHEN count(*) > 0 THEN 'WARN' ELSE 'PASS' END,
+         CASE WHEN count(*) > 0 THEN concat(count(*), ' player rows for a team not in the match (', count_if(f.is_cup), ' in cup matches: ',
+                                            coalesce(array_join(collect_set(CASE WHEN f.is_cup THEN concat(f.home_team, ' v ', f.away_team, ' ', f.season) END), '; '), ''), ')')
               ELSE 'every player row belongs to a team in its match' END
   FROM football.silver.fixture_player_stats p JOIN football.silver.fixtures f USING (fixture_id)
   WHERE p.team_id NOT IN (f.home_team_id, f.away_team_id)

@@ -85,9 +85,13 @@ SELECT
     WHEN 78 THEN 'Bundesliga' WHEN 61 THEN 'Ligue 1' WHEN 2 THEN 'Champions League'
     WHEN 1 THEN 'World Cup' WHEN 4 THEN 'Euros' WHEN 9 THEN 'Copa America'
     WHEN 6 THEN 'Africa Cup of Nations' WHEN 7 THEN 'Asian Cup'
+    WHEN 45 THEN 'FA Cup' WHEN 143 THEN 'Copa del Rey' WHEN 137 THEN 'Coppa Italia'
+    WHEN 81 THEN 'DFB-Pokal' WHEN 66 THEN 'Coupe de France'
     ELSE f.value:league:name::string END    AS competition,
   -- national-team tournaments (footdata/api.py TOURNAMENTS): kept out of the club tables
   f.value:league:id::int IN (1, 4, 9, 6, 7) AS is_international,
+  -- domestic cups (footdata/api.py CUPS): only matches with a top-flight club are fetched
+  f.value:league:id::int IN (45, 143, 137, 81, 66) AS is_cup,
   f.value:league:season::int                AS season,
   f.value:league:round::string              AS round,
   f.value:fixture:date::timestamp           AS kickoff_utc,
@@ -98,8 +102,11 @@ SELECT
   f.value:teams:home:name::string           AS home_team,
   f.value:teams:away:id::int                AS away_team_id,
   f.value:teams:away:name::string           AS away_team,
-  f.value:goals:home::int                   AS home_goals,
-  f.value:goals:away::int                   AS away_goals,
+  -- source corrections (hand-checked): the API has the 2019-20 Copa del Rey final (338399,
+  -- played April 2021) as Real Sociedad 0-1 Athletic with Oyarzabal's penalty for Athletic;
+  -- Real Sociedad won 1-0. The goal event is corrected in fixture_events below.
+  CASE WHEN f.value:fixture:id::bigint = 338399 THEN 1 ELSE f.value:goals:home::int END AS home_goals,
+  CASE WHEN f.value:fixture:id::bigint = 338399 THEN 0 ELSE f.value:goals:away::int END AS away_goals,
   f.value:score:halftime:home::int          AS ht_home,
   f.value:score:halftime:away::int          AS ht_away,
   f.value:score:penalty:home::int           AS pen_home,
@@ -218,7 +225,8 @@ SELECT
   e.pos                              AS seq,
   e.value:time:elapsed::int          AS minute,
   e.value:time:extra::int            AS extra,
-  e.value:team:id::int               AS team_id,
+  -- 338399: see silver.fixtures (Oyarzabal's goal belongs to Real Sociedad, 548)
+  CASE WHEN d.fixture_id = 338399 AND e.value:type::string = 'Goal' THEN 548 ELSE e.value:team:id::int END AS team_id,
   nullif(e.value:player:id::bigint, 0) AS player_id,
   e.value:player:name::string        AS player,
   nullif(e.value:assist:id::bigint, 0) AS assist_id,

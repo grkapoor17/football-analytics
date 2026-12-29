@@ -27,7 +27,7 @@ const isCard = (e: EventRow) => e.kind === 'yellow' || e.kind === 'second_yellow
 function keep(m: MatchRow, f: MatchFilter): boolean {
   const ev = byFixture.value.get(m.fixture_id) ?? []
   if (f === 'big') return m.big_w > 0
-  if (f === 'decisive') return ev.some(isDecisive) || (props.keeper && !m.is_international && (m.pen_saved ?? 0) > 0)
+  if (f === 'decisive') return ev.some(isDecisive) || (props.keeper && !m.is_international && !m.is_cup && (m.pen_saved ?? 0) > 0)
   if (f === 'cards') return ev.some(isCard)
   return true
 }
@@ -64,7 +64,7 @@ function tags(m: MatchRow): Tag[] {
     else if (e.kind === 'second_yellow') out.push({ text: `Second yellow${at}`, kind: 'red' })
     else if (e.kind === 'red') out.push({ text: `Red card${at}`, kind: 'red' })
   }
-  if (props.keeper && !m.is_international && (m.pen_saved ?? 0) > 0) out.push({ text: `Penalty saved${(m.pen_saved ?? 0) > 1 ? ` ×${m.pen_saved}` : ''}`, kind: 'decisive' })
+  if (props.keeper && !m.is_international && !m.is_cup && (m.pen_saved ?? 0) > 0) out.push({ text: `Penalty saved${(m.pen_saved ?? 0) > 1 ? ` ×${m.pen_saved}` : ''}`, kind: 'decisive' })
   return out
 }
 </script>

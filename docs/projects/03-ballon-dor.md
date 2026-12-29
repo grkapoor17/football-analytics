@@ -165,6 +165,24 @@ it overlaps "won" (a lost final adds nothing beyond the goals scored there). Wit
 - `gold.player_tournament`: one row per player per tournament: apps, minutes, goals, assists, knockout goals + assists, stage
   reached (like `ucl_stage`; 3rd-place final = semi-final, round of 32 = 0.3), won. A player gets his team's stage if he played.
 
+### Domestic cups (2026-12-29)
+
+- FA Cup (45), Copa del Rey (143), Coppa Italia (137), DFB-Pokal (81), Coupe de France (66), 2015-16 on. Ingested daily with
+  the leagues, but only ties with a club from that season's top flight (planned from the league's fixture list): 2,455
+  matches, about 230 a season, ~190 requests for the whole backfill.
+- **In the model ranking**, where the criteria point, lighter than the Champions League; season performance, availability,
+  role and output share stay league + Champions League (early rounds are rotated sides against lower divisions):
+  - big matches: the final ×1.6 and semi-finals ×1.3; earlier rounds only against a top-quarter side (×1, like the league);
+  - decisive moments: final ×2, semi-finals ×1.5, earlier rounds ×1 but only against a top-flight side; shootout saves too;
+  - honours: a win adds 0.2 (Champions League 1, league 0.6), inside the same ÷1.6 and cap;
+  - fair play: cup reds and second yellows count (Mbappé's red in the 2019 Coupe de France final: 8th → 14th).
+- `gold.team_season` gets `cup_competition`, `cup_round` (the last round played, replays folded in) and `cup_winner`.
+- Effect: every winner's merit rank unchanged (2022-2026: 4, 1, 2, 4, 2). Inside each season's top 20 the moves are cup
+  doubles (Lewandowski 2018-19 13th → 6th, two goals in the DFB-Pokal final; Alex Sandro 2016-17 23rd → 8th). The biggest
+  score moves (up to +17) are fringe players whose few big matches were cup games: cup keepers (Safonov, PSG 2024-25) and
+  Buffon in Juventus's 2019-20 Coppa Italia run. Jury forecast refitted: same winner ranks, 20/25 and 42/50, mean Spearman
+  0.46 → 0.48.
+
 ## Explanations
 
 - Each player gets a structured JSON payload: their pillar scores, the 3 parts of their score that help most and the 3 that hurt most, key facts (for example "4 goals in 3 Champions League knockout matches against top-10 Elo teams"), and the trophies they've won.
@@ -364,3 +382,15 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
 - Centre-backs' pass completion in 2015-19 now reads 79-83% (later seasons 82-88%). Centre-backs and midfielders in those
   seasons gain about 2-2.5 points; e.g. Van Dijk 2019 18th → 7th, Kroos 2017 6th → 3rd. 2020-21 on: largest score change
   0.87, no top-10 change, every real winner's model rank the same. Projected-vote backtest identical after the refit.
+
+**2026-12-29: domestic cups: gaps and fixes in the source data**
+- **Missing cup-seasons:** the API has no Copa del Rey before 2018-19 and no Coppa Italia 2015-16 (empty fixture lists). Their
+  winners (Barcelona 2015-16, 2016-17, 2017-18; Juventus 2015-16) are hand-entered in `gold.team_season` so honours match
+  other seasons; without matches they add no big matches or decisive moments.
+- **No player stats** for some cup-seasons (FA Cup 2017-18, Coupe de France 2015-16 / 2017-18 / 2018-19, DFB-Pokal 2015-16,
+  Coppa Italia 2017-18; about half of each Coppa Italia 2016-2020 and Copa del Rey 2022- season, the early rounds). Goal
+  events exist for every match, so honours and decisive moments are complete; big matches only count cup games with player stats.
+- **2019-20 Copa del Rey final** (338399, April 2021): the API has Real Sociedad 0-1 Athletic, Oyarzabal's penalty filed under
+  Athletic. Real Sociedad won 1-0. Corrected in `silver.fixtures` and `silver.fixture_events`.
+- **Leioa v Villarreal, Copa del Rey 2020-21**: Leioa's 20 player rows are filed under Albacete. `players_belong_to_match`
+  now WARNs for cup ties (gold drops rows whose team isn't in the match) and still FAILs for league and Champions League.

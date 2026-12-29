@@ -132,3 +132,30 @@ def test_refresh_index_rejects_unknown_values(store):
     with pytest.raises(ValueError):
         plan_handler({"season": 2026, "leagues": [39], "refresh_index": "sometimes"},
                      client=FakeClient([]), store=store, now=NOW)
+
+
+def test_cup_fetches_only_matches_with_a_top_flight_club(store):
+    # Premier League clubs 49 and 50; the FA Cup also has a non-league tie (900 v 901)
+    client = FakeClient([
+        fixture_item(1, league=39, home=49, away=50),
+        fixture_item(10, league=45, home=49, away=900),   # PL club v lower league: fetched
+        fixture_item(11, league=45, home=900, away=901),  # no PL club: skipped
+        fixture_item(12, league=45, home=50, away=49),    # PL v PL: fetched
+    ])
+    out = plan_handler({"season": 2026, "leagues": [39, 45]}, client=client, store=store, now=NOW)
+    assert sorted(ids_in(out)) == [1, 10, 12]
+    assert out["indexes_refreshed"] == 2
+
+
+def test_cup_waits_until_its_league_list_is_stored(store):
+    client = FakeClient([fixture_item(10, league=45, home=49, away=900)])
+    out = plan_handler({"season": 2026, "leagues": [45]}, client=client, store=store, now=NOW)
+    assert out["chunks"] == [] and out["indexes_refreshed"] == 0
+    assert client.calls == []  # not even the cup's fixture list
+
+
+def test_default_leagues_include_the_cups(store):
+    client = FakeClient([fixture_item(1, league=39), fixture_item(10, league=45, home=49, away=900)])
+    out = plan_handler({"season": 2026}, client=client, store=store, now=NOW)
+    assert 10 in ids_in(out)
+    assert ("fixtures", {"league": 45, "season": 2026}) in client.calls

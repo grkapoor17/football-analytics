@@ -24,6 +24,19 @@ COMPETITIONS: dict[int, str] = {
     2: "Champions League",
 }
 
+# Domestic cups, each mapped to its country's top flight. Ingested daily like the leagues,
+# but only the matches with a club from that top flight (planned from the league's stored
+# fixture list): the early rounds are hundreds of amateur matches nobody here plays in.
+# Same season numbering as the leagues (2025 = 2025-26).
+CUPS: dict[int, str] = {
+    45: "FA Cup",
+    143: "Copa del Rey",
+    137: "Coppa Italia",
+    81: "DFB-Pokal",
+    66: "Coupe de France",
+}
+CUP_LEAGUE: dict[int, int] = {45: 39, 143: 140, 137: 135, 81: 78, 66: 61}
+
 # National-team tournaments. Not ingested daily: they're one-off backfills (see
 # infra/README.md), since their fixture lists never change once played. Their API season
 # is the calendar year; gold maps each match to the club season it counts for.
