@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Build the Vue leaderboard and upload it to the site bucket. Only index.html and assets/
-# are uploaded: data/*.json belongs to the publish Lambda and is never touched here.
+# Build the Vue leaderboard and upload it to the site bucket: index.html, assets/ and the
+# icons. data/ and img/ belong to the publish Lambda and are never touched here.
 #
 #   scripts/deploy_site.sh
 set -euo pipefail
@@ -16,8 +16,11 @@ DIST_ID="$("$TF" -chdir=infra/aws output -raw site_distribution_id)"
 # hashed file names: cache for a year; then index.html, which points at them, revalidated
 aws s3 sync web/dist/assets "s3://$BUCKET/assets" --profile football --delete \
   --cache-control "public, max-age=31536000, immutable"
+# icons: fixed names, so a day's cache (a new icon shows up by the next day at the latest)
+aws s3 sync web/dist/icons "s3://$BUCKET/icons" --profile football --cache-control "public, max-age=86400"
+aws s3 cp web/dist/favicon.ico "s3://$BUCKET/favicon.ico" --profile football --cache-control "public, max-age=86400"
 aws s3 cp web/dist/index.html "s3://$BUCKET/index.html" --profile football \
   --cache-control "no-cache" --content-type "text/html; charset=utf-8"
 aws cloudfront create-invalidation --profile football --distribution-id "$DIST_ID" \
-  --paths /index.html / --query 'Invalidation.Id' --output text >/dev/null
+  --paths /index.html / /icons/* /favicon.ico --query 'Invalidation.Id' --output text >/dev/null
 echo "deployed -> $("$TF" -chdir=infra/aws output -raw site_url)"
