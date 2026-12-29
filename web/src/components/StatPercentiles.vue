@@ -3,7 +3,7 @@
 // (900+ minutes), as one bar per stat on a 0-100 track. Season or big-match values.
 import { computed } from 'vue'
 import type { StatRow } from '../types'
-import { STAT_LABELS, ordinal, statValue } from '../format'
+import { STAT_LABELS, statValue } from '../format'
 
 const props = defineProps<{ stats: StatRow[]; which: 'season' | 'big'; color: string; peers: string }>()
 
@@ -14,16 +14,17 @@ const rows = computed(() =>
     .map((s) => {
       const v = props.which === 'season' ? s.v : s.big_v
       const pr = props.which === 'season' ? s.pr : s.big_pr
-      return { stat: s.stat, label: STAT_LABELS[s.stat] ?? s.stat, lower: s.sign < 0, value: statValue(s.stat, v), pr }
+      const per90 = s.stat.endsWith('_90') ? ' per 90 min' : ''
+      return { stat: s.stat, label: (STAT_LABELS[s.stat] ?? s.stat) + per90, lower: s.sign < 0, value: statValue(s.stat, v), pr }
     }),
 )
 </script>
 
 <template>
   <table class="stats">
-    <caption class="sr-only">Each stat's value and percentile among {{ peers }}</caption>
+    <caption class="sr-only">Each stat's value, and the share of {{ peers }} he's ahead of</caption>
     <thead>
-      <tr><th scope="col">Stat</th><th scope="col" class="r">Value</th><th scope="col">Percentile among {{ peers }}</th></tr>
+      <tr><th scope="col">Stat</th><th scope="col" class="r">Value</th><th scope="col">Ahead of this share of {{ peers }}</th></tr>
     </thead>
     <tbody>
       <tr v-for="r in rows" :key="r.stat">
@@ -34,7 +35,7 @@ const rows = computed(() =>
         <td class="bar-cell">
           <template v-if="r.pr != null">
             <span class="track" aria-hidden="true"><span class="fill" :style="{ width: `${Math.max(2, r.pr * 100)}%`, background: color }"></span></span>
-            <span class="num pr">{{ ordinal(Math.round(r.pr * 100)) }}</span>
+            <span class="num pr">{{ Math.round(r.pr * 100) }}%</span>
           </template>
           <span v-else class="muted small">not ranked</span>
         </td>

@@ -69,10 +69,10 @@ function gapLabel(p: Player): string {
           <th scope="col" class="rank">#</th>
           <th scope="col">Player</th>
           <th scope="col" class="other" :title="`Rank in the ${otherName.toLowerCase()} ranking, and how far it moves`">{{ otherName }}</th>
-          <th scope="col" class="score">Model score</th>
-          <th scope="col" class="share hide-sm" title="Predicted share of the jury's points">Projected share of votes</th>
-          <th v-if="hasResult" scope="col" class="real">Real</th>
-          <th scope="col" class="ga hide-sm">Goals + assists</th>
+          <th scope="col" class="score" title="Out of 100. The bar's colours are the five parts in the key above.">Model score</th>
+          <th scope="col" class="share hide-sm" title="The share of all the jury's points we expect him to get. Hundreds of players get votes, so even the leader's share is small.">Projected share of votes</th>
+          <th v-if="hasResult" scope="col" class="real" title="Where he actually finished in the vote">Real</th>
+          <th scope="col" class="ga hide-sm" title="Club goals + assists this season">Goals + assists</th>
         </tr>
       </thead>
       <tbody>
@@ -119,8 +119,9 @@ function gapLabel(p: Player): string {
     {{ showAll ? `Show top ${SHOWN}` : `Show all ${sorted.length}` }}
   </button>
   <p class="note muted">
-    ↓ / ↑: how many places lower or higher the {{ otherName.toLowerCase() }} puts him (shown from 3 places).
-    Projected share is the predicted share of all jury points.
+    <span class="up">↑</span> / <span class="down">↓</span> next to a rank: how many places higher or lower the
+    {{ otherName.toLowerCase() }} puts him (shown from 3 places). Projected share: the share of all the jury's points we
+    expect him to get. Hover a column title for more.
   </p>
 </template>
 
@@ -159,6 +160,9 @@ th.rank { text-align: right; }
 td.rank { font-size: 15px; }
 .more { margin-top: 12px; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
 .note { font-size: 13px; margin-top: 8px; }
+.note .up { color: var(--delta-up); font-weight: 600; }
+.note .down { color: var(--delta-down); font-weight: 600; }
+th[title] { text-decoration: underline dotted var(--axis); text-underline-offset: 3px; cursor: help; }
 @media (max-width: 720px) {
   .hide-sm { display: none; }
   .score { width: 160px; }
