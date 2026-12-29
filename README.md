@@ -4,28 +4,28 @@ Who *should* win the Ballon d'Or, and who the jury *will* pick, ranked every nig
 
 **Live:** https://jury.football
 
-![The 2023 award: the model ranking with Messi first, the next four, and the full table](docs/img/leaderboard.png)
+![The 2023 award: the merit ranking with Messi first, the next four, and the full table](docs/img/leaderboard.png)
 
 Two rankings, side by side:
 
-- **Model ranking**: scores every player in the top-5 leagues on the award's official criteria (individual
+- **Merit ranking** (who should win): scores every player in the top-5 leagues on the award's official criteria (individual
   performance, big matches, decisive moments, team success and honours, fair play). Each player is compared with
   players in the same position, so a centre-back is judged against centre-backs.
-- **Projected vote**: a ridge regression fitted on how the jury actually voted in 2022–2026, which learns what voters
+- **Jury forecast** (who will win): a ridge regression fitted on how the jury actually voted in 2022–2026, which learns what voters
   reward (goals, Champions League knockouts, the summer's tournament) beyond the criteria.
 
 The interesting part is where they disagree. Opening a player shows each part of the score with the sum filled in and
 what's behind it: stat percentiles, every big match, every decisive goal with the points it earned, the club's league
 and Champions League finish, cards, and a filterable match log.
 
-![A player's breakdown: the team and honours sum with Messi's numbers, PSG's league title and Argentina's World Cup](docs/img/breakdown.png)
+![A player's breakdown: Messi's team and honours part, with PSG's league title and Argentina's World Cup](docs/img/breakdown.png)
 
 ## Results
 
-Backtest on the five awards with full data (2022–2026). The projected vote is tested leave-one-award-out: each award is
+Backtest on the five awards with full data (2022–2026). The jury forecast is tested leave-one-award-out: each award is
 predicted by a model fitted on the other four, ranking the whole player pool as it would live.
 
-| Award | Winner | Model ranking | Projected vote |
+| Award | Winner | Merit ranking | Jury forecast |
 |---|---|---|---|
 | 2022 | Karim Benzema | 4th | **1st** |
 | 2023 | Lionel Messi | **1st** | 2nd |
@@ -33,9 +33,9 @@ predicted by a model fitted on the other four, ranking the whole player pool as 
 | 2025 | Ousmane Dembélé | 4th | 2nd |
 | 2026 | Harry Kane | 2nd | **1st** |
 
-- Projected vote: the winner is in its top 3 for 4 of 5 awards; 20 of the real top 5s are in its top 10, and 42 of the
+- Jury forecast: the winner is in its top 3 for 4 of 5 awards; 20 of the real top 5s are in its top 10, and 42 of the
   real top 10s in its top 20.
-- The model ranking is deliberately not tuned to the votes: it answers "who should win", so it's a sanity check rather
+- The merit ranking is deliberately not tuned to the votes: it answers "who should win", so it's a sanity check rather
   than a target. Adding national-team tournaments took Messi 2023 from 4th to 1st and Rodri 2024 from 5th to 2nd.
 
 ## How it works
@@ -47,7 +47,7 @@ EventBridge Scheduler (00:30 UTC)
        ├─ fetch   (Lambda)  API-Football → raw JSON in S3, batched 20 matches per request
        ├─ sync    (Lambda)  new raw objects → a Databricks volume
        ├─ job     (Lambda)  runs the Databricks job football_daily and waits
-       │    bronze → silver → data-quality gate → gold → model ranking → projected vote → leaderboard
+       │    bronze → silver → data-quality gate → gold → merit ranking → jury forecast → leaderboard
        └─ publish (Lambda)  gold tables → small JSON files + player photos in the site bucket
 Site: Vue 3 + TypeScript, private S3 bucket behind CloudFront, served on jury.football by a Cloudflare Worker
 ```
@@ -56,10 +56,10 @@ Site: Vue 3 + TypeScript, private S3 bucket behind CloudFront, served on jury.fo
   Bundesliga, Ligue 1, Champions League, and the World Cup, Euros, Copa América, Africa Cup of Nations and Asian Cup.
 - **Data quality**: every run checks score vs. player goals vs. goal events, coverage, full round-robins, key
   uniqueness and minutes. A FAIL stops the job before gold, so a bad load never reaches the site.
-- **Model ranking** (`databricks/sql/05_ballon_dor.sql`): position-relative percentiles over per-90 stat sets,
+- **Merit ranking** (`databricks/sql/05_ballon_dor.sql`): position-relative percentiles over per-90 stat sets,
   big-match weighting by round and opponent strength, decisive points from the running score of each match, team
   honours and strength weighted by minutes at each club.
-- **Projected vote** (`ballon_dor/projected_vote.py`, `databricks/sql/06_projected_vote.sql`): ridge regression on
+- **Jury forecast** (`ballon_dor/projected_vote.py`, `databricks/sql/06_projected_vote.sql`): ridge regression on
   sqrt(points share) with standardised features, fitted offline with numpy; the job scores it with a join.
 - **Infrastructure**: everything in Terraform (`infra/`); secrets in SSM Parameter Store, never in state or git. The
   whole thing runs inside the AWS and Databricks free tiers.
@@ -70,7 +70,7 @@ Site: Vue 3 + TypeScript, private S3 bucket behind CloudFront, served on jury.fo
 |---|---|
 | `footdata/` | API-Football client, ingest planning, Lambda handlers, the Databricks sync and publish steps |
 | `databricks/` | the Databricks Asset Bundle: the daily job and its SQL (bronze → leaderboard) |
-| `ballon_dor/` | ground truth from Wikipedia, player matching, the projected-vote fit and backtest |
+| `ballon_dor/` | ground truth from Wikipedia, player matching, the jury-forecast fit and backtest |
 | `infra/` | Terraform: Step Functions, Lambdas, scheduler, alerts, S3 + CloudFront site; the jury.football Worker (`infra/cloudflare/`) |
 | `web/` | the leaderboard site (Vue 3 + TypeScript + Vite) |
 | `reference/` | small hand-checked reference data: past results, fitted weights, backtest |

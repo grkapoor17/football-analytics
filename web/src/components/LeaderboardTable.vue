@@ -30,7 +30,7 @@ watch([open, sorted], () => {
   if (open.value != null && sorted.value.findIndex((p) => p.player_id === open.value) >= SHOWN) showAll.value = true
 }, { immediate: true })
 const maxShare = computed(() => Math.max(...props.players.map((p) => p.projected_share), 0.0001))
-const otherName = computed(() => (props.ranking === 'model' ? 'Projected vote' : 'Model'))
+const otherName = computed(() => (props.ranking === 'model' ? 'Jury forecast' : 'Merit ranking'))
 const cols = computed(() => (props.hasResult ? 7 : 6))
 
 // How the other ranking differs: positive = the other ranking puts him lower.
@@ -51,8 +51,8 @@ function gapLabel(p: Player): string {
 </script>
 
 <template>
-  <div class="legend" aria-label="Model score parts">
-    <span class="muted">Model score, out of 100:</span>
+  <div class="legend" aria-label="Merit score parts">
+    <span class="muted">Merit score, out of 100:</span>
     <span v-for="(part, i) in PARTS" :key="part.key" class="item">
       <span class="swatch" :style="{ background: `var(--part-${i + 1})` }" aria-hidden="true"></span>{{ part.label }}
       <span class="muted">({{ part.weight }})</span>
@@ -62,15 +62,15 @@ function gapLabel(p: Player): string {
   <div class="wrap">
     <table>
       <caption class="sr-only">
-        Players ordered by the {{ ranking === 'model' ? 'model ranking' : 'projected vote' }}. Select a player for the breakdown.
+        Players ordered by the {{ ranking === 'model' ? 'merit ranking' : 'jury forecast' }}. Select a player for the breakdown.
       </caption>
       <thead>
         <tr>
           <th scope="col" class="rank">#</th>
           <th scope="col">Player</th>
           <th scope="col" class="other" :title="`Rank in the ${otherName.toLowerCase()} ranking, and how far it moves`">{{ otherName }}</th>
-          <th scope="col" class="score" title="Out of 100. The bar's colours are the five parts in the key above.">Model score</th>
-          <th scope="col" class="share hide-sm" title="The share of all the jury's points we expect him to get. Hundreds of players get votes, so even the leader's share is small.">Projected share of votes</th>
+          <th scope="col" class="score" title="Out of 100. The bar's colours are the five parts in the key above.">Merit score</th>
+          <th scope="col" class="share hide-sm" title="The share of all the jury's points we expect him to get. Hundreds of players get votes, so even the leader's share is small.">Forecast share of votes</th>
           <th v-if="hasResult" scope="col" class="real" title="Where he actually finished in the vote">Real</th>
           <th scope="col" class="ga hide-sm" title="Club goals + assists this season">Goals + assists</th>
         </tr>
@@ -120,7 +120,7 @@ function gapLabel(p: Player): string {
   </button>
   <p class="note muted">
     <span class="up">↑</span> / <span class="down">↓</span> next to a rank: how many places higher or lower the
-    {{ otherName.toLowerCase() }} puts him (shown from 3 places). Projected share: the share of all the jury's points we
+    {{ otherName.toLowerCase() }} puts him (shown from 3 places). Forecast share: the share of all the jury's points we
     expect him to get. Hover a column title for more.
   </p>
 </template>

@@ -113,11 +113,11 @@ const outsideWinner = computed(() => season.value?.outside_pool.find((o) => o.re
           </select>
         </label>
         <div class="toggle" role="radiogroup" aria-label="Order by">
-          <button role="radio" :aria-checked="ranking === 'model'" :class="{ on: ranking === 'model' }" @click="ranking = 'model'">
-            <span class="key" style="background: var(--series-model)" aria-hidden="true"></span>Model ranking
+          <button role="radio" :aria-checked="ranking === 'model'" :class="{ on: ranking === 'model' }" @click="ranking = 'model'" title="Who should win, on the award's criteria">
+            <span class="key" style="background: var(--series-model)" aria-hidden="true"></span>Merit ranking
           </button>
-          <button role="radio" :aria-checked="ranking === 'projected'" :class="{ on: ranking === 'projected' }" @click="ranking = 'projected'">
-            <span class="key" style="background: var(--series-jury)" aria-hidden="true"></span>Projected vote
+          <button role="radio" :aria-checked="ranking === 'projected'" :class="{ on: ranking === 'projected' }" @click="ranking = 'projected'" title="Who the jury will probably pick">
+            <span class="key" style="background: var(--series-jury)" aria-hidden="true"></span>Jury forecast
           </button>
         </div>
       </div>
@@ -131,15 +131,15 @@ const outsideWinner = computed(() => season.value?.outside_pool.find((o) => o.re
       <NextUp :players="season.players" :ranking="ranking" @open="openPlayer" />
 
       <section class="ranking" aria-labelledby="full-ranking">
-        <h2 id="full-ranking">Full {{ ranking === 'model' ? 'model ranking' : 'projected vote' }}</h2>
+        <h2 id="full-ranking">Full {{ ranking === 'model' ? 'merit ranking' : 'jury forecast' }}</h2>
         <div class="explain">
           <div class="box">
-            <p class="box-title"><span class="key" style="background: var(--series-model)" aria-hidden="true"></span>Model ranking</p>
+            <p class="box-title"><span class="key" style="background: var(--series-model)" aria-hidden="true"></span>Merit ranking</p>
             <p>Who <strong>deserves</strong> it. Every player is scored out of 100 on the award's own criteria, and compared with
               players in the same position, so a defender is judged against defenders.</p>
           </div>
           <div class="box">
-            <p class="box-title"><span class="key" style="background: var(--series-jury)" aria-hidden="true"></span>Projected vote</p>
+            <p class="box-title"><span class="key" style="background: var(--series-jury)" aria-hidden="true"></span>Jury forecast</p>
             <p>Who the jury will <strong>probably pick</strong>, based on how it really voted in
               {{ index?.model?.trained_on ?? 'past awards' }}. Voters reward goals and big tournaments more than the criteria say.</p>
           </div>
@@ -147,7 +147,7 @@ const outsideWinner = computed(() => season.value?.outside_pool.find((o) => o.re
         <p class="lede muted">
           The interesting part is where the two disagree.
           <template v-if="meta.live"> Mid-season no trophies are decided yet, so the team part barely separates players.</template>
-          <template v-else> For past seasons the projected vote has already seen the result, so it looks better here than it would
+          <template v-else> For past seasons the jury forecast has already seen the result, so it looks better here than it would
             have live.</template>
         </p>
         <LeaderboardTable v-model:open="openId" :players="season.players" :ranking="ranking" :has-result="meta.has_result"
@@ -155,8 +155,8 @@ const outsideWinner = computed(() => season.value?.outside_pool.find((o) => o.re
       </section>
 
       <div v-if="season.outside_pool.length" class="outside">
-        <h2>In the real top 30 but not in the model</h2>
-        <p class="muted">The model covers the top-5 leagues and the Champions League, with at least 900 minutes.</p>
+        <h2>In the real top 30 but outside our player pool</h2>
+        <p class="muted">Both rankings cover the top-5 leagues and the Champions League, with at least 900 minutes.</p>
         <ul>
           <li v-for="o in season.outside_pool" :key="o.real_rank">
             <span class="num">{{ ordinal(o.real_rank) }}</span> {{ o.player }} <span class="muted">· {{ o.club }}</span>

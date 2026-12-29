@@ -150,8 +150,8 @@ const verdicts = computed(() => {
         <p class="name">{{ player.player }}</p>
         <p class="muted">{{ player.team }} · {{ ROLE_NAMES[player.role] }}</p>
         <p class="ranks secondary">
-          Model <strong class="num">{{ ordinal(player.model_rank) }}</strong> ·
-          projected vote <strong class="num">{{ ordinal(player.projected_rank) }}</strong>
+          Merit <strong class="num">{{ ordinal(player.model_rank) }}</strong> ·
+          forecast <strong class="num">{{ ordinal(player.projected_rank) }}</strong>
           <template v-if="player.real_rank"> · real <strong class="num">{{ ordinal(player.real_rank) }}</strong></template>
         </p>
       </div>
@@ -168,9 +168,9 @@ const verdicts = computed(() => {
       <!-- overview -->
       <div v-if="tab === 'overview'" class="grid">
         <div>
-          <h3>Model score {{ player.score.toFixed(1) }}</h3>
+          <h3>Merit score {{ player.score.toFixed(1) }}</h3>
           <table class="parts">
-            <caption class="sr-only">Model score parts: the points he earned out of the most each part can give. Select a part for its breakdown.</caption>
+            <caption class="sr-only">Merit score parts: the points he earned out of the most each part can give. Select a part for its breakdown.</caption>
             <thead><tr><th scope="col">Part</th><th scope="col"><span class="sr-only">Share of the part's points</span></th><th scope="col" class="r">Points</th></tr></thead>
             <tbody>
               <tr v-for="(part, i) in PARTS" :key="part.key">
@@ -200,7 +200,7 @@ const verdicts = computed(() => {
           </dl>
           <p class="muted small tiles-note">Club matches.<template v-if="player.tournament"> {{ player.tournament }} games are in the match log.</template></p>
           <ul class="facts">
-            <li>Projected vote {{ ordinal(player.projected_rank) }}: {{ pct(player.projected_share, 1) }} of jury points</li>
+            <li>Jury forecast {{ ordinal(player.projected_rank) }}: {{ pct(player.projected_share, 1) }} of jury points</li>
             <li v-if="player.real_rank">Real result {{ ordinal(player.real_rank) }}: {{ pct(player.real_points_share ?? 0, 1) }} of points</li>
             <li v-for="h in honours" :key="h">{{ h }}</li>
           </ul>
