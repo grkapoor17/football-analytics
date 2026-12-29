@@ -290,6 +290,14 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
   `07_leaderboard.sql` (`leaderboard_matches` / `_events` / `_teams` / `_stats`), which read new intermediate tables in
   `05_ballon_dor.sql` (`player_match_model`, `model_stat_percentiles`, `decisive_events`); `model_ranking` also keeps the
   inputs behind each part. Checked: the shown sums reproduce every part for all 870 leaderboard rows.
+- **Design: the ballot** (2026-12-29): the first look was the generic generated-page kit (system font, off-white page,
+  identical rounded cards, an all-caps eyebrow, middle-dot meta strings, a dark stat-tile hero). The page now looks like the
+  thing the award is decided on, a jury ballot. The top five sit on a printed slip in merit order; the jury forecast is
+  written over it in blue pen (a ring where it agrees, "↓ 22 lower" where it doesn't), and the jury's top-five picks the
+  slip leaves out are written in underneath. Gold appears only on the leader's box and the real winner's stamp. Type:
+  Archivo (variable width; condensed for names, ranks and scores) and Kalam for anything the jury forecast says; both
+  self-hosted in `web/public/fonts/` (OFL). The five part colours were re-picked for the paper and checked with the dataviz
+  palette validator in light and dark. Mockups of this and a "matchday kit" alternative were compared before building.
 
 ## Open questions
 

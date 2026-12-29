@@ -1,60 +1,93 @@
-/* Tokens: the dataviz reference palette (light + dark selected, not flipped). */
+/* The ballot: a printed form (graphite on cool paper, form-green furniture) that the jury
+   forecast is written onto in blue ballpoint. Gold appears once, on the leader's box.
+   Part colours checked with the dataviz validator against the paper in both modes. */
+
+@font-face { font-family: Archivo; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  src: url(/fonts/archivo-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Archivo; font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap;
+  src: url(/fonts/archivo-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Kalam; font-weight: 400; font-display: swap; src: url(/fonts/kalam-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Kalam; font-weight: 400; font-display: swap; src: url(/fonts/kalam-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Kalam; font-weight: 700; font-display: swap; src: url(/fonts/kalam-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Kalam; font-weight: 700; font-display: swap; src: url(/fonts/kalam-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
 :root {
   color-scheme: light;
-  --page: #f9f9f7;
-  --surface: #fcfcfb;
-  --ink-1: #0b0b0b;
-  --ink-2: #52514e;
-  --ink-3: #898781;
-  --grid: #e1e0d9;
-  --axis: #c3c2b7;
-  --border: rgba(11, 11, 11, 0.10);
-  --wash: rgba(11, 11, 11, 0.04);
-  --part-1: #2a78d6; /* season performance */
-  --part-2: #eb6834; /* big matches */
-  --part-3: #1baf7a; /* decisive moments */
-  --part-4: #eda100; /* team and honours */
-  --part-5: #e87ba4; /* fair play */
-  /* the two rankings: neutral ink for the model, violet for the jury (not a part colour) */
-  --series-model: #52514e;
-  --series-jury: #6250d6;
-  --track: #e1e0d9;
-  /* rank moves: the other ranking puts him higher (up) or lower (down); arrow + number carry it, colour repeats it */
-  --delta-up: #006300;
-  --delta-down: #c23030;
+  --page: #e4e7e0;     /* the desk the ballot lies on */
+  --surface: #f7f8f3;  /* ballot paper */
+  --ink-1: #1c1f22;    /* graphite: printed text */
+  --ink-2: #4a524e;
+  --ink-3: #5d6f66;    /* form green: printed furniture, small labels */
+  --grid: #d3d9d1;     /* printed rules */
+  --axis: #b4beb5;
+  --border: #c9d0c8;
+  --wash: rgba(28, 31, 34, 0.045);
+  --shadow: 0 1px 0 #cfd4cc, 0 18px 40px -24px rgba(30, 40, 35, 0.35);
+  --part-1: #008c9e; /* season performance */
+  --part-2: #c4572b; /* big matches */
+  --part-3: #7b4f9e; /* decisive moments */
+  --part-4: #a87a12; /* team and honours */
+  --part-5: #c0607e; /* fair play */
+  /* the two rankings: printed graphite for merit, ballpoint blue for the jury */
+  --series-model: #1c1f22;
+  --series-jury: #2340b8;
+  --pen: #2340b8;
+  --gold: #b8892b;
+  --on-gold: #ffffff;
+  --track: #e1e5de;
+  /* match results */
+  --delta-up: #1f6b3a;
+  --delta-down: #b8322c;
+  --display: Archivo, system-ui, sans-serif;
+  --hand: Kalam, "Bradley Hand", cursive;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --page: #0d0d0d;
-    --surface: #1a1a19;
-    --ink-1: #f0efec;
-    --ink-2: #c3c2b7;
-    --ink-3: #898781;
-    --grid: #2c2c2a;
-    --axis: #383835;
-    --border: rgba(255, 255, 255, 0.10);
-    --wash: rgba(255, 255, 255, 0.05);
-    --part-1: #3987e5;
-    --part-2: #d95926;
-    --part-3: #199e70;
-    --part-4: #c98500;
-    --part-5: #d55181;
-    --series-model: #c3c2b7;
-    --series-jury: #9085e9;
-    --track: #2c2c2a;
-    --delta-up: #0ca30c;
-    --delta-down: #e86161;
+    --page: #111412;
+    --surface: #1b1f1c;
+    --ink-1: #e9ece6;
+    --ink-2: #bcc4bd;
+    --ink-3: #8d9b92;
+    --grid: #2f3631;
+    --axis: #434c45;
+    --border: #353d37;
+    --wash: rgba(233, 236, 230, 0.05);
+    --shadow: 0 1px 0 #0a0c0b, 0 18px 40px -24px rgba(0, 0, 0, 0.7);
+    --part-1: #16a6b8;
+    --part-2: #e0703f;
+    --part-3: #a07ad0;
+    --part-4: #b88a1f;
+    --part-5: #cc6d8b;
+    --series-model: #e9ece6;
+    --series-jury: #93a6ff;
+    --pen: #93a6ff;
+    --gold: #c99a3a;
+    --on-gold: #15130d;
+    --track: #2a302c;
+    --delta-up: #4cae6e;
+    --delta-down: #e8665f;
   }
 }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--page); color: var(--ink-1); }
-body { font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { font: 15px/1.45 var(--display); font-stretch: 100%; }
 button, select { font: inherit; color: inherit; }
 .num { font-variant-numeric: tabular-nums; }
 .muted { color: var(--ink-3); }
 .secondary { color: var(--ink-2); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 a { color: inherit; }
-:focus-visible { outline-color: var(--series-jury); }
+:focus-visible { outline-color: var(--pen); }
+/* condensed display type: names, ranks, scores, headings */
+.cond { font-family: var(--display); font-stretch: 72%; font-weight: 800; letter-spacing: -0.005em; }
+/* anything the jury forecast says, written in pen */
+.pen { font-family: var(--hand); color: var(--pen); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

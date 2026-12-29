@@ -2,9 +2,8 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { History, Index, Ranking, Season } from './types'
 import { ordinal, shortDate } from './format'
-import AnswerCard from './components/AnswerCard.vue'
+import BallotSlip from './components/BallotSlip.vue'
 import LeaderboardTable from './components/LeaderboardTable.vue'
-import NextUp from './components/NextUp.vue'
 
 const DATA = `${import.meta.env.BASE_URL}data`
 
@@ -15,7 +14,7 @@ const selected = ref<number | null>(null)
 const ranking = ref<Ranking>('model')
 const openId = ref<number | null>(null) // the player whose breakdown is open
 
-// the filter bar sticks to the top; once it has, it gets a hairline and a smaller title
+// the filter bar sticks to the top; once it has, it gets a rule and a smaller title
 const sentinel = ref<HTMLElement | null>(null)
 const stuck = ref(false)
 let io: IntersectionObserver | null = null
@@ -100,24 +99,25 @@ const outsideWinner = computed(() => season.value?.outside_pool.find((o) => o.re
     <div ref="sentinel" class="sentinel" aria-hidden="true"></div>
     <header class="bar" :class="{ stuck }">
       <div class="title">
-        <p class="eyebrow">Ballon d'Or race</p>
-        <h1 v-if="meta">{{ meta.award_year }} Ballon d'Or <span class="muted">· {{ meta.label }} season</span></h1>
+        <p class="site">jury.football</p>
+        <h1 v-if="meta" class="cond">Ballon d'Or {{ meta.award_year }}, the ballot</h1>
       </div>
       <div class="controls" role="group" aria-label="Filters">
         <label class="field">
           <span class="sr-only">Season</span>
           <select v-model.number="selected" :disabled="!index">
             <option v-for="s in index?.seasons ?? []" :key="s.season" :value="s.season">
-              {{ s.award_year }} award ({{ s.label }}){{ s.live ? ' · live' : '' }}
+              {{ s.award_year }} award, {{ s.label }} season{{ s.live ? ' (live)' : '' }}
             </option>
           </select>
         </label>
-        <div class="toggle" role="radiogroup" aria-label="Order by">
+        <!-- ballot tick boxes, one choice: order the page by either ranking -->
+        <div class="ticks" role="radiogroup" aria-label="Order by">
           <button role="radio" :aria-checked="ranking === 'model'" :class="{ on: ranking === 'model' }" @click="ranking = 'model'" title="Who should win, on the award's criteria">
-            <span class="key" style="background: var(--series-model)" aria-hidden="true"></span>Merit ranking
+            <span class="box" aria-hidden="true"><span v-if="ranking === 'model'" class="pen">✓</span></span>Merit ranking
           </button>
           <button role="radio" :aria-checked="ranking === 'projected'" :class="{ on: ranking === 'projected' }" @click="ranking = 'projected'" title="Who the jury will probably pick">
-            <span class="key" style="background: var(--series-jury)" aria-hidden="true"></span>Jury forecast
+            <span class="box" aria-hidden="true"><span v-if="ranking === 'projected'" class="pen">✓</span></span>Jury forecast
           </button>
         </div>
       </div>
@@ -126,23 +126,17 @@ const outsideWinner = computed(() => season.value?.outside_pool.find((o) => o.re
     <p v-if="error" class="error" role="alert">Couldn't load the leaderboard ({{ error }}).</p>
 
     <main v-if="season && meta" :class="{ dim: loading }" :aria-busy="loading">
-      <AnswerCard :meta="meta" :ranking="ranking" :players="season.players" :outside-winner="outsideWinner"
+      <BallotSlip :meta="meta" :ranking="ranking" :players="season.players" :outside-winner="outsideWinner"
                   :generated-at="season.generated_at" @open="openPlayer" />
-      <NextUp :players="season.players" :ranking="ranking" @open="openPlayer" />
 
       <section class="ranking" aria-labelledby="full-ranking">
-        <h2 id="full-ranking">Full {{ ranking === 'model' ? 'merit ranking' : 'jury forecast' }}</h2>
+        <h2 id="full-ranking" class="cond">Full {{ ranking === 'model' ? 'merit ranking' : 'jury forecast' }}</h2>
+        <!-- how to read the ballot: the two rankings, side by side, as printed notes -->
         <div class="explain">
-          <div class="box">
-            <p class="box-title"><span class="key" style="background: var(--series-model)" aria-hidden="true"></span>Merit ranking</p>
-            <p>Who <strong>deserves</strong> it. Every player is scored out of 100 on the award's own criteria, and compared with
-              players in the same position, so a defender is judged against defenders.</p>
-          </div>
-          <div class="box">
-            <p class="box-title"><span class="key" style="background: var(--series-jury)" aria-hidden="true"></span>Jury forecast</p>
-            <p>Who the jury will <strong>probably pick</strong>, based on how it really voted in
-              {{ index?.model?.trained_on ?? 'past awards' }}. Voters reward goals and big tournaments more than the criteria say.</p>
-          </div>
+          <p><strong>Merit ranking</strong>, printed. Who deserves it. Every player is scored out of 100 on the award's own
+            criteria, and compared with players in the same position, so a defender is judged against defenders.</p>
+          <p><strong class="pen">Jury forecast</strong>, in pen. Who the jury will probably pick, based on how it really voted
+            in {{ index?.model?.trained_on ?? 'past awards' }}. Voters reward goals and big tournaments more than the criteria say.</p>
         </div>
         <p class="lede muted">
           The interesting part is where the two disagree.
@@ -159,7 +153,7 @@ const outsideWinner = computed(() => season.value?.outside_pool.find((o) => o.re
         <p class="muted">Both rankings cover the top-5 leagues and the Champions League, with at least 900 minutes.</p>
         <ul>
           <li v-for="o in season.outside_pool" :key="o.real_rank">
-            <span class="num">{{ ordinal(o.real_rank) }}</span> {{ o.player }} <span class="muted">· {{ o.club }}</span>
+            <span class="num cond">{{ ordinal(o.real_rank) }}</span> {{ o.player }} <span class="muted">({{ o.club }})</span>
           </li>
         </ul>
       </div>
@@ -174,40 +168,44 @@ const outsideWinner = computed(() => season.value?.outside_pool.find((o) => o.re
 </template>
 
 <style scoped>
-.page { max-width: 1120px; margin: 0 auto; padding: 12px 20px 64px; }
+.page { max-width: 1120px; margin: 0 auto; padding: 12px 24px 64px; }
 .sentinel { height: 1px; }
 /* sticky filters: season and ranking stay in reach down the whole table */
-.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px;
-  position: sticky; top: 0; z-index: 20; margin: 0 -20px 20px; padding: 12px 20px;
-  background: color-mix(in srgb, var(--page) 90%, transparent); backdrop-filter: saturate(1.4) blur(10px);
-  transition: box-shadow 0.2s, padding 0.2s; }
-.bar.stuck { box-shadow: 0 1px 0 var(--grid); padding-top: 8px; padding-bottom: 8px; align-items: center; }
-.bar.stuck .eyebrow { display: none; }
-.bar.stuck h1 { font-size: 17px; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 28px;
+  position: sticky; top: 0; z-index: 20; margin: 0 -24px 22px; padding: 18px 24px 14px;
+  background: var(--page); transition: box-shadow 0.2s, padding 0.2s; }
+.bar.stuck { box-shadow: 0 2px 0 var(--ink-1); padding-top: 8px; padding-bottom: 8px; align-items: center; }
+.bar.stuck .site { display: none; }
+.bar.stuck h1 { font-size: 24px; }
 @media (max-width: 720px) { .bar.stuck .title { display: none; } }
-.eyebrow { margin: 0 0 2px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--series-jury); }
-h1 { margin: 0; font-size: 24px; font-weight: 750; line-height: 1.2; }
-h1 .muted { font-weight: 500; }
-h2 { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
-.controls { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
+.site { margin: 0 0 6px; font-weight: 800; font-stretch: 75%; font-size: 15px; color: var(--ink-3); }
+h1 { margin: 0; font-size: 60px; font-weight: 850; font-stretch: 66%; line-height: 0.95; letter-spacing: -0.01em; transition: font-size 0.2s; }
+h2 { font-size: 36px; font-weight: 850; font-stretch: 66%; line-height: 1; margin: 0 0 10px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
 .field { display: flex; gap: 8px; align-items: center; font-size: 14px; }
-select { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; }
-.toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 3px; background: var(--surface); }
-.toggle button { border: 0; background: none; border-radius: 999px; padding: 6px 14px; cursor: pointer; color: var(--ink-2); display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
-.toggle button.on { background: var(--ink-1); color: var(--page); font-weight: 600; }
-.toggle button:focus-visible, select:focus-visible { outline: 2px solid var(--series-jury); outline-offset: 2px; }
-.key { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.toggle button.on .key { box-shadow: 0 0 0 2px var(--page); }
-.ranking { margin-top: 40px; }
-.explain { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 10px; }
-.box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; font-size: 14px; }
-.box p { margin: 0; }
-.box-title { font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 4px !important; }
-.lede { max-width: 820px; margin: 0 0 16px; font-size: 13px; }
-@media (max-width: 720px) { .explain { grid-template-columns: 1fr; } }
+select { background: transparent; border: 0; border-bottom: 1.5px solid var(--ink-1); border-radius: 0; padding: 5px 4px 5px 0; cursor: pointer; }
+.ticks { display: inline-flex; gap: 18px; }
+.ticks button { border: 0; background: none; padding: 4px 0; cursor: pointer; color: var(--ink-1); display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.ticks button.on { font-weight: 650; }
+.box { width: 20px; height: 20px; border: 1.5px solid var(--ink-1); background: var(--surface); position: relative; flex: none; }
+.box .pen { position: absolute; left: 1px; top: -11px; font-size: 27px; line-height: 1; }
+.ticks button:focus-visible, select:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
+.ranking { margin-top: 48px; }
+.explain { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 40px; margin: 0 0 8px; font-size: 14px; max-width: 980px; }
+.explain p { margin: 0; color: var(--ink-2); }
+.explain strong { color: var(--ink-1); }
+.explain strong.pen { font-size: 17px; color: var(--pen); }
+.lede { max-width: 820px; margin: 0 0 18px; font-size: 13px; }
+@media (max-width: 720px) {
+  .explain { grid-template-columns: 1fr; }
+  h1 { font-size: 40px; }
+  .bar { padding-top: 12px; }
+}
 .dim { opacity: 0.5; transition: opacity 0.15s; }
-.error { color: var(--ink-1); background: var(--wash); padding: 10px 12px; border-radius: 8px; }
-.outside { margin-top: 32px; }
+.error { color: var(--ink-1); background: var(--surface); border-left: 3px solid var(--delta-down); padding: 10px 12px; }
+.outside { margin-top: 36px; }
+.outside h2 { font-size: 26px; }
 .outside ul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px 24px; }
-footer { margin-top: 48px; font-size: 13px; border-top: 1px solid var(--grid); padding-top: 16px; }
+.outside .cond { font-size: 17px; }
+footer { margin-top: 48px; font-size: 13px; border-top: 2px dashed var(--axis); padding-top: 16px; }
 </style>

@@ -89,7 +89,7 @@ const tiles = computed(() => {
     { label: 'Minutes', value: p.minutes.toLocaleString('en-GB'), sub: `${p.apps} apps` },
   ]
   if (p.rating) t.push({ label: 'Avg rating', value: p.rating.toFixed(2) })
-  if (p.winning_goals || p.equalisers) t.push({ label: 'Decisive goals', value: String(p.winning_goals + p.equalisers), sub: `${p.winning_goals} winners · ${p.equalisers} equalisers` })
+  if (p.winning_goals || p.equalisers) t.push({ label: 'Decisive goals', value: String(p.winning_goals + p.equalisers), sub: `${p.winning_goals} winners, ${p.equalisers} equalisers` })
   if (p.shootout_stops) t.push({ label: 'Shootout saves', value: String(p.shootout_stops) })
   return t
 })
@@ -148,12 +148,12 @@ const verdicts = computed(() => {
     <div class="head">
       <PlayerPhoto :id="player.player_id" :name="player.player" :photo="player.photo" :size="88" />
       <div>
-        <p class="name">{{ player.player }}</p>
-        <p class="muted">{{ player.team }} · {{ ROLE_NAMES[player.role] }}</p>
+        <p class="name cond">{{ player.player }}</p>
+        <p class="muted">{{ player.team }}, {{ ROLE_NAMES[player.role].charAt(0).toLowerCase() + ROLE_NAMES[player.role].slice(1) }}</p>
         <p class="ranks secondary">
-          Merit <strong class="num">{{ ordinal(player.model_rank) }}</strong> ·
-          forecast <strong class="num">{{ ordinal(player.projected_rank) }}</strong>
-          <template v-if="player.real_rank"> · real <strong class="num">{{ ordinal(player.real_rank) }}</strong></template>
+          Merit <strong class="num cond">{{ ordinal(player.model_rank) }}</strong>,
+          jury forecast <strong class="num pen">{{ ordinal(player.projected_rank) }}</strong>
+          <template v-if="player.real_rank">, real result <strong class="num cond">{{ ordinal(player.real_rank) }}</strong></template>
         </p>
       </div>
     </div>
@@ -169,7 +169,7 @@ const verdicts = computed(() => {
       <!-- overview -->
       <div v-if="tab === 'overview'" class="grid">
         <div>
-          <h3>Merit score {{ player.score.toFixed(1) }}</h3>
+          <h3>Merit score <span class="cond big num">{{ player.score.toFixed(1) }}</span></h3>
           <table class="parts">
             <caption class="sr-only">Merit score parts: the points he earned out of the most each part can give. Select a part for its breakdown.</caption>
             <thead><tr><th scope="col">Part</th><th scope="col"><span class="sr-only">Share of the part's points</span></th><th scope="col" class="r">Points</th></tr></thead>
@@ -201,7 +201,7 @@ const verdicts = computed(() => {
           </dl>
           <p class="muted small tiles-note">League and Champions League matches. Cup<template v-if="player.tournament"> and {{ player.tournament }}</template> games are in the match log.</p>
           <ul class="facts">
-            <li>Jury forecast {{ ordinal(player.projected_rank) }}: {{ pct(player.projected_share, 1) }} of jury points</li>
+            <li>Jury forecast <span class="pen">{{ ordinal(player.projected_rank) }}</span>: {{ pct(player.projected_share, 1) }} of jury points</li>
             <li v-if="player.real_rank">Real result {{ ordinal(player.real_rank) }}: {{ pct(player.real_points_share ?? 0, 1) }} of points</li>
             <li v-for="h in honours" :key="h">{{ h }}</li>
           </ul>
@@ -286,7 +286,7 @@ const verdicts = computed(() => {
             <tbody>
               <tr v-for="(e, i) in decisive" :key="`e${i}`">
                 <td class="num muted nowrap">{{ e.match_date ? shortDay(e.match_date) : '' }}</td>
-                <td>{{ e.is_home ? 'vs' : 'at' }} <strong>{{ e.opponent }}</strong> <span class="muted">{{ e.team_goals }}–{{ e.team_conceded }} · {{ COMPETITION_SHORT[e.competition ?? ''] ?? e.competition }} {{ roundName(e.round) }}</span></td>
+                <td>{{ e.is_home ? 'vs' : 'at' }} <strong>{{ e.opponent }}</strong> <span class="muted">{{ e.team_goals }}–{{ e.team_conceded }}, {{ COMPETITION_SHORT[e.competition ?? ''] ?? e.competition }} {{ roundName(e.round) }}</span></td>
                 <td>{{ eventText(e) }}<span v-if="e.minute != null && e.kind !== 'shootout_save'" class="muted">, {{ e.minute }}'</span></td>
                 <td class="r num">{{ (e.pts ?? 0).toFixed(2) }}</td>
               </tr>
@@ -331,7 +331,7 @@ const verdicts = computed(() => {
                     <strong class="num">{{ ordinal(t.league_rank ?? 0) }}</strong> of {{ t.league_teams }},
                     <span class="num">{{ t.points }}</span> pts from {{ t.played }}
                     <span v-if="t.league_champion" class="badge">Champions</span>
-                    <span v-else-if="!t.complete" class="muted"> · season in progress</span>
+                    <span v-else-if="!t.complete" class="muted">, season in progress</span>
                   </dd>
                 </div>
                 <div>
@@ -407,23 +407,27 @@ const verdicts = computed(() => {
 .detail { padding-top: 8px; }
 .head { display: flex; align-items: center; gap: 16px; }
 .head p { margin: 0; }
-.head .name { font-size: 20px; font-weight: 650; line-height: 1.2; }
+.head .name { font-size: 30px; line-height: 1.05; }
 .head .ranks { margin-top: 4px; font-size: 14px; }
+.head .ranks .cond { font-size: 17px; }
+.head .ranks .pen { font-size: 17px; }
+.facts .pen { font-size: 16px; }
 .tabs { display: flex; gap: 4px; margin: 16px 0 12px; overflow-x: auto; border-bottom: 1px solid var(--grid); }
 .tabs button { border: 0; background: none; padding: 8px 12px; font-size: 13px; color: var(--ink-2); cursor: pointer; white-space: nowrap;
   border-bottom: 2px solid transparent; margin-bottom: -1px; display: inline-flex; align-items: center; gap: 6px; }
-.tabs button.on { color: var(--ink-1); font-weight: 600; border-bottom-color: var(--ink-1); }
-.tabs button:focus-visible { outline: 2px solid var(--series-jury); outline-offset: -2px; border-radius: 4px; }
+.tabs button.on { color: var(--ink-1); font-weight: 650; border-bottom: 3px solid var(--ink-1); }
+.tabs button:focus-visible { outline: 2px solid var(--pen); outline-offset: -2px; }
 .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
 .grid { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(220px, 1fr); gap: 16px 40px; }
 .wide { grid-column: 1 / -1; }
-h3 { font-size: 13px; font-weight: 600; margin: 12px 0 8px; color: var(--ink-2); }
+h3 { font-size: 14px; font-weight: 650; margin: 14px 0 8px; color: var(--ink-1); }
+h3 .big { font-size: 22px; margin-left: 4px; }
 .parts { border-collapse: collapse; width: 100%; font-size: 14px; }
 .parts th, .parts td { padding: 2px 0; border: 0; text-align: left; font-weight: 400; }
 .parts thead th { font-size: 12px; color: var(--ink-3); }
 .part-link { border: 0; background: none; padding: 3px 6px 3px 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-align: left; border-radius: 6px; }
 .part-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.part-link:focus-visible { outline: 2px solid var(--series-jury); outline-offset: 2px; }
+.part-link:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
 .chev { color: var(--ink-3); }
 .bar-cell { width: 40%; padding: 0 12px !important; }
 .mini { display: block; height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; }
@@ -431,10 +435,10 @@ h3 { font-size: 13px; font-weight: 600; margin: 12px 0 8px; color: var(--ink-2);
 .r { text-align: right !important; width: 84px; }
 .small { font-size: 12px; margin: 8px 0 0; }
 .tiles { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
-.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+.tile { background: var(--surface); border: 1.5px solid var(--ink-3); padding: 8px 12px; display: flex; flex-direction: column; }
 .tile dt { order: 1; font-size: 12px; color: var(--ink-3); }
-.tile dd { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.15; }
-.tile .sub { order: 2; font-size: 11px; font-weight: 400; line-height: 1.3; }
+.tile dd { margin: 0; font-size: 28px; font-weight: 800; font-stretch: 72%; line-height: 1.1; }
+.tile .sub { order: 2; font-size: 11px; font-weight: 400; font-stretch: 100%; line-height: 1.3; }
 .facts { margin: 12px 0 8px; padding-left: 18px; font-size: 14px; }
 .tiles-note { margin: 6px 0 0; }
 .facts li { margin: 2px 0; }
@@ -444,20 +448,20 @@ h3 { font-size: 13px; font-weight: 600; margin: 12px 0 8px; color: var(--ink-2);
 .eq { margin: 0; font-size: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; }
 .eq span { display: inline-flex; flex-direction: column; align-items: center; font-weight: 700; font-size: 18px; }
 .eq small { font-weight: 400; font-size: 11px; color: var(--ink-3); }
-.eq .res { padding: 0 6px; border-radius: 6px; background: var(--wash); }
+.eq .res { padding: 0 6px; border: 1.5px solid var(--ink-3); }
 .eq strong { font-size: 18px; }
-.events { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.events { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); border-top: 2px solid var(--ink-1); }
 .events th, .events td { padding: 7px 10px; border-bottom: 1px solid var(--grid); text-align: left; font-weight: 400; }
 .events thead th { font-size: 12px; color: var(--ink-3); }
 .events tfoot th, .events tfoot td { border-bottom: 0; font-weight: 600; }
 .nowrap { white-space: nowrap; }
 .teams { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
-.team { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 4px 16px 12px; }
+.team { background: var(--surface); border-top: 2px solid var(--ink-1); padding: 4px 16px 12px; }
 .team dl { margin: 0; font-size: 14px; }
 .team dl div { display: flex; gap: 12px; padding: 3px 0; }
 .team dt { color: var(--ink-3); width: 130px; flex: none; }
 .team dd { margin: 0; }
-.badge { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: var(--part-4); color: #0b0b0b; }
+.badge { display: inline-block; margin-left: 6px; font-size: 12px; font-weight: 800; font-stretch: 80%; padding: 0 6px; border: 1.5px solid var(--gold); color: var(--gold); border-radius: 2px; transform: rotate(-3deg); }
 .card { width: 8px; height: 11px; border-radius: 1.5px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
 .card.y { background: #fab219; }
 .card.r { background: #d03b3b; }
