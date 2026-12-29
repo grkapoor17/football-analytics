@@ -14,10 +14,11 @@ DIST_ID="$("$TF" -chdir=infra/aws output -raw site_distribution_id)"
 (cd web && npm run build)
 
 # hashed file names: cache for a year; then index.html, which points at them, revalidated
-aws s3 sync web/dist/assets "s3://$BUCKET/assets" --profile football --delete \
+# iCloud (the repo is on the Desktop) leaves "name 2.ext" copies next to files: never upload them
+aws s3 sync web/dist/assets "s3://$BUCKET/assets" --profile football --delete --exclude "* 2.*" \
   --cache-control "public, max-age=31536000, immutable"
 # icons: fixed names, so a day's cache (a new icon shows up by the next day at the latest)
-aws s3 sync web/dist/icons "s3://$BUCKET/icons" --profile football --cache-control "public, max-age=86400"
+aws s3 sync web/dist/icons "s3://$BUCKET/icons" --profile football --exclude "* 2.*" --cache-control "public, max-age=86400"
 aws s3 cp web/dist/favicon.ico "s3://$BUCKET/favicon.ico" --profile football --cache-control "public, max-age=86400"
 aws s3 cp web/dist/index.html "s3://$BUCKET/index.html" --profile football \
   --cache-control "no-cache" --content-type "text/html; charset=utf-8"
