@@ -9,6 +9,8 @@ import MatchLog from './MatchLog.vue'
 import PlayerPhoto from './PlayerPhoto.vue'
 import RankChart from './RankChart.vue'
 import StatPercentiles from './StatPercentiles.vue'
+import PartSummary from './PartSummary.vue'
+import { bigVerdict, decisiveVerdict, fairVerdict, seasonVerdict, teamVerdict } from '../explain'
 
 const props = defineProps<{ player: Player; history: History | null }>()
 const points = computed(() => partPoints(props.player))
@@ -133,6 +135,11 @@ function teamHonours(t: TeamRow): number {
   return (t.ucl_winner ? 1 : 0) + (t.league_champion ? 0.6 : 0)
 }
 const defensive = computed(() => ['CB', 'FB', 'GK'].includes(props.player.role))
+const verdicts = computed(() => {
+  const p = props.player, f = file.value
+  if (!f) return null
+  return { season: seasonVerdict(p, f), big: bigVerdict(p), decisive: decisiveVerdict(p, f), team: teamVerdict(p, f), fair: fairVerdict(p) }
+})
 </script>
 
 <template>
@@ -163,22 +170,24 @@ const defensive = computed(() => ['CB', 'FB', 'GK'].includes(props.player.role))
         <div>
           <h3>Model score {{ player.score.toFixed(1) }}</h3>
           <table class="parts">
-            <caption class="sr-only">Model score parts: the part's value from 0 to 1, times its weight, gives its points. Select a part for its breakdown.</caption>
-            <thead><tr><th scope="col">Part</th><th scope="col" class="r">0–1</th><th scope="col" class="r">Points</th></tr></thead>
+            <caption class="sr-only">Model score parts: the points he earned out of the most each part can give. Select a part for its breakdown.</caption>
+            <thead><tr><th scope="col">Part</th><th scope="col"><span class="sr-only">Share of the part's points</span></th><th scope="col" class="r">Points</th></tr></thead>
             <tbody>
               <tr v-for="(part, i) in PARTS" :key="part.key">
                 <th scope="row">
                   <button class="part-link" @click="go(part.key)">
                     <span class="swatch" :style="{ background: `var(--part-${i + 1})` }" aria-hidden="true"></span>
-                    {{ part.label }} <span class="muted">× {{ part.weight }}</span> <span class="chev" aria-hidden="true">›</span>
+                    {{ part.label }} <span class="chev" aria-hidden="true">›</span>
                   </button>
                 </th>
-                <td class="r num">{{ (player[part.key] ?? 0).toFixed(2) }}</td>
-                <td class="r num">{{ points[i].toFixed(1) }}</td>
+                <td class="bar-cell" aria-hidden="true">
+                  <span class="mini"><span :style="{ width: `${Math.max(1, (points[i] / part.weight) * 100)}%`, background: `var(--part-${i + 1})` }"></span></span>
+                </td>
+                <td class="r num nowrap"><strong>{{ points[i].toFixed(1) }}</strong> <span class="muted">/ {{ part.weight }}</span></td>
               </tr>
             </tbody>
           </table>
-          <p class="muted small">Select a part to see what's behind it.</p>
+          <p class="muted small">Points out of the most each part can give. Select a part to see what's behind it.</p>
         </div>
         <div>
           <h3>Season</h3>
@@ -206,44 +215,47 @@ const defensive = computed(() => ['CB', 'FB', 'GK'].includes(props.player.role))
 
       <template v-else>
         <p v-if="failed" class="muted">Couldn't load this player's details.</p>
-        <p v-else-if="!file" class="muted">Loading…</p>
+        <p v-else-if="!file || !verdicts" class="muted">Loading…</p>
 
         <!-- season performance -->
         <div v-else-if="tab === 'season_performance'">
-          <div class="sum" style="--c: var(--part-1)">
+          <PartSummary :n="1" label="Season performance" :points="points[0]" :max="25" :verdict="verdicts.season">
             <p class="eq num">
-              <span>{{ f2(player.perf_pct) }}<small>average percentile</small></span> ×
-              <span>{{ f2(player.availability) }}<small>availability</small></span> =
+              <span>{{ f2(player.perf_pct) }}<small>stats (average)</small></span> ×
+              <span>{{ f2(player.availability) }}<small>minutes played</small></span> =
               <span class="res">{{ f2(player.season_performance) }}</span> ×&nbsp;25 =
               <strong>{{ points[0].toFixed(1) }} points</strong>
             </p>
-            <p class="muted small">
-              Average percentile across his {{ file.stats.length }} stats, compared with {{ peers }} with 900+ minutes.
-              Availability: {{ player.minutes.toLocaleString('en-GB') }} of {{ player.possible_minutes.toLocaleString('en-GB') }}
-              possible minutes, with full credit from 90%.
-            </p>
-          </div>
+            <ul>
+              <li>Each of his {{ file.stats.length }} stats is compared with {{ peers }} who've played 900+ minutes: 0 means the
+                lowest of them, 1 the highest. The stats are below.</li>
+              <li>The average is multiplied by how much he played: {{ player.minutes.toLocaleString('en-GB') }} of
+                {{ player.possible_minutes.toLocaleString('en-GB') }} possible minutes, with full credit from 90%.</li>
+              <li>Worth up to 25 of the 100 points.</li>
+            </ul>
+          </PartSummary>
           <StatPercentiles :stats="file.stats" which="season" :peers="peers" color="var(--part-1)" />
           <button class="link" @click="go('matches')">Every match ›</button>
         </div>
 
         <!-- big matches -->
         <div v-else-if="tab === 'big_match'">
-          <div class="sum" style="--c: var(--part-2)">
+          <PartSummary :n="2" label="Big matches" :points="points[1]" :max="20" :verdict="verdicts.big">
             <p v-if="player.big_pct != null" class="eq num">
-              <span>{{ f2(player.big_pct) }}<small>big-match percentile</small></span> ×
-              <span>{{ f2(Math.min(1, player.big_minutes_w / 540)) }}<small>{{ Math.round(player.big_minutes_w) }} of 540 weighted min</small></span> =
+              <span>{{ f2(player.big_pct) }}<small>big-match stats (average)</small></span> ×
+              <span>{{ f2(Math.min(1, player.big_minutes_w / 540)) }}<small>how many big matches</small></span> =
               <span class="res">{{ f2(player.big_match) }}</span> ×&nbsp;20 =
               <strong>{{ points[1].toFixed(1) }} points</strong>
             </p>
-            <p v-else class="eq">Under 180 weighted big-match minutes, so no big-match percentile: <strong>0 points</strong>.</p>
-            <p class="muted small">
-              {{ player.big_apps }} big matches<template v-if="player.big_intl_apps">, {{ player.big_intl_apps }} of them for
-              {{ player.national_team ?? 'his country' }}</template>. Champions League and national-team tournament knockouts count
-              ×1.1 (round of 16) up to ×2 (final); league and Champions League games against teams in the top quarter of their
-              league ×1. Full weight from 540 weighted minutes (six full big matches).
-            </p>
-          </div>
+            <ul>
+              <li>Big matches: Champions League and national-team tournament knockouts, plus league and Champions League games
+                against teams in the top quarter of their league.</li>
+              <li>Later rounds count more: round of 16 ×1.1, quarter-final ×1.3, semi-final ×1.6, final ×2.</li>
+              <li>The same stats as season performance, in those games only, compared with {{ peers }}.</li>
+              <li>Full weight after about six full big matches; fewer and it's scaled down, under two and it scores nothing.</li>
+              <li>Worth up to 20 of the 100 points.</li>
+            </ul>
+          </PartSummary>
           <StatPercentiles v-if="player.big_pct != null" :stats="file.stats" which="big" :peers="peers" color="var(--part-2)" />
           <h3>The big matches</h3>
           <MatchLog :matches="file.matches" :events="file.events" filter="big" :show-filters="false" :keeper="keeper" />
@@ -251,18 +263,20 @@ const defensive = computed(() => ['CB', 'FB', 'GK'].includes(props.player.role))
 
         <!-- decisive moments -->
         <div v-else-if="tab === 'decisive_moments'">
-          <div class="sum" style="--c: var(--part-3)">
+          <PartSummary :n="3" label="Decisive moments" :points="points[2]" :max="10" :verdict="verdicts.decisive">
             <p class="eq num">
               <span>{{ player.decisive_pts.toFixed(2) }}<small>decisive points</small></span> →
-              <span class="res">{{ f2(player.decisive_moments) }}<small>{{ ordinal(Math.round(player.decisive_moments * 100)) }} percentile</small></span> ×&nbsp;10 =
+              <span class="res">{{ f2(player.decisive_moments) }}<small>ranked against {{ peers }}</small></span> ×&nbsp;10 =
               <strong>{{ points[2].toFixed(1) }} points</strong>
             </p>
-            <p class="muted small">
-              The percentile is among {{ peers }}. A winning goal is worth 1, a late equaliser 0.6; ×1.5 from the 80th minute,
-              ×2 in Champions League and national-team tournament knockouts, ×3 in a final; setting one up earns half.<template v-if="keeper"> Keepers also get
-              1 per penalty saved and 0.5 × stage per shootout save.</template>
-            </p>
-          </div>
+            <ul>
+              <li>A winning goal is worth 1 point, a late equaliser 0.6.</li>
+              <li>From the 80th minute ×1.5; in Champions League and tournament knockouts ×2; in a final ×3.</li>
+              <li>Setting one up earns half.<template v-if="keeper"> Keepers also get 1 per penalty saved, and half a knockout's
+                worth per shootout save.</template></li>
+              <li>His points are then ranked against {{ peers }}: 1 means the most of anyone. Worth up to 10 of the 100 points.</li>
+            </ul>
+          </PartSummary>
           <table v-if="decisive.length || penSaves.length" class="events">
             <caption class="sr-only">Decisive moments and the points each earned</caption>
             <thead><tr><th scope="col">Date</th><th scope="col">Match</th><th scope="col">Moment</th><th scope="col" class="r">Points</th></tr></thead>
@@ -287,23 +301,23 @@ const defensive = computed(() => ['CB', 'FB', 'GK'].includes(props.player.role))
 
         <!-- team and honours -->
         <div v-else-if="tab === 'team_honours'">
-          <div class="sum" style="--c: var(--part-4)">
+          <PartSummary :n="4" label="Team and honours" :points="points[3]" :max="35" :verdict="verdicts.team">
             <p class="eq num">
-              0.7 × <span>{{ f2(player.team_component) }}<small>team</small></span> ×
-              <span>{{ f2(player.availability) }}<small>availability</small></span> + 0.3 ×
-              <span>{{ f2(player.output_pct) }}<small>share percentile</small></span> =
+              0.7 × <span>{{ f2(player.team_component) }}<small>team's season</small></span> ×
+              <span>{{ f2(player.availability) }}<small>minutes played</small></span> + 0.3 ×
+              <span>{{ f2(player.output_pct) }}<small>his share, ranked</small></span> =
               <span class="res">{{ f2(player.team_honours) }}</span> ×&nbsp;35 =
               <strong>{{ points[3].toFixed(1) }} points</strong>
             </p>
-            <p class="muted small">
-              Team = 0.45 × honours + 0.30 × how far in the Champions League
-              + 0.25 × league strength (points per game, percentile across the top-5 leagues), weighted by his minutes at each club.
-              Honours: Champions League 1, league title 0.6, a tournament win (World Cup 1, Euros or Copa América 0.8, Africa Cup
-              of Nations or Asian Cup 0.6), added up and divided by 1.6 (so the double = 1), capped at 1.
-              Share: his {{ defensive ? 'tackles, interceptions and blocks were' : 'goals + assists were' }}
-              {{ pct(player.output_share ?? 0) }} of his team's {{ defensive ? 'defensive actions' : 'goals' }} in the matches he played.
-            </p>
-          </div>
+            <ul>
+              <li>70% is his team's season, scaled by how much he played. Trophies count most: Champions League 1, league title
+                0.6, World Cup 1, Euros or Copa América 0.8, Africa Cup of Nations or Asian Cup 0.6 (added up, with the double
+                as the maximum). Then how far his team went in the Champions League, and how strong it was in its league.</li>
+              <li>30% is his share of what his team did when he played ({{ defensive ? 'tackles, interceptions and blocks' :
+                'goals plus assists against its goals' }}), ranked against {{ peers }}.</li>
+              <li>Worth up to 35 of the 100 points, the biggest part, as in the award's own criteria.</li>
+            </ul>
+          </PartSummary>
           <div class="teams">
             <div v-for="t in file.teams" :key="t.team_id" class="team">
               <h3>{{ t.team }} <span class="muted small">{{ t.minutes.toLocaleString('en-GB') }} min in {{ t.apps }} apps</span></h3>
@@ -324,8 +338,8 @@ const defensive = computed(() => ['CB', 'FB', 'GK'].includes(props.player.role))
                     <span v-if="t.ucl_winner" class="badge">Winners</span>
                   </dd>
                 </div>
-                <div><dt>League strength</dt><dd class="num">{{ ordinal(Math.round((t.strength ?? 0) * 100)) }} percentile</dd></div>
-                <div><dt>Honours value</dt><dd class="num">{{ f2(teamHonours(t)) }}</dd></div>
+                <div><dt>Points per game</dt><dd>better than {{ Math.round((t.strength ?? 0) * 100) }}% of top-5 league teams</dd></div>
+                <div><dt>Trophy value</dt><dd class="num">{{ f2(teamHonours(t)) }}</dd></div>
               </dl>
             </div>
             <div v-if="player.tournament" class="team">
@@ -333,7 +347,7 @@ const defensive = computed(() => ['CB', 'FB', 'GK'].includes(props.player.role))
               <dl>
                 <div><dt>Reached</dt><dd>{{ intlStage }} <span v-if="player.won_intl" class="badge">Winners</span></dd></div>
                 <div><dt>Goals + assists</dt><dd class="num">{{ player.intl_goals ?? 0 }} + {{ player.intl_assists ?? 0 }}</dd></div>
-                <div><dt>Honours value</dt><dd class="num">+{{ f2(player.intl_honour) }}</dd></div>
+                <div><dt>Trophy value</dt><dd class="num">+{{ f2(player.intl_honour) }}</dd></div>
               </dl>
             </div>
           </div>
@@ -346,18 +360,19 @@ const defensive = computed(() => ['CB', 'FB', 'GK'].includes(props.player.role))
 
         <!-- fair play -->
         <div v-else-if="tab === 'fair_play'">
-          <div class="sum" style="--c: var(--part-5)">
+          <PartSummary :n="5" label="Fair play" :points="points[4]" :max="10" :verdict="verdicts.fair">
             <p class="eq num">
               1 − 0.3 × <span>{{ player.straight_reds }}<small>straight reds</small></span> − 0.1 ×
               <span>{{ player.second_yellows }}<small>second yellows</small></span> =
               <span class="res">{{ f2(player.fair_play) }}</span> ×&nbsp;10 =
               <strong>{{ points[4].toFixed(1) }} points</strong>
             </p>
-            <p class="muted small">
-              Fair play stands in for the award's "class and fair play" criterion: everyone starts on full marks and loses them
-              for being sent off. Single yellow cards don't count; he had {{ player.yellows }}.
-            </p>
-          </div>
+            <ul>
+              <li>Stands in for the award's "class and fair play" criterion.</li>
+              <li>Everyone starts with full marks. A straight red costs 3 points, a second yellow 1. Single yellows don't count.</li>
+              <li>Worth up to 10 of the 100 points.</li>
+            </ul>
+          </PartSummary>
           <table v-if="cards.length" class="events">
             <caption class="sr-only">Cards</caption>
             <thead><tr><th scope="col">Date</th><th scope="col">Match</th><th scope="col">Card</th></tr></thead>
@@ -403,7 +418,10 @@ h3 { font-size: 13px; font-weight: 600; margin: 12px 0 8px; color: var(--ink-2);
 .part-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .part-link:focus-visible { outline: 2px solid var(--series-jury); outline-offset: 2px; }
 .chev { color: var(--ink-3); }
-.r { text-align: right !important; width: 64px; }
+.bar-cell { width: 40%; padding: 0 12px !important; }
+.mini { display: block; height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; }
+.mini span { display: block; height: 100%; border-radius: 999px; }
+.r { text-align: right !important; width: 84px; }
 .small { font-size: 12px; margin: 8px 0 0; }
 .tiles { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
 .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
@@ -415,8 +433,7 @@ h3 { font-size: 13px; font-weight: 600; margin: 12px 0 8px; color: var(--ink-2);
 .facts li { margin: 2px 0; }
 .link { border: 0; background: none; padding: 0; margin-top: 8px; font-weight: 600; cursor: pointer; color: var(--ink-1); font-size: 14px; }
 .link:hover { text-decoration: underline; text-underline-offset: 3px; }
-/* the part's sum, with his numbers */
-.sum { border-left: 3px solid var(--c); background: var(--surface); border-radius: 0 12px 12px 0; padding: 12px 16px; margin-bottom: 16px; }
+/* the sums inside "How it's scored" */
 .eq { margin: 0; font-size: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; }
 .eq span { display: inline-flex; flex-direction: column; align-items: center; font-weight: 700; font-size: 18px; }
 .eq small { font-weight: 400; font-size: 11px; color: var(--ink-3); }

@@ -132,12 +132,23 @@ const outsideWinner = computed(() => season.value?.outside_pool.find((o) => o.re
 
       <section class="ranking" aria-labelledby="full-ranking">
         <h2 id="full-ranking">Full {{ ranking === 'model' ? 'model ranking' : 'projected vote' }}</h2>
-        <p class="lede secondary">
-          The <strong>model ranking</strong> scores players on the official criteria and judges each position against its
-          peers. The <strong>projected vote</strong> is who the jury is likely to pick, learned from how it voted in
-          {{ index?.model?.trained_on ?? 'past awards' }}. The interesting part is where they disagree.
-          <template v-if="meta.live"> Mid-season, the honours part barely separates players, because no titles have been decided yet.</template>
-          <template v-else> Past seasons' projections come from the final model, so they've seen the result (the backtest in the repo has honest numbers).</template>
+        <div class="explain">
+          <div class="box">
+            <p class="box-title"><span class="key" style="background: var(--series-model)" aria-hidden="true"></span>Model ranking</p>
+            <p>Who <strong>deserves</strong> it. Every player is scored out of 100 on the award's own criteria, and compared with
+              players in the same position, so a defender is judged against defenders.</p>
+          </div>
+          <div class="box">
+            <p class="box-title"><span class="key" style="background: var(--series-jury)" aria-hidden="true"></span>Projected vote</p>
+            <p>Who the jury will <strong>probably pick</strong>, based on how it really voted in
+              {{ index?.model?.trained_on ?? 'past awards' }}. Voters reward goals and big tournaments more than the criteria say.</p>
+          </div>
+        </div>
+        <p class="lede muted">
+          The interesting part is where the two disagree.
+          <template v-if="meta.live"> Mid-season no trophies are decided yet, so the team part barely separates players.</template>
+          <template v-else> For past seasons the projected vote has already seen the result, so it looks better here than it would
+            have live.</template>
         </p>
         <LeaderboardTable v-model:open="openId" :players="season.players" :ranking="ranking" :has-result="meta.has_result"
                           :history="meta.live ? rankHistory : null" />
@@ -188,7 +199,12 @@ select { background: var(--surface); border: 1px solid var(--border); border-rad
 .key { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .toggle button.on .key { box-shadow: 0 0 0 2px var(--page); }
 .ranking { margin-top: 40px; }
-.lede { max-width: 820px; margin: 0 0 16px; font-size: 14px; }
+.explain { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 10px; }
+.box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; font-size: 14px; }
+.box p { margin: 0; }
+.box-title { font-weight: 700; display: flex; align-items: center; gap: 8px; margin-bottom: 4px !important; }
+.lede { max-width: 820px; margin: 0 0 16px; font-size: 13px; }
+@media (max-width: 720px) { .explain { grid-template-columns: 1fr; } }
 .dim { opacity: 0.5; transition: opacity 0.15s; }
 .error { color: var(--ink-1); background: var(--wash); padding: 10px 12px; border-radius: 8px; }
 .outside { margin-top: 32px; }

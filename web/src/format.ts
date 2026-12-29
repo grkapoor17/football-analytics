@@ -68,8 +68,8 @@ export function statValue(stat: string, v: number | null): string {
   if (stat === 'clean_sheet_rate') return pct(v)
   if (stat === 'pen_saved') return String(Math.round(v))
   if (stat === 'rating') return v.toFixed(2)
-  if (stat === 'passes_90' || stat === 'passes_acc_90') return `${v.toFixed(1)} / 90`
-  return `${v.toFixed(2)} / 90`
+  if (stat === 'passes_90' || stat === 'passes_acc_90') return v.toFixed(1)
+  return v.toFixed(2)
 }
 
 export function roundName(round: string | null): string {
