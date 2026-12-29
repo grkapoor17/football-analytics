@@ -1,0 +1,9 @@
+# The jury.football Worker (worker.js). Deployed from the Cloudflare dashboard; this file
+# lets `npx wrangler deploy` (from this folder) reproduce it.
+name = "jury-football"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+routes = [
+  { pattern = "jury.football", custom_domain = true },
+  { pattern = "www.jury.football", custom_domain = true },
+]

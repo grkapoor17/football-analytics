@@ -2,7 +2,7 @@
 
 Who *should* win the Ballon d'Or, and who the jury *will* pick, ranked every night from match data.
 
-**Live:** https://d3saew43kk3ytz.cloudfront.net
+**Live:** https://jury.football
 
 ![The 2023 award: the model ranking with Messi first, the next four, and the full table](docs/img/leaderboard.png)
 
@@ -49,7 +49,7 @@ EventBridge Scheduler (00:30 UTC)
        ├─ job     (Lambda)  runs the Databricks job football_daily and waits
        │    bronze → silver → data-quality gate → gold → model ranking → projected vote → leaderboard
        └─ publish (Lambda)  gold tables → small JSON files + player photos in the site bucket
-Site: Vue 3 + TypeScript, private S3 bucket behind CloudFront
+Site: Vue 3 + TypeScript, private S3 bucket behind CloudFront, served on jury.football by a Cloudflare Worker
 ```
 
 - **Data**: 24,000+ matches and nearly 850,000 player-match rows from 2015-16 on: Premier League, La Liga, Serie A,
@@ -71,7 +71,7 @@ Site: Vue 3 + TypeScript, private S3 bucket behind CloudFront
 | `footdata/` | API-Football client, ingest planning, Lambda handlers, the Databricks sync and publish steps |
 | `databricks/` | the Databricks Asset Bundle: the daily job and its SQL (bronze → leaderboard) |
 | `ballon_dor/` | ground truth from Wikipedia, player matching, the projected-vote fit and backtest |
-| `infra/` | Terraform: Step Functions, Lambdas, scheduler, alerts, S3 + CloudFront site |
+| `infra/` | Terraform: Step Functions, Lambdas, scheduler, alerts, S3 + CloudFront site; the jury.football Worker (`infra/cloudflare/`) |
 | `web/` | the leaderboard site (Vue 3 + TypeScript + Vite) |
 | `reference/` | small hand-checked reference data: past results, fitted weights, backtest |
 | `docs/projects/` | the design doc and decision log ([Ballon d'Or](docs/projects/03-ballon-dor.md)), plus two planned projects |
