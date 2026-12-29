@@ -245,7 +245,7 @@ big AS (  -- big matches: club and tournament knockouts (weighted)
     sum(coalesce(dribbles_succ, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_dribbles_90,
     sum(coalesce(fouls_drawn, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_fouls_drawn_90,
     sum(coalesce(passes, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_passes_90,
-    sum(coalesce(passes_accurate, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_passes_acc_90,
+    sum(passes_accurate * big_w) * 90 / nullif(sum(CASE WHEN passes_accurate IS NOT NULL THEN minutes * big_w END), 0) AS big_passes_acc_90,
     sum(tkl_int * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_tkl_int_90,
     sum(coalesce(blocks, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_blocks_90,
     sum(coalesce(duels_won, 0) * big_w) * 90 / nullif(sum(minutes * big_w), 0) AS big_duels_won_90,
@@ -354,7 +354,8 @@ SELECT
   sum(coalesce(p.dribbles_succ, 0)) * 90 / sum(p.minutes) AS dribbles_90,
   sum(coalesce(p.fouls_drawn, 0)) * 90 / sum(p.minutes)   AS fouls_drawn_90,
   sum(coalesce(p.passes, 0)) * 90 / sum(p.minutes)        AS passes_90,
-  sum(coalesce(p.passes_accurate, 0)) * 90 / sum(p.minutes) AS passes_acc_90,
+  -- only over matches that report it: missing is skipped, not counted as 0 (null when none do)
+  sum(p.passes_accurate) * 90 / nullif(sum(CASE WHEN p.passes_accurate IS NOT NULL THEN p.minutes END), 0) AS passes_acc_90,
   sum(p.tkl_int) * 90 / sum(p.minutes)                    AS tkl_int_90,
   sum(coalesce(p.blocks, 0)) * 90 / sum(p.minutes)        AS blocks_90,
   sum(coalesce(p.duels_won, 0)) * 90 / sum(p.minutes)     AS duels_won_90,

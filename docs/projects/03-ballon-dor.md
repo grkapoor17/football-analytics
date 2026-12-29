@@ -352,3 +352,13 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
 - Projected vote refitted (alpha 100): real top 5 in our top 10 18 → 20 of 25, top 10 in top 20 41 → 42 of 50, mean Spearman
   (top 10) 0.42 → 0.46; winners' projected rank unchanged (1, 2, 6, 2, 1). The live 2026-27 season has no tournament, so its
   model ranking doesn't change; the projected vote now has Mbappé 1st and Raphinha 2nd.
+
+**2026-12-29: accurate passes recovered for 2015-16 to 2019-20**
+- The API's `passes.accuracy` is a count from 2020-21 on but a percentage string before ("86%", next to `total`), so
+  `try_cast(... AS INT)` made it null for five seasons, and `sum(coalesce(..., 0))` then turned that into 0 accurate passes
+  for every player. "Accurate passes" (in the centre-back and midfielder stat sets) ranked everyone equal-lowest.
+- Silver now works the count out from the percentage (37 passes at 86% → 32). The per-90 rate (season and big matches) is
+  taken only over matches that report it, so a missing value is skipped instead of counting as 0 (2-3% of matches lately).
+- Centre-backs' pass completion in 2015-19 now reads 79-83% (later seasons 82-88%). Centre-backs and midfielders in those
+  seasons gain about 2-2.5 points; e.g. Van Dijk 2019 18th → 7th, Kroos 2017 6th → 3rd. 2020-21 on: largest score change
+  0.87, no top-10 change, every real winner's model rank the same. Projected-vote backtest identical after the refit.
