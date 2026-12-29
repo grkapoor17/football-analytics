@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { History, Index, Ranking, Season } from './types'
 import { ordinal, shortDate } from './format'
 import AnswerCard from './components/AnswerCard.vue'
@@ -14,6 +14,17 @@ const rankHistory = ref<History | null>(null)
 const selected = ref<number | null>(null)
 const ranking = ref<Ranking>('model')
 const openId = ref<number | null>(null) // the player whose breakdown is open
+
+// the filter bar sticks to the top; once it has, it gets a hairline and a smaller title
+const sentinel = ref<HTMLElement | null>(null)
+const stuck = ref(false)
+let io: IntersectionObserver | null = null
+onMounted(() => {
+  if (!sentinel.value) return
+  io = new IntersectionObserver(([e]) => { stuck.value = !e.isIntersecting })
+  io.observe(sentinel.value)
+})
+onBeforeUnmount(() => io?.disconnect())
 const loading = ref(false)
 const error = ref<string | null>(null)
 
@@ -86,7 +97,8 @@ const outsideWinner = computed(() => season.value?.outside_pool.find((o) => o.re
 
 <template>
   <div class="page">
-    <header class="bar">
+    <div ref="sentinel" class="sentinel" aria-hidden="true"></div>
+    <header class="bar" :class="{ stuck }">
       <div class="title">
         <p class="eyebrow">Ballon d'Or race</p>
         <h1 v-if="meta">{{ meta.award_year }} Ballon d'Or <span class="muted">· {{ meta.label }} season</span></h1>
@@ -151,8 +163,17 @@ const outsideWinner = computed(() => season.value?.outside_pool.find((o) => o.re
 </template>
 
 <style scoped>
-.page { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
-.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 24px; margin-bottom: 20px; }
+.page { max-width: 1120px; margin: 0 auto; padding: 12px 20px 64px; }
+.sentinel { height: 1px; }
+/* sticky filters: season and ranking stay in reach down the whole table */
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px;
+  position: sticky; top: 0; z-index: 20; margin: 0 -20px 20px; padding: 12px 20px;
+  background: color-mix(in srgb, var(--page) 90%, transparent); backdrop-filter: saturate(1.4) blur(10px);
+  transition: box-shadow 0.2s, padding 0.2s; }
+.bar.stuck { box-shadow: 0 1px 0 var(--grid); padding-top: 8px; padding-bottom: 8px; align-items: center; }
+.bar.stuck .eyebrow { display: none; }
+.bar.stuck h1 { font-size: 17px; }
+@media (max-width: 720px) { .bar.stuck .title { display: none; } }
 .eyebrow { margin: 0 0 2px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--series-jury); }
 h1 { margin: 0; font-size: 24px; font-weight: 750; line-height: 1.2; }
 h1 .muted { font-weight: 500; }

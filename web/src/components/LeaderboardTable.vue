@@ -129,7 +129,7 @@ function gapLabel(p: Player): string {
 .item { display: inline-flex; align-items: center; gap: 6px; }
 .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 .wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow-x: auto; }
-tr { scroll-margin-top: 16px; }
+tr { scroll-margin-top: 88px; } /* clear the sticky filter bar */
 table { width: 100%; border-collapse: collapse; }
 th { text-align: left; font-weight: 500; font-size: 12px; color: var(--ink-3); padding: 10px 12px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
 td { padding: 10px 12px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
