@@ -23,8 +23,10 @@ aws s3 sync web/dist/icons "s3://$BUCKET/icons" --profile football --exclude "* 
 aws s3 sync web/dist/fonts "s3://$BUCKET/fonts" --profile football --delete --exclude "*" --include "*.woff2" --exclude "* 2.*" \
   --content-type "font/woff2" --cache-control "public, max-age=86400"
 aws s3 cp web/dist/favicon.ico "s3://$BUCKET/favicon.ico" --profile football --cache-control "public, max-age=86400"
+# link-preview image (og:image); its URL carries ?v= like the icons, so bump that when the card changes
+aws s3 cp web/dist/og.png "s3://$BUCKET/og.png" --profile football --content-type "image/png" --cache-control "public, max-age=86400"
 aws s3 cp web/dist/index.html "s3://$BUCKET/index.html" --profile football \
   --cache-control "no-cache" --content-type "text/html; charset=utf-8"
 aws cloudfront create-invalidation --profile football --distribution-id "$DIST_ID" \
-  --paths /index.html / /icons/* /favicon.ico --query 'Invalidation.Id' --output text >/dev/null
+  --paths /index.html / /icons/* /favicon.ico /og.png --query 'Invalidation.Id' --output text >/dev/null
 echo "deployed -> $("$TF" -chdir=infra/aws output -raw site_url)"
