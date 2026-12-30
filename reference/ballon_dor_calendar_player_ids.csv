@@ -1,0 +1,154 @@
+award_year,rank,player,club,points,points_share,api_player_id,api_name,method
+2015,1,Lionel Messi,Barcelona,,0.4133,154,Lionel Messi,exact
+2015,2,Cristiano Ronaldo,Real Madrid,,0.2776,874,Cristiano Ronaldo,exact
+2015,3,Neymar,Barcelona,,0.0786,276,Neymar,exact
+2016,1,Cristiano Ronaldo,Real Madrid,745,0.47848,874,Cristiano Ronaldo,exact
+2016,2,Lionel Messi,Barcelona,316,0.20295,154,Lionel Messi,exact
+2016,3,Antoine Griezmann,Atlético Madrid,198,0.12717,56,Antoine Griezmann,exact
+2016,4,Luis Suárez,Barcelona,91,0.05845,157,Luis Suárez,exact
+2016,5,Neymar,Barcelona,68,0.04367,276,Neymar,exact
+2016,6,Gareth Bale,Real Madrid,60,0.03854,758,Gareth Bale,exact
+2016,7,Riyad Mahrez,Leicester City,20,0.01285,635,Riyad Mahrez,exact
+2016,8,Jamie Vardy,Leicester City,11,0.00706,18788,Jamie Vardy,exact
+2016,9,Gianluigi Buffon,Juventus,8,0.00514,254,Gianluigi Buffon,exact
+2016,9,Pepe,Real Madrid,8,0.00514,373,Pepe,exact
+2016,11,Pierre-Emerick Aubameyang,Borussia Dortmund,7,0.0045,1465,Pierre-Emerick Aubameyang,exact
+2016,12,Rui Patrício,Sporting CP,6,0.00385,2674,Rui Patrício,exact
+2016,13,Zlatan Ibrahimović,Paris Saint-Germain<br> Manchester United,5,0.00321,51070,Zlatan Ibrahimović,exact
+2016,14,Paul Pogba,Juventus<br> Manchester United,4,0.00257,904,Paul Pogba,exact
+2016,14,Arturo Vidal,Bayern Munich,4,0.00257,151,Arturo Vidal,exact
+2016,16,Robert Lewandowski,Bayern Munich,3,0.00193,521,Robert Lewandowski,exact
+2016,17,Toni Kroos,Real Madrid,1,0.00064,752,Toni Kroos,exact
+2016,17,Luka Modrić,Real Madrid,1,0.00064,754,Luka Modrić,exact
+2016,17,Dimitri Payet,West Ham United,1,0.00064,1912,Dimitri Payet,exact
+2016,20,Sergio Agüero,Manchester City,0,0.0,642,Sergio Agüero,exact
+2016,20,Kevin De Bruyne,Manchester City,0,0.0,629,Kevin De Bruyne,exact
+2016,20,Paulo Dybala,Juventus,0,0.0,875,Paulo Dybala,exact
+2016,20,Diego Godín,Atlético Madrid,0,0.0,32,Diego Godín,exact
+2016,20,Gonzalo Higuaín,Napoli<br> Juventus,0,0.0,2297,Gonzalo Higuaín,exact
+2016,20,Andrés Iniesta,Barcelona,0,0.0,33243,Andrés Iniesta,exact
+2016,20,Koke,Atlético Madrid,0,0.0,50,Koke,exact
+2016,20,Hugo Lloris,Tottenham Hotspur,0,0.0,159,Hugo Lloris,exact
+2016,20,Thomas Müller,Bayern Munich,0,0.0,522,Thomas Müller,exact
+2016,20,Manuel Neuer,Bayern Munich,0,0.0,497,Manuel Neuer,exact
+2016,20,Sergio Ramos,Real Madrid,0,0.0,738,Sergio Ramos,exact
+2017,1,Cristiano Ronaldo,Real Madrid,946,0.33594,874,Cristiano Ronaldo,exact
+2017,2,Lionel Messi,Barcelona,670,0.23793,154,Lionel Messi,exact
+2017,3,Neymar,Barcelona<br> Paris Saint-Germain,361,0.1282,276,Neymar,exact
+2017,4,Gianluigi Buffon,Juventus,221,0.07848,254,Gianluigi Buffon,exact
+2017,5,Luka Modrić,Real Madrid,84,0.02983,754,Luka Modrić,exact
+2017,6,Sergio Ramos,Real Madrid,71,0.02521,738,Sergio Ramos,exact
+2017,7,Kylian Mbappé,Monaco<br> Paris Saint-Germain,48,0.01705,278,Kylian Mbappé,exact
+2017,8,N'Golo Kanté,Chelsea,47,0.01669,2290,N'Golo Kanté,exact
+2017,9,Robert Lewandowski,Bayern Munich,45,0.01598,521,Robert Lewandowski,exact
+2017,10,Harry Kane,Tottenham Hotspur,36,0.01278,184,Harry Kane,exact
+2017,11,Edinson Cavani,Paris Saint-Germain,32,0.01136,274,Edinson Cavani,exact
+2017,12,Isco,Real Madrid,28,0.00994,745,Isco,exact
+2017,13,Luis Suárez,Barcelona,27,0.00959,157,Luis Suárez,exact
+2017,14,Kevin De Bruyne,Manchester City,25,0.00888,629,Kevin De Bruyne,exact
+2017,15,Paulo Dybala,Juventus,23,0.00817,875,Paulo Dybala,exact
+2017,16,Marcelo,Real Madrid,21,0.00746,743,Marcelo,exact+club
+2017,17,Toni Kroos,Real Madrid,20,0.0071,752,Toni Kroos,exact
+2017,18,Antoine Griezmann,Atlético Madrid,17,0.00604,56,Antoine Griezmann,exact
+2017,19,Eden Hazard,Chelsea,16,0.00568,2296,Eden Hazard,exact
+2017,20,David de Gea,Manchester United,15,0.00533,882,David De Gea,exact
+2017,21,Pierre-Emerick Aubameyang,Borussia Dortmund,14,0.00497,1465,Pierre-Emerick Aubameyang,exact
+2017,21,Leonardo Bonucci,Juventus<br> Milan,14,0.00497,853,Leonardo Bonucci,exact
+2017,23,Sadio Mané,Liverpool,10,0.00355,304,Sadio Mané,exact
+2017,24,Radamel Falcao,Monaco,9,0.0032,119,Radamel Falcao,exact
+2017,25,Karim Benzema,Real Madrid,7,0.00249,759,Karim Benzema,exact
+2017,26,Jan Oblak,Atlético Madrid,4,0.00142,29,Jan Oblak,exact
+2017,27,Mats Hummels,Bayern Munich,3,0.00107,501,Mats Hummels,exact
+2017,28,Edin Džeko,Roma,2,0.00071,790,Edin Džeko,exact
+2017,29,Philippe Coutinho,Liverpool,0,0.0,147,Philippe Coutinho,exact
+2017,29,Dries Mertens,Napoli,0,0.0,332,Dries Mertens,exact
+2018,1,Luka Modrić,Real Madrid,753,0.26146,754,Luka Modrić,exact
+2018,2,Cristiano Ronaldo,Real Madrid<br/> Juventus,476,0.16528,874,Cristiano Ronaldo,exact
+2018,3,Antoine Griezmann,Atlético Madrid,414,0.14375,56,Antoine Griezmann,exact
+2018,4,Kylian Mbappé,Paris Saint-Germain,347,0.12049,278,Kylian Mbappé,exact
+2018,5,Lionel Messi,Barcelona,280,0.09722,154,Lionel Messi,exact
+2018,6,Mohamed Salah,Liverpool,188,0.06528,306,Mohamed Salah,exact
+2018,7,Raphaël Varane,Real Madrid,121,0.04201,742,Raphaël Varane,exact
+2018,8,Eden Hazard,Chelsea,119,0.04132,2296,Eden Hazard,exact
+2018,9,Kevin De Bruyne,Manchester City,29,0.01007,629,Kevin De Bruyne,exact
+2018,10,Harry Kane,Tottenham Hotspur,25,0.00868,184,Harry Kane,exact
+2018,11,N'Golo Kanté,Chelsea,24,0.00833,2290,N'Golo Kanté,exact
+2018,12,Neymar,Paris Saint-Germain,19,0.0066,276,Neymar,exact
+2018,13,Luis Suárez,Barcelona,17,0.0059,157,Luis Suárez,exact
+2018,14,Thibaut Courtois,Chelsea<br> Real Madrid,12,0.00417,730,Thibaut Courtois,exact
+2018,15,Paul Pogba,Manchester United,9,0.00313,904,Paul Pogba,exact
+2018,16,Sergio Agüero,Manchester City,7,0.00243,642,Sergio Agüero,exact
+2018,17,Gareth Bale,Real Madrid,6,0.00208,758,Gareth Bale,exact
+2018,17,Karim Benzema,Real Madrid,6,0.00208,759,Karim Benzema,exact
+2018,19,Roberto Firmino,Liverpool,4,0.00139,302,Roberto Firmino,exact
+2018,19,Ivan Rakitić,Barcelona,4,0.00139,149,Ivan Rakitić,exact
+2018,19,Sergio Ramos,Real Madrid,4,0.00139,738,Sergio Ramos,exact
+2018,22,Edinson Cavani,Paris Saint-Germain,3,0.00104,274,Edinson Cavani,exact
+2018,22,Sadio Mané,Liverpool,3,0.00104,304,Sadio Mané,exact
+2018,22,Marcelo,Real Madrid,3,0.00104,743,Marcelo,exact+club
+2018,25,Alisson,Roma<br> Liverpool,2,0.00069,280,Alisson Becker,all parts
+2018,25,Mario Mandžukić,Juventus,2,0.00069,878,Mario Mandžukić,exact
+2018,25,Jan Oblak,Atlético Madrid,2,0.00069,29,Jan Oblak,exact
+2018,28,Diego Godín,Atlético Madrid,1,0.00035,32,Diego Godín,exact
+2018,29,Isco,Real Madrid,0,0.0,745,Isco,exact
+2018,29,Hugo Lloris,Tottenham Hotspur,0,0.0,159,Hugo Lloris,exact
+2019,1,Lionel Messi,Barcelona,686,0.24361,154,Lionel Messi,exact
+2019,2,Virgil van Dijk,Liverpool,679,0.24112,290,Virgil van Dijk,exact
+2019,3,Cristiano Ronaldo,Juventus,476,0.16903,874,Cristiano Ronaldo,exact
+2019,4,Sadio Mané,Liverpool,347,0.12322,304,Sadio Mané,exact
+2019,5,Mohamed Salah,Liverpool,178,0.06321,306,Mohamed Salah,exact
+2019,6,Kylian Mbappé,Paris Saint-Germain,89,0.03161,278,Kylian Mbappé,exact
+2019,7,Alisson,Liverpool,67,0.02379,280,Alisson Becker,all parts
+2019,8,Robert Lewandowski,Bayern Munich,44,0.01562,521,Robert Lewandowski,exact
+2019,9,Bernardo Silva,Manchester City,41,0.01456,636,Bernardo Silva,exact
+2019,10,Riyad Mahrez,Manchester City,33,0.01172,635,Riyad Mahrez,exact
+2019,11,Frenkie de Jong,Ajax<br> Barcelona,31,0.01101,538,Frenkie de Jong,exact
+2019,12,Raheem Sterling,Manchester City,30,0.01065,645,Raheem Sterling,exact
+2019,13,Eden Hazard,Chelsea<br> Real Madrid,25,0.00888,2296,Eden Hazard,exact
+2019,14,Kevin De Bruyne,Manchester City,14,0.00497,629,Kevin De Bruyne,exact
+2019,15,Matthijs de Ligt,Ajax<br> Juventus,13,0.00462,532,Matthijs De Ligt,exact
+2019,16,Sergio Agüero,Manchester City,12,0.00426,642,Sergio Agüero,exact
+2019,17,Roberto Firmino,Liverpool,11,0.00391,302,Roberto Firmino,exact
+2019,18,Antoine Griezmann,Atlético Madrid<br> Barcelona,9,0.0032,56,Antoine Griezmann,exact
+2019,19,Trent Alexander-Arnold,Liverpool,8,0.00284,283,Trent Alexander-Arnold,exact
+2019,20,Pierre-Emerick Aubameyang,Arsenal,5,0.00178,1465,Pierre-Emerick Aubameyang,exact
+2019,20,Dušan Tadić,Ajax,5,0.00178,554,Dušan Tadić,exact
+2019,22,Son Heung-min,Tottenham Hotspur,4,0.00142,186,Heung-Min Son,all parts
+2019,23,Hugo Lloris,Tottenham Hotspur,3,0.00107,159,Hugo Lloris,exact
+2019,24,Kalidou Koulibaly,Napoli,2,0.00071,318,Kalidou Koulibaly,exact
+2019,24,Marc-André ter Stegen,Barcelona,2,0.00071,127,Marc-André ter Stegen,exact
+2019,26,Karim Benzema,Real Madrid,1,0.00036,759,Karim Benzema,exact
+2019,26,Georginio Wijnaldum,Liverpool,1,0.00036,300,Georginio Wijnaldum,exact
+2019,28,João Félix,Benfica<br> Atlético Madrid,0,0.0,583,João Félix,exact
+2019,28,Marquinhos,Paris Saint-Germain,0,0.0,257,Marquinhos,exact
+2019,28,Donny van de Beek,Ajax,0,0.0,547,Donny van de Beek,exact
+2021,1,Lionel Messi,Paris Saint-Germain,613,0.22537,154,Lionel Messi,exact
+2021,2,Robert Lewandowski,Bayern Munich,580,0.21324,521,Robert Lewandowski,exact
+2021,3,Jorginho,Chelsea,460,0.16912,2289,Jorginho,exact
+2021,4,Karim Benzema,Real Madrid,239,0.08787,759,Karim Benzema,exact
+2021,5,N'Golo Kanté,Chelsea,186,0.06838,2290,N'Golo Kanté,exact
+2021,6,Cristiano Ronaldo,Manchester United,178,0.06544,874,Cristiano Ronaldo,exact
+2021,7,Mohamed Salah,Liverpool,121,0.04449,306,Mohamed Salah,exact
+2021,8,Kevin De Bruyne,Manchester City,73,0.02684,629,Kevin De Bruyne,exact
+2021,9,Kylian Mbappé,Paris Saint-Germain,58,0.02132,278,Kylian Mbappé,exact
+2021,10,Gianluigi Donnarumma,Paris Saint-Germain,36,0.01324,1622,Gianluigi Donnarumma,exact
+2021,11,Erling Haaland,Borussia Dortmund,33,0.01213,1100,Erling Braut Haaland,surname+initial
+2021,12,Romelu Lukaku,Chelsea,26,0.00956,907,Romelu Lukaku,exact
+2021,12,Giorgio Chiellini,Juventus,26,0.00956,856,Giorgio Chiellini,exact
+2021,14,Leonardo Bonucci,Juventus,18,0.00662,853,Leonardo Bonucci,exact
+2021,15,Raheem Sterling,Manchester City,10,0.00368,645,Raheem Sterling,exact
+2021,16,Neymar,Paris Saint-Germain,9,0.00331,276,Neymar,exact
+2021,17,Luis Suárez,Atlético Madrid,8,0.00294,157,Luis Suárez,exact
+2021,17,Simon Kjær,Milan,8,0.00294,2045,Simon Kjær,exact
+2021,19,Mason Mount,Chelsea,7,0.00257,19220,Mason Mount,exact
+2021,19,Riyad Mahrez,Manchester City,7,0.00257,635,Riyad Mahrez,exact
+2021,21,Bruno Fernandes,Manchester United,6,0.00221,1485,Bruno Fernandes,exact
+2021,21,Lautaro Martínez,Inter Milan,6,0.00221,217,Lautaro Martínez,exact
+2021,23,Harry Kane,Tottenham Hotspur,4,0.00147,184,Harry Kane,exact
+2021,24,Pedri,Barcelona,3,0.0011,133609,Pedri,exact
+2021,25,Phil Foden,Manchester City,2,0.00074,631,Phil Foden,exact
+2021,26,Gerard Moreno,Villarreal,1,0.00037,1707,Gerard Moreno,exact
+2021,26,Nicolò Barella,Inter Milan,1,0.00037,30558,Nicolò Barella,exact
+2021,26,Rúben Dias,Manchester City,1,0.00037,567,Rúben Dias,exact
+2021,29,Luka Modrić,Real Madrid,0,0.0,754,Luka Modrić,exact
+2021,29,Cesar Azpilicueta,Chelsea,0,0.0,2280,César Azpilicueta,exact

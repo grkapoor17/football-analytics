@@ -1,6 +1,7 @@
 """Link each Ballon d'Or top-30 row to an API-Football player id.
 
     python -m ballon_dor.match_players POOL_JSON
+    python -m ballon_dor.match_players POOL_JSON --calendar   # the 2015-2021 calendar-year awards
 
 POOL_JSON is an export of gold.player_season (season, player_id, player, main_team,
 role, minutes) for the award seasons. Writes reference/ballon_dor_player_ids.csv with
@@ -27,6 +28,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TRUTH = ROOT / "reference" / "ballon_dor_men.csv"
 OUT = ROOT / "reference" / "ballon_dor_player_ids.csv"
+# calendar-year awards (2015-2021): a year spans two seasons, e.g. 2016 = end of 2015-16 + start of 2016-17
+CAL_TRUTH = ROOT / "reference" / "ballon_dor_men_calendar.csv"
+CAL_OUT = ROOT / "reference" / "ballon_dor_calendar_player_ids.csv"
 
 # (award_year, Wikipedia name) -> API player id, for names the rules can't resolve.
 OVERRIDES: dict[tuple[int, str], int] = {
@@ -72,14 +76,14 @@ def candidates(truth_name: str, pool: list[dict]) -> tuple[list[dict], str]:
     return [], "none"
 
 
-def match(truth: list[dict], pool: list[dict]) -> list[dict]:
+def match(truth: list[dict], pool: list[dict], seasons_for=lambda year: [year - 1]) -> list[dict]:
     by_season: dict[int, list[dict]] = {}
     for p in pool:
         by_season.setdefault(int(p["season"]), []).append(p)
     out = []
     for row in truth:
         year, name = int(row["award_year"]), row["player"]
-        season_pool = by_season.get(year - 1, [])
+        season_pool = [p for s in seasons_for(year) for p in by_season.get(s, [])]
         if (year, name) in OVERRIDES:
             pid = OVERRIDES[(year, name)]
             hit = next((p for p in season_pool if int(p["player_id"]) == pid), None)
@@ -100,21 +104,22 @@ def match(truth: list[dict], pool: list[dict]) -> list[dict]:
     return out
 
 
-def main(pool_path: str) -> int:
+def main(pool_path: str, calendar: bool = False) -> int:
     pool = json.load(open(pool_path))
-    truth = list(csv.DictReader(open(TRUTH)))
-    rows = match(truth, pool)
+    truth = list(csv.DictReader(open(CAL_TRUTH if calendar else TRUTH)))
+    rows = match(truth, pool, (lambda year: [year - 1, year]) if calendar else (lambda year: [year - 1]))
+    OUT_PATH = CAL_OUT if calendar else OUT
     fields = list(truth[0].keys()) + ["api_player_id", "api_name", "method"]
-    with open(OUT, "w", newline="") as f:
+    with open(OUT_PATH, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
     missing = [r for r in rows if not r["api_player_id"]]
-    print(f"{len(rows) - len(missing)}/{len(rows)} matched -> {OUT.relative_to(ROOT)}")
+    print(f"{len(rows) - len(missing)}/{len(rows)} matched -> {OUT_PATH.relative_to(ROOT)}")
     for r in missing:
         print(f"  {r['award_year']} #{r['rank']} {r['player']} ({r['club']}): {r['method']}")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    sys.exit(main(sys.argv[1], calendar="--calendar" in sys.argv[2:]))

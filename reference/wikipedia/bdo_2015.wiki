@@ -1,0 +1,273 @@
+{{Use dmy dates|date=April 2024}}
+{{Infobox award
+| name         = 2015 FIFA Ballon d'Or
+| subheader    = <!-- or | current_awards = -->
+| image        = Leo Messi (cropped).jpg
+| image_size   = <!-- or | image_upright = -->
+| alt          = 
+| caption      = 2015 FIFA Ballon d'Or winner, Lionel Messi
+| awarded_for  = 
+| date         = {{start date|2016|01|11|df=y}}
+| location     = [[Zürich]], Switzerland 
+| country      = Switzerland
+| presenter    = FIFA
+| host         = 
+| former_name  = 
+| preshow_host = 
+| acts         =
+| website      = {{URL|ballondor.com}}
+| runtime      = 
+| award1_type  = Won by
+| award1_winner= {{flagicon|ARG}} [[Lionel Messi]] (5th [[Ballon d'Or]])
+| previous     = [[2014 FIFA Ballon d'Or|2014]]
+| main         = [[FIFA Ballon d'Or]]
+| next         = [[2016 Ballon d'Or|2016 (France Football)]] / <br />[[The Best FIFA Football Awards 2016|2016 (FIFA)]]
+}}
+
+The '''2015 [[FIFA Ballon d'Or]]''' ({{lit|'''2015 FIFA Golden Ball'''}}), was the sixth year for [[FIFA]]'s awards for the top football players and coaches of the year. The awards were given out in Zürich, Switzerland on 11 January 2016.
+
+[[Lionel Messi]] won the award as the World Player of the Year for the fifth time, extending his own record of five wins. [[Carli Lloyd]] was named as the Women's World Player of the Year, while [[Luis Enrique (footballer)|Luis Enrique]] received the World Coach of the Year for Men's Football and [[Jill Ellis]] the World Coach of the Year for Women's Football.<ref>{{cite web|url=https://www.theguardian.com/football/2016/jan/11/lionel-messi-ballon-dor-cristiano-ronaldo-barcelona|title=Lionwins Ballon d'Or foe|date=11 January 2016|work=Guardian|access-date=12 January 2016|archive-date=13 January 2018|archive-url=https://web.archive.org/web/20180113150422/https://www.theguardian.com/football/2016/jan/11/lionel-messi-ballon-dor-cristiano-ronaldo-barcelona|url-status=live}}</ref>	
+
+The ceremony was hosted by [[Kate Abdo]] and [[James Nesbitt]].<ref>{{cite web|url=https://www.telegraph.co.uk/sport/football/players/lionel-messi/12093475/Fifa-Ballon-dOr-live-Lionel-Messi-will-win-top-prize-admits-Cristiano-Ronaldo.html|title=Fifa Ballon d'Or - live: Lionel Messi winh Ballon d'Or|date=11 January 2016|work=Daily Telegraph|access-date=12 January 2016|archive-date=11 January 2016|archive-url=https://web.archive.org/web/20160111230927/http://www.telegraph.co.uk/sport/football/players/lionel-messi/12093475/Fifa-Ballon-dOr-live-Lionel-Messi-will-win-top-prize-admits-Cristiano-Ronaldo.html|url-status=live}}</ref>
+
+This edition concluded the joint collaboration between ''[[France Football]]'' and FIFA for the presentation of the award.
+
+==Winners and nominees==
+In late October 2015, FIFA revealed shortlist for the FIFA Ballon d'Or, FIFA Women's World Player of the Year and FIFA World Coaches of the Year. The shortlists for the women's awards were revealed on 19 October and the men's on 20 October.
+
+===FIFA Ballon d'Or===
+{{multiple image
+| align     = right
+| direction = vertical
+| header    = 
+| width1    = 165
+| image1    =  2015 UEFA Super Cup 64 crop.jpg
+| alt1      = 
+| caption1  = [[Lionel Messi]]
+| width2    = 165
+| image2    = Shahter-Reak M 2015 (18).jpg
+| alt2      = 
+| caption2  = [[Cristiano Ronaldo]]
+| width3    = 165
+| image3    = Neymar2015.jpg
+| alt3      = 
+| caption3  = [[Neymar]]
+}}
+The results for the 2015 FIFA Ballon d'Or were:<ref name="voting results">{{cite news |title=FIFA Ballon d'Or 2015 – voting results |url=http://resources.fifa.com/mm/document/ballon-dor/playeroftheyear-men/02/75/50/67/fboaward_rankingpresslist2015_neutral.pdf |work=FIFA.com |publisher=Fédération Internationale de Football Association |date=11 January 2016 |access-date=11 January 2016 |archive-date=28 June 2017 |archive-url=https://web.archive.org/web/20170628214150/http://resources.fifa.com/mm/document/ballon-dor/playeroftheyear-men/02/75/50/67/fboaward_rankingpresslist2015_neutral.pdf |url-status=dead }}</ref>
+{| class="wikitable" 
+! Rank !! Player !! National team !! Club(s) !! Percent
+|- style="background-color: #FFF68F; font-weight: bold;"
+| 1 || [[Lionel Messi]] || {{fb|ARG}} || {{fbaicon|ESP}}  [[FC Barcelona|Barcelona]]  || 41.33%
+|- 
+| 2 || [[Cristiano Ronaldo]] || {{fb|POR}} || {{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]]|| 27.76%
+|- 
+| 3 ||[[Neymar]] || {{fb|BRA}} || {{fbaicon|ESP}} [[FC Barcelona|Barcelona]] || 7.86%
+|}
+
+The following twenty players were also in contention for the award:<ref name="MenShortlist">{{cite news|url=https://www.fifa.com/ballon-dor/news/y=2015/m=10/news=men-s-football-shortlists-for-fifa-ballon-d-or-2015-revealed-2719188.html|archive-url=https://web.archive.org/web/20151021220908/http://www.fifa.com/ballon-dor/news/y=2015/m=10/news=men-s-football-shortlists-for-fifa-ballon-d-or-2015-revealed-2719188.html|url-status=dead|archive-date=21 October 2015|title=Men's Football shortlists for FIFA Ballon d'Or 2015 revealed|publisher=[[FIFA]]|date=20 October 2015}}</ref>
+{| class="wikitable" 
+! Rank !! Player !! National team !! Club(s) !! Percent
+|- 
+| 4 || [[Robert Lewandowski]] || {{fb|POL}} || {{fbaicon|GER}} [[FC Bayern Munich|Bayern Munich]] || 4.17%
+|- 
+| 5 || [[Luis Suárez (Uruguayan footballer)|Luis Suárez]] || {{fb|URU}} || {{fbaicon|ESP}} [[FC Barcelona|Barcelona]]  || 3.38%
+|- 
+| 6 || [[Thomas Müller]] || {{fb|GER}} || {{fbaicon|GER}} [[FC Bayern Munich|Bayern Munich]] || 2.21%
+|- 
+| 7 || [[Manuel Neuer]] || {{fb|GER}} || {{fbaicon|GER}} [[FC Bayern Munich|Bayern Munich]] || 1.97%
+|- 
+| 8 || [[Eden Hazard]] || {{fb|BEL}} || {{fbaicon|ENG}} [[Chelsea F.C.|Chelsea]] || 1.33%
+|- 
+| 9 || [[Andrés Iniesta]] || {{fb|ESP}} || {{fbaicon|ESP}} [[FC Barcelona|Barcelona]] || 1.24%
+|- 
+| 10 || [[Alexis Sánchez]] || {{fb|CHI}} || {{fbaicon|ENG}} [[Arsenal F.C.|Arsenal]] || 1.18%
+|- 
+| 11 || [[Zlatan Ibrahimović]] || {{fb|SWE}} || {{fbaicon|FRA}} [[Paris Saint-Germain F.C.|Paris Saint-Germain]] || 1.13%
+|-
+| 12 || [[Yaya Touré]] || {{fb|CIV}} || {{fbaicon|ENG}} [[Manchester City F.C.|Manchester City]] || 0.89%
+|- 
+| 13 || [[Sergio Agüero]] || {{fb|ARG}} || {{fbaicon|ENG}} [[Manchester City F.C.|Manchester City]] || 0.86%
+|- 
+| 14 || [[Javier Mascherano]] || {{fb|ARG}} || {{fbaicon|ESP}} [[FC Barcelona|Barcelona]] || 0.79%
+|- 
+| 15 || [[Paul Pogba]] || {{fb|FRA}} || {{fbaicon|ITA}} [[Juventus FC|Juventus]]
+|0.72%
+|- 
+| 16 || [[Gareth Bale]] || {{fb|WAL}} || {{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]] || 0.65%
+|- 
+| 17 || [[Arturo Vidal]] || {{fb|CHI}} || {{fbaicon|ITA}} [[Juventus FC|Juventus]]<br>{{fbaicon|GER}} [[FC Bayern Munich|Bayern Munich]] || 0.58%
+|- 
+| 18 || [[Kevin De Bruyne]] || {{fb|BEL}} || {{fbaicon|GER}} [[VfL Wolfsburg]]<br>{{fbaicon|ENG}} [[Manchester City F.C.|Manchester City]] || 0.47%
+|- 
+| 19 || [[James Rodríguez]] || {{fb|COL}} || {{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]] || 0.45%
+|- 
+| 20 || [[Karim Benzema]] || {{fb|FRA}} || {{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]] || 0.40%
+|- 
+| 21 || [[Toni Kroos]] || {{fb|GER}} || {{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]] || 0.2931%
+|- 
+| 22 || [[Arjen Robben]] || {{fb|NED}} || {{fbaicon|GER}} [[FC Bayern Munich|Bayern Munich]] || 0.2930%
+|- 
+| 23 || [[Ivan Rakitić]] || {{fb|CRO}} || {{fbaicon|ESP}} [[FC Barcelona|Barcelona]] || 0.05%
+|}
+
+===FIFA Puskás Award===
+The winner of the [[FIFA Puskás Award]] was:
+*{{flagicon|BRA}} [[Wendell Lira]] ({{fbaicon|BRA}} [[Goianésia Esporte Clube|Goianésia]]), 1–'''2''' vs {{fbaicon|BRA}} [[Atlético Clube Goianiense|Atlético Goianiense]], [[Estádio Serra Dourada]], 11 March 2015
+
+The other nominees were:<ref name="Nominees">{{cite news|url=https://www.fifa.com/ballon-dor/news/y=2015/m=11/news=nominees-for-the-fifa-ballon-d-or-2015-awards-revealed-2735884.html|archive-url=https://web.archive.org/web/20151202214344/http://www.fifa.com/ballon-dor/news/y=2015/m=11/news=nominees-for-the-fifa-ballon-d-or-2015-awards-revealed-2735884.html|url-status=dead|archive-date=2 December 2015|title=Nominees for the FIFA Ballon d'Or 2015 awards revealed|publisher=[[FIFA]]|date=30 November 2015}}</ref>
+*{{flagicon|ARG}} [[Lionel Messi]] ({{fbaicon|ESP}} [[FC Barcelona|Barcelona]]), [[2015 Copa del Rey final|0–'''1''']] vs {{fbaicon|ESP}} [[Athletic Bilbao]], [[Camp Nou]], 30 May 2015
+*{{flagicon|ITA}} [[Alessandro Florenzi]] ({{fbaicon|ITA}} [[AS Roma|Roma]]), [[2015–16 UEFA Champions League group stage#Roma v Barcelona|'''1'''–1]] vs {{fbaicon|ESP}} [[FC Barcelona|Barcelona]], [[Stadio Olimpico]], 16 September 2015
+
+===FIFA/FIFPro World XI===
+{{football squad on pitch|align=right
+| GK  = '''[[Manuel Neuer|Neuer]]'''
+| RB  = '''[[Dani Alves]]'''
+| RCB = '''[[Sergio Ramos|Ramos]]'''
+| LCB = '''[[Thiago Silva]]'''
+| LB  = '''[[Marcelo (footballer, born 1988)|Marcelo]]'''
+| RCM = '''[[Andrés Iniesta|Iniesta]]'''
+| CM  = '''[[Paul Pogba|Pogba]]'''
+| LCM = '''[[Luka Modrić|Modrić]]'''
+| RCF = '''[[Lionel Messi|Messi]]'''
+| CF  = '''[[Cristiano Ronaldo|Ronaldo]]'''
+| LCF = '''[[Neymar]]'''
+| caption = FIFA/FIFPro World XI 2015<ref>{{cite news |url=https://www.fifa.com/ballon-dor/news/y=2016/m=1/news=2015-fifa-fifpro-world-xi-revealed-2754606.html |archive-url=https://web.archive.org/web/20160112200959/http://www.fifa.com/ballon-dor/news/y=2016/m=1/news=2015-fifa-fifpro-world-xi-revealed-2754606.html |url-status=dead |archive-date=12 January 2016 |title=2015 FIFA FIFPro World XI revealed |work=FIFA.com |publisher=Fédération Internationale de Football Association |date=11 January 2016 |access-date=10 July 2016}}</ref>
+}}
+
+{| class="wikitable"
+|-
+! Position !! Player !! National team !! Club(s)
+|-
+| [[Goalkeeper (association football)|GK]] || [[Manuel Neuer]] || {{fb|GER}} || {{fbaicon|GER}} [[FC Bayern Munich|Bayern Munich]]
+|-
+| [[Defender (association football)|DF]] || [[Thiago Silva]] || {{fb|BRA}} || {{fbaicon|FRA}} [[Paris Saint-Germain F.C.|Paris Saint-Germain]]
+|-
+| [[Defender (association football)|DF]] || [[Marcelo (footballer, born 1988)|Marcelo]] || {{fb|BRA}} || {{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]]
+|-
+| [[Defender (association football)|DF]] || [[Sergio Ramos]] || {{fb|ESP}} || {{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]]
+|-
+| [[Defender (association football)|DF]] || [[Dani Alves]] || {{fb|BRA}} || {{fbaicon|ESP}} [[FC Barcelona|Barcelona]]
+|-
+| [[Midfielder|MF]] || [[Andrés Iniesta]] || {{fb|ESP}} || {{fbaicon|ESP}} [[FC Barcelona|Barcelona]]
+|-
+| [[Midfielder|MF]] || [[Luka Modrić]] || {{fb|CRO}} || {{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]]
+|-
+| [[Midfielder|MF]] || [[Paul Pogba]] || {{fb|FRA}} || {{fbaicon|ITA}} [[Juventus FC|Juventus]]
+|-
+| [[Forward (association football)|FW]] || [[Neymar]] || {{fb|BRA}} || {{fbaicon|ESP}} [[FC Barcelona|Barcelona]]
+|-
+| [[Forward (association football)|FW]] || [[Lionel Messi]] || {{fb|ARG}} || {{fbaicon|ESP}} [[FC Barcelona|Barcelona]]
+|-
+| [[Forward (association football)|FW]] || [[Cristiano Ronaldo]] || {{fb|POR}} || {{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]]
+|}
+
+===FIFA Women's World Player of the Year===
+The results for the 2015 FIFA Women's World Player of the Year were:<ref name="Nominees"/>
+{| class="wikitable"
+! Rank !! Player !! National team !! Club(s) !! Percent
+|- style="background-color: #FFF68F; font-weight: bold;"
+| 1 || [[Carli Lloyd]]  || {{fbw|USA}} || {{fbaicon|USA}} [[Houston Dash]] || 35.28%
+|-
+| 2 || [[Célia Šašić]] || {{fbw|GER}} || {{fbaicon|GER}} [[Eintracht Frankfurt (women)|1. FFC Frankfurt]] || 12.60%
+|-
+| 3 || [[Aya Miyama]] || {{fbw|JPN}} || {{fbaicon|JPN}} [[Okayama Yunogo Belle]] || 9.88%
+|}
+
+The following seven players were also named to the shortlist for the award:<ref name="WomenShortlist">{{cite news|url=https://www.fifa.com/ballon-dor/news/y=2015/m=10/news=women-s-football-shortlists-for-fifa-ballon-d-or-2015-revealed-2719030.html|archive-url=https://web.archive.org/web/20151021222238/http://www.fifa.com/ballon-dor/news/y=2015/m=10/news=women-s-football-shortlists-for-fifa-ballon-d-or-2015-revealed-2719030.html|url-status=dead|archive-date=21 October 2015|title=Women's Football shortlists for FIFA Ballon d'Or 2015 revealed|publisher=[[FIFA]]|date=19 October 2015}}</ref>
+{| class="wikitable"
+! Player !! National team !! Club(s)
+|-
+| [[Nadine Angerer]] || {{fbw|GER}} || {{fbaicon|AUS}} [[Brisbane Roar FC W-League|Brisbane Roar]] <br/>{{fbaicon|USA}} [[Portland Thorns FC|Portland Thorns]]
+|-
+| [[Ramona Bachmann]] || {{fbw|SUI}} || {{fbaicon|SWE}} [[FC Rosengård]]
+|-
+| [[Kadeisha Buchanan]] || {{fbw|CAN}} || {{fbaicon|USA}} [[West Virginia Mountaineers]]
+|-
+| [[Amandine Henry]] || {{fbw|FRA}} || {{fbaicon|FRA}} [[Olympique Lyonnais Féminin|Lyon]]
+|-
+| [[Eugénie Le Sommer]] || {{fbw|FRA}} || {{fbaicon|FRA}} [[Olympique Lyonnais Féminin|Lyon]]
+|-
+| [[Megan Rapinoe]] || {{fbw|USA}} || {{fbaicon|USA}} [[Seattle Reign FC|Seattle Reign]]
+|-
+| [[Hope Solo]] || {{fbw|USA}} || {{fbaicon|USA}} [[Seattle Reign FC|Seattle Reign]]
+|}
+
+===FIFA World Coach of the Year for Men's Football===
+The following were the final three nominees for the FIFA World Coach of the Year for Men's Football:<ref name="Nominees"/>
+{| class="wikitable"
+! Rank !! Coach !! Nationality !! Team(s) !! Percent
+|- style="background-color: #FFF68F; font-weight: bold;"
+| 1 || [[Luis Enrique (footballer)|Luis Enrique]] || {{flag|Spain}} || {{fbaicon|ESP}} [[FC Barcelona|Barcelona]] || 31.08%
+|-
+| 2 || [[Pep Guardiola]] || {{flag|Spain}} || {{fbaicon|GER}} [[FC Bayern Munich|Bayern Munich]] || 22.97%
+|-
+| 3 || [[Jorge Sampaoli]] || {{flag|Argentina}} || {{fb|CHI}} || 9.47%
+|}
+
+The following seven managers were also named to the shortlist for the award:<ref name="MenShortlist"/>
+{| class="wikitable"
+! Coach !! Nationality !! Team(s)
+|-
+| [[Massimiliano Allegri]] || {{flag|Italy}} || {{fbaicon|ITA}} [[Juventus FC|Juventus]]
+|-
+| [[Carlo Ancelotti]] || {{flag|Italy}} || {{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]]
+|-
+| [[Laurent Blanc]] || {{flag|France}} || {{fbaicon|FRA}} [[Paris Saint-Germain F.C.|Paris Saint-Germain]]
+|-
+| [[Unai Emery]] || {{flag|Spain}} || {{fbaicon|ESP}} [[Sevilla FC|Sevilla]]
+|-
+| [[José Mourinho]] || {{flag|Portugal}} || {{fbaicon|ENG}} [[Chelsea F.C.|Chelsea]]
+|-
+| [[Diego Simeone]] || {{flag|Argentina}} || {{fbaicon|ESP}} [[Atlético Madrid]]
+|-
+| [[Arsène Wenger]] || {{flag|France}} || {{fbaicon|ENG}} [[Arsenal F.C.|Arsenal]]
+|}
+
+===FIFA World Coach of the Year for Women's Football===
+The following were the final three nominees for the FIFA World Coach of the Year for Women's Football:<ref name="Nominees"/>
+{| class="wikitable"
+! Rank !! Coach !! Nationality !! Team(s) !! Percent
+|- style="background-color: #FFF68F; font-weight: bold;"
+| 1 || [[Jill Ellis]] || {{flag|England}} || {{fbw|USA}} || 42.98%
+|-
+| 2 || [[Norio Sasaki]] || {{flag|Japan}} || {{fbw|JPN}} || 17.79%
+|-
+| 3 || [[Mark Sampson]] || {{flag|Wales}} || {{fbw|ENG}} || 10.68%
+|}
+
+The following seven managers were also named to the shortlist for the award:<ref name="WomenShortlist"/>
+{| class="wikitable"
+! Coach !! Nationality !! Team(s)
+|-
+| {{ill|Calle Barrling|sv}} || {{flag|Sweden}} || {{fbwu|19|SWE|name=Sweden U19}}
+|-
+| [[Colin Bell (footballer, born 1961)|Colin Bell]] || {{flag|England}} || {{fbaicon|GER}} [[Eintracht Frankfurt (women)|1. FFC Frankfurt]]
+|-
+| [[Farid Benstiti]] || {{flag|France}} || {{fbaicon|FRA}} [[Paris Saint-Germain Féminines|Paris Saint-Germain]]
+|-
+| [[Laura Harvey]] || {{flag|England}} || {{fbaicon|USA}} [[Seattle Reign FC|Seattle Reign]]
+|-
+| [[John Herdman]] || {{flag|England}} || {{fbw|CAN}}
+|-
+| [[Gérard Prêcheur]] || {{flag|France}} || {{fbaicon|FRA}} [[Olympique Lyonnais Féminin|Lyon]]
+|-
+| [[Thomas Wörle]] || {{flag|Germany}} || {{fbaicon|GER}} [[FC Bayern Munich (women)|Bayern Munich]]
+|}
+
+==References==
+{{reflist}}
+
+==External links==
+* {{Official website|https://www.fifa.com/ballondor/index.html}}
+
+{{Ballon d'Or recipients}}
+{{FIFA Player of the Year}}
+{{FIFA Women's Player of the Year}}
+{{FIFA Coach of the Year}}
+{{FIFA Women's Coach of the Year}}
+{{FIFA Puskás Award}}
+
+[[Category:2015 in association football|FIFA Ballon]]
+[[Category:FIFA Ballon d'Or]]
+[[Category:Ballon d'Or by year|2015]]
+[[Category:2015 sports awards|FIFA Ballon]]

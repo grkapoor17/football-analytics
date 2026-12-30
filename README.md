@@ -22,19 +22,28 @@ and Champions League finish, cards, and a filterable match log.
 
 ## Results
 
-Backtest on the five awards with full data (2022–2026). The jury forecast is tested leave-one-award-out: each award is
-predicted by a model fitted on the other four, ranking the whole player pool as it would live.
+Backtest on 10 awards. 2022–2026 (judged on the season) are tested leave-one-award-out: each is predicted by a model
+fitted on the other four, ranking the whole player pool as it would live. 2016–2019 and 2021 (judged on the calendar year;
+2020 was cancelled) are scored by the model fitted on 2022–2026, which never saw them, so they're a true out-of-sample test.
 
 | Award | Winner | Merit ranking | Jury forecast |
 |---|---|---|---|
+| 2016 | Cristiano Ronaldo | **1st** | **1st** |
+| 2017 | Cristiano Ronaldo | **1st** | **1st** |
+| 2018 | Luka Modrić | 84th | 33rd |
+| 2019 | Lionel Messi | 2nd | **1st** |
+| 2021 | Lionel Messi | **1st** | **1st** |
 | 2022 | Karim Benzema | 4th | **1st** |
 | 2023 | Lionel Messi | **1st** | 2nd |
 | 2024 | Rodri | 2nd | 6th |
 | 2025 | Ousmane Dembélé | 4th | 2nd |
 | 2026 | Harry Kane | 2nd | **1st** |
 
-- Jury forecast: the winner is in its top 3 for 4 of 5 awards; 20 of the real top 5s are in its top 10, and 42 of the
-  real top 10s in its top 20.
+- Jury forecast: the winner is 1st in 6 of 10 awards and in its top 3 in 8 of 10; 39 of the 50 real top 5s are in its
+  top 10, and 81 of the 100 real top 10s in its top 20.
+- Both misses are midfielders who won on trophies and a tournament rather than goals (Modrić 2018, Rodri 2024): goals is
+  the forecast's biggest input, so it undervalues them. Player positions before 2022 are less reliable in the source data,
+  which also hurts Modrić's merit rank.
 - The merit ranking is deliberately not tuned to the votes: it answers "who should win", so it's a sanity check rather
   than a target. Adding national-team tournaments took Messi 2023 from 4th to 1st and Rodri 2024 from 5th to 2nd.
 
