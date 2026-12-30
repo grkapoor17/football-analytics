@@ -215,6 +215,7 @@ function moved(p: Player): string {
   .r, .score { padding-right: 8px; }
 }
 @media (max-width: 600px) {
+  .ballot { margin: 0 -24px; box-shadow: 0 1px 0 var(--border), 0 -1px 0 var(--border); }
   .head { grid-template-columns: 1fr; padding: 18px 18px 14px; }
   .key { align-items: flex-start; text-align: left; }
   .a { font-size: 21px; }

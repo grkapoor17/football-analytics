@@ -175,7 +175,11 @@ th[title] { text-decoration: underline dotted var(--axis); text-underline-offset
    the breakdown under each row still has every part */
 @media (max-width: 600px) {
   /* cap the breakdown at the screen width, so its content wraps instead of stretching the table sideways */
-  .detail-inner { max-width: calc(100vw - 68px); }
+  .detail-inner { max-width: calc(100vw - 28px); }
+  /* the table runs edge to edge like the ballot above it: the page's 24px side margins are 12% of a phone */
+  .wrap { margin: 0 -24px; box-shadow: 0 1px 0 var(--border), 0 -1px 0 var(--border); }
+  th:first-child, td:first-child { padding-left: 14px; }
+  th:last-child, td:last-child { padding-right: 14px; }
   /* phone: narrow columns, a small photo, team without the role (the breakdown has it). The parts bar and its key go;
      the breakdown under each row still has every part */
   .legend, .score :deep(.track), .role { display: none; }
@@ -195,6 +199,6 @@ th[title] { text-decoration: underline dotted var(--axis); text-underline-offset
   td.real { font-size: 17px; }
   .player { font-size: 16px; }
   .meta { font-size: 12px; }
-  .detail-row td { padding: 4px 10px 18px; }
+  .detail-row td, .detail-row td:first-child { padding: 4px 14px 18px; }
 }
 </style>
