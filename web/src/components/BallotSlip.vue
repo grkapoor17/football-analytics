@@ -6,7 +6,6 @@
 import { computed } from 'vue'
 import type { Outside, Player, Ranking, SeasonMeta } from '../types'
 import { ROLE_NAMES, ordinal, pct, shortDate } from '../format'
-import PartsBar from './PartsBar.vue'
 import PlayerPhoto from './PlayerPhoto.vue'
 
 const props = defineProps<{
@@ -96,7 +95,7 @@ function moved(p: Player): string {
     </div>
 
     <div class="cols" aria-hidden="true">
-      <span>Rank</span><span>Player</span><span class="r">Merit score</span><span class="bar-col">Made up of</span>
+      <span>Rank</span><span>Player</span><span class="r">Merit score</span>
       <span class="c">{{ merit ? 'Jury forecast' : 'Share of jury points' }}</span>
     </div>
     <ol class="rows">
@@ -116,7 +115,6 @@ function moved(p: Player): string {
             <span class="cond num">{{ p.score.toFixed(1) }}</span>
             <span v-if="!merit" class="merit-rank">merit {{ ordinal(p.model_rank) }}</span>
           </span>
-          <span class="bar-col"><span class="bar" :style="{ width: '170px' }"><PartsBar :player="p" /></span></span>
           <span class="jury">
             <template v-if="merit">
               <span class="mark">
@@ -163,7 +161,7 @@ function moved(p: Player): string {
 .key b { color: var(--ink-1); font-weight: 700; }
 .key b.pen { color: var(--pen); font-size: 16px; }
 
-.cols, .row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 132px 190px 130px; align-items: center; }
+.cols, .row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 132px 150px; align-items: center; }
 .cols { padding: 10px 32px 6px; font-size: 12px; color: var(--ink-3); border-bottom: 1px solid var(--grid); }
 .r { text-align: right; padding-right: 22px; }
 .c { text-align: center; }
@@ -190,7 +188,6 @@ function moved(p: Player): string {
 .score .cond { font-size: 28px; line-height: 1; }
 .lead .score .cond { font-size: 36px; }
 .merit-rank { font-size: 12px; color: var(--ink-3); margin-top: 3px; white-space: nowrap; }
-.bar { display: block; }
 .jury { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; color: var(--pen); }
 .mark { position: relative; display: grid; place-items: center; }
 .n { font-size: 30px; line-height: 1; position: relative; }
@@ -215,7 +212,6 @@ function moved(p: Player): string {
 
 @media (max-width: 860px) {
   .cols, .row { grid-template-columns: 48px minmax(0, 1fr) 70px 76px; }
-  .bar-col { display: none; }
   .r, .score { padding-right: 8px; }
 }
 @media (max-width: 600px) {

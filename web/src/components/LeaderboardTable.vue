@@ -107,7 +107,7 @@ function gapLabel(p: Player): string {
             <td class="ga num hide-sm">{{ p.goals }} + {{ p.assists }}</td>
           </tr>
           <tr v-if="open === p.player_id" :id="`detail-${p.player_id}`" class="detail-row">
-            <td :colspan="cols"><PlayerDetail :player="p" :history="history" /></td>
+            <td :colspan="cols"><div class="detail-inner"><PlayerDetail :player="p" :history="history" /></div></td>
           </tr>
         </template>
       </tbody>
@@ -170,5 +170,26 @@ th[title] { text-decoration: underline dotted var(--axis); text-underline-offset
   .detail-row td { padding-left: 16px; }
   .name button { gap: 8px; }
   .player { font-size: 17px; }
+}
+/* phone: four narrow columns that fit 360px without sideways scrolling. The parts bar, its key and the photos go;
+   the breakdown under each row still has every part */
+@media (max-width: 600px) {
+  /* cap the breakdown at the screen width, so its content wraps instead of stretching the table sideways */
+  .detail-inner { max-width: calc(100vw - 68px); }
+  .legend, .score :deep(.track), .name :deep(.photo) { display: none; }
+  th, td { padding-left: 6px; padding-right: 6px; }
+  .rank { width: 34px; }
+  td.rank, td.rank.pen { font-size: 20px; }
+  .other { width: 64px; }
+  td.other.pen { font-size: 19px; }
+  .gap { font-size: 12px; margin-left: 2px; }
+  .score { width: 56px; text-align: right; }
+  .score-cell { justify-content: flex-end; }
+  .score-cell .value { width: auto; font-size: 17px; }
+  .real { width: 40px; }
+  td.real { font-size: 17px; }
+  .player { font-size: 16px; }
+  .meta { font-size: 12px; }
+  .detail-row td { padding: 4px 10px 18px; }
 }
 </style>
