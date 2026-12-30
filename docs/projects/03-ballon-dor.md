@@ -437,6 +437,7 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
   won that tournament +0.016 ≈ won the Champions League +0.016 > UCL knockout goals +0.012.
 - **Caveats:** the UEFA awards are given in late August, around the time the jury votes in the season format (2022–26), so they
   may partly reflect the same opinion; the gain comes from the calendar years (2016–21), where that can't happen. During a
-  season the input is 0 for everyone until the awards come out (May–August), so the live forecast only changes then. The table
-  has to be extended by hand each summer.
+  season the input is 0 for everyone until the awards come out (May–August). The refit still shifted the other weights, so
+  the live 2027 forecast changed on release: Raphinha 2nd → 1st, Mbappé 1st → 2nd, 3rd–6th unchanged. The table has to be
+  extended by hand each summer.
 
