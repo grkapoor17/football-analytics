@@ -1,0 +1,802 @@
+{{Short description|none}}
+{{Use dmy dates|date=July 2024}}
+
+This is a list of '''awards''' presented to players and teams that have distinguished themselves at the end of each '''[[Copa América]]''' final tournament.
+
+==Awards==
+There are currently five post-tournament awards:
+* the '''Golden Ball''' for [[most valuable player]], first officially awarded in [[1987 Copa América|1987]];<ref name="BestPlayer" /><ref name="fox_overview">{{cite web |title=Copa America Awards - Golden Boot, Golden Ball, Golden Gloves and Best Young Player |url=https://www.foxsports.com/soccer/2024-copa-america/awards |url-status=live |archive-url=https://web.archive.org/web/20240707222546/https://www.foxsports.com/soccer/2024-copa-america/awards |archive-date=7 July 2024 |access-date=7 July 2024 |website=Fox Sports}}</ref>
+* the '''Golden Boot''' for most prolific goal scorer;<ref name="GoldenBoot">{{cite web |date=16 July 2024 |title=The Top Goal Scorer At Every CONMEBOL Copa América™ Tournament |url=https://copaamerica.com/en/news/top-scorer-every-edition-conmebol-copa-america |access-date=16 July 2024 |website=Copa América}}</ref><ref name="fox_overview" />
+* the '''Golden Glove''' for most outstanding goalkeeper, first awarded in [[2011 Copa América|2011]];<ref name="fox_overview" />
+* the '''Team of the Tournament''' for best combined team of players at the tournament, first awarded in [[2004 Copa América|2004]];
+* the '''Fair Play Award''' for the team with the best record of fair play, first awarded in [[2011 Copa América|2011]].
+
+In addition, the '''Best Young Player''' award has been given out intermittently.<ref name="fox_overview" />
+
+==Golden Ball==
+The current Golden Ball award was introduced in the [[1987 Copa América]].<ref name="BestPlayer">{{cite web |title=All CONMEBOL Copa América™ editions: champions, host nations and iconic players |url=https://copaamerica.com/en/news/all-conmebol-copa-america-editions-champions-host-nations-best-players |date=6 August 2026 |access-date=6 August 2026 |website=Copa América}}</ref><ref name="fox_overview" /> The [[Rec.Sport.Soccer Statistics Foundation]] provides a list of the best players from the first edition in 1916, who are listed below as unofficial recipients.<ref name=":0">{{Cite web |last=Tabeira |first=Martín |date=19 July 2007 |title=The Copa América Archive - Trivia |url=https://www.rsssf.org/tabless/sachampfulltrivia.html |access-date=7 July 2024 |website=RSSSF}}</ref>
+
+=== Unofficial ===
+This is an unofficial list of the recipients of the best player award provided by the [[Rec.Sport.Soccer Statistics Foundation]].<ref name=":0" />
+
+{| class=wikitable
+|-
+! Year
+! Hosts
+! Winner
+|-
+| [[1916 South American Championship|1916]]
+| {{flagcountry|ARG}}
+| {{fbicon|URU}} [[Isabelino Gradín]]
+|-
+| [[1917 South American Championship|1917]]
+| {{flagcountry|ARG}}
+| {{fbicon|URU}} [[Héctor Scarone]]
+|-
+| [[1919 South American Championship|1919]]
+| {{flagcountry|BRA|1889}}
+| {{fbicon|BRA|1889}} [[Arthur Friedenreich]]
+|-
+| [[1920 South American Championship|1920]]
+| {{flagcountry|CHI}}
+| {{fbicon|URU}} [[José Piendibene]]
+|-
+| [[1921 South American Championship|1921]]
+| {{flagcountry|ARG}}
+| {{fbicon|ARG}} [[Américo Tesoriere]]
+|-
+| [[1922 South American Championship|1922]]
+| {{flagcountry|BRA|1889}}
+| {{fbicon|BRA|1889}} [[Fortes (footballer)|Fortes]]
+|-
+| [[1923 South American Championship|1923]]
+| {{flagcountry|URU}}
+| {{fbicon|URU}} [[José Nasazzi]]
+|-
+| [[1924 South American Championship|1924]]
+| {{flagcountry|URU}}
+| {{fbicon|URU}} [[Pedro Petrone]]
+|-
+| [[1925 South American Championship|1925]]
+| {{flagcountry|ARG}}
+| {{fbicon|ARG}} [[Manuel Seoane]]
+|-
+| [[1926 South American Championship|1926]]
+| {{flagcountry|CHI}}
+| {{fbicon|URU}} [[José Leandro Andrade]]
+|-
+| [[1927 South American Championship|1927]]
+| {{flagcountry|PER|1825}}
+| {{fbicon|ARG}} [[Manuel Seoane]]
+|-
+| [[1929 South American Championship|1929]]
+| {{flagcountry|ARG}}
+| {{fbicon|ARG}} [[Manuel Ferreira (footballer)|Manuel Ferreira]]
+|-
+| [[1935 South American Championship|1935]]
+| {{flagcountry|PER|1825}}
+| {{fbicon|URU}} [[José Nasazzi]]
+|-
+| [[1937 South American Championship|1937]]
+| {{flagcountry|ARG}}
+| {{fbicon|ARG}} [[Vicente de la Mata (footballer, born 1918)|Vicente de la Mata]]
+|-
+| [[1939 South American Championship|1939]]
+| {{flagcountry|PER|1825}}
+| {{fbicon|PER|1825}} [[Teodoro Fernández]]
+|-
+| [[1941 South American Championship|1941]]
+| {{flagcountry|CHI}}
+| {{fbicon|CHI}} [[Sergio Livingstone]]
+|-
+| [[1942 South American Championship|1942]]
+| {{flagcountry|URU}}
+| {{fbicon|URU}} [[Obdulio Varela]]
+|-
+| [[1945 South American Championship|1945]]
+| {{flagcountry|CHI}}
+| {{fbicon|BRA|1889}} [[Domingos da Guia]]
+|-
+| [[1946 South American Championship|1946]]
+| {{flagcountry|ARG}}
+| {{fbicon|ARG}} [[Adolfo Pedernera]]
+|-
+| [[1947 South American Championship|1947]]
+| {{flagcountry|ECU|1900}}
+| {{fbicon|ARG}} [[José Manuel Moreno]]
+|-
+| [[1949 South American Championship|1949]]
+| {{flagcountry|BRA|1889}}
+| {{fbicon|BRA|1889}} [[Ademir de Menezes]]
+|-
+| [[1953 South American Championship|1953]]
+| {{flagcountry|PER|1825}}
+| {{fbicon|PAR|1842}} [[Heriberto Herrera]]
+|-
+| [[1955 South American Championship|1955]]
+| {{flagcountry|CHI}}
+| {{fbicon|CHI}} [[Enrique Hormazábal]]
+|-
+| [[1956 South American Championship|1956]]
+| {{flagcountry|URU}}
+| {{fbicon|URU}} [[Óscar Míguez]]
+|-
+| [[1957 South American Championship|1957]]
+| {{flagcountry|PER|football}}
+| {{fbicon|ARG}} [[Omar Sívori]]
+|-
+| [[1959 South American Championship (Argentina)|1959]]
+| {{flagcountry|ARG}}
+| {{fbicon|BRA|1889}} [[Pelé]]
+|-
+| [[1959 South American Championship (Ecuador)|1959]]
+| {{flagcountry|ECU|1900}}
+| {{fbicon|URU}} [[Alcides Silveira]]
+|-
+| [[1963 South American Championship|1963]]
+| {{flagcountry|BOL}}
+| {{fbicon|BOL}} [[Ramiro Blacut]]
+|-
+| [[1967 South American Championship|1967]]
+| {{flagcountry|URU}}
+| {{fbicon|URU}} [[Pedro Rocha (Uruguayan footballer)|Pedro Rocha]]
+|-
+| [[1975 Copa América|1975]]
+| Various
+| {{fbicon|PER}} [[Teófilo Cubillas]]
+|-
+| [[1979 Copa América|1979]]
+| Various
+| {{fbicon|CHI}} [[Carlos Caszely]]
+|-
+| [[1983 Copa América|1983]]
+| Various
+| {{fbicon|URU}} [[Enzo Francescoli]]
+|}
+
+=== Official ===
+{| class=wikitable
+|-
+! Year
+! Hosts
+! Winner
+!Ref.
+|-
+| [[1987 Copa América|1987]]
+| {{flagcountry|ARG}}
+| {{fbicon|COL}} [[Carlos Valderrama]]
+|{{center|<ref>{{cite web |date=12 February 2021 |title=Carlos 'El Pibe' Valderrama y su primer tanto con la selección Colombia |url=https://copaamerica.com/es/novedades/carlos-el-pibe-valderrama-y-su-primer-tanto-con-la-seleccion-colombia |access-date=7 July 2024 |website=Copa América |language=es}}</ref>}}
+|-
+| [[1989 Copa América|1989]]
+| {{flagcountry|BRA}}
+| {{fbicon|URU}} [[Rubén Sosa]]
+|{{center|<ref>{{cite web |last=Clancy |first=Shane |date=8 March 2020 |title=Why Rubén Sosa remains one of the finest, most underrated Uruguayan talents of all |url=https://thesefootballtimes.co/2020/03/08/why-ruben-sosa-remains-one-of-the-finest-most-underrated-uruguayan-talents-of-all/ |access-date=7 July 2024 |website=These Football Times}}</ref>}}
+|-
+| [[1991 Copa América|1991]]
+| {{flagcountry|CHI}}
+| {{fbicon|ARG}} [[Leonardo Rodríguez]]
+|{{center|<ref>{{cite web |last=Tagliaferri |first=Guillermo |date=13 June 2015 |title=Leo Rodríguez: "Me gustó más el equipo de 1991 porque era un violín" |url=https://www.clarin.com/copa-america-2015/leo-rodriguez-gusto-equipo-violin_0_SJKi0vKP7l.html |access-date=7 July 2024 |website=Clarín |language=es}}</ref>}}
+|-
+| [[1993 Copa América|1993]]
+| {{flagcountry|ECU|1900}}
+| {{fbicon|ARG}} [[Sergio Goycochea]]
+|{{center|<ref name="BestPlayer" />}}
+|-
+| [[1995 Copa América|1995]]
+| {{flagcountry|URU}}
+| {{fbicon|URU}} [[Enzo Francescoli]]
+|{{center|<ref name="BestPlayer" />}}
+|-
+| [[1997 Copa América|1997]]
+| {{flagcountry|BOL}}
+| {{fbicon|BRA}} [[Ronaldo (Brazilian footballer)|Ronaldo]]
+|{{center|<ref name="BestPlayer" />}}
+|-
+| [[1999 Copa América|1999]]
+| {{flagcountry|PAR|1990}}
+| {{fbicon|BRA}} [[Rivaldo]]
+|{{center|<ref name="BestPlayer" />}}
+|-
+| [[2001 Copa América|2001]]
+| {{flagcountry|COL}}
+| {{fbicon|HON|1949}} [[Amado Guevara]]
+|{{center|<ref>{{cite news |date=21 February 2024 |title=The Best Results of Concacaf Teams in the CONMEBOL Copa América |url=https://copaamerica.com/en/news/the-best-results-of-concacaf-teams-in-the-conmebol-copa-america- |access-date=7 July 2024 |website=Copa América}}</ref>}}
+|-
+| [[2004 Copa América|2004]]
+| {{flagcountry|PER|football}}
+| {{fbicon|BRA}} [[Adriano (footballer, born February 1982)|Adriano]]
+|{{center|<ref name="BestPlayer" />}}
+|-
+| [[2007 Copa América|2007]]
+| {{flagcountry|VEN}}
+| {{fbicon|BRA}} [[Robinho]]
+|{{center|<ref name="BestPlayer" />}}
+|-
+| [[2011 Copa América|2011]]
+| {{flagcountry|ARG}}
+| {{fbicon|URU}} [[Luis Suárez (Uruguayan footballer)|Luis Suárez]]
+|{{center|<ref>{{cite news |date=July 2011 |title=Suarez voted best player at Copa America |url=https://www.vanguardngr.com/2011/07/suarez-voted-best-player-at-copa-america/ |location=Lagos, Nigeria|access-date=7 July 2024 |newspaper=[[Vanguard (Nigeria)|Vanguard]]}}</ref>}}
+|-
+| [[2015 Copa América|2015]]
+| {{flagcountry|CHI}}
+| {{fbicon|ARG}} [[Lionel Messi]]{{efn|[[Lionel Messi]] rejected the award.<ref name="telegraph" />}}
+|{{center|<ref name="telegraph" >{{cite news |last=Bull |first=Jj |date=6 July 2015 |title=Lionel Messi allegedly refuses best player award at Copa America as trophy removed from ceremony |url=https://www.telegraph.co.uk/sport/football/babb/11720312/Lionel-Messi-allegedly-refuses-best-player-award-at-Copa-America-as-trophy-removed-from-ceremony.html |access-date=7 July 2024 |newspaper=The Telegraph}}</ref>}}
+|-
+| [[Copa América Centenario|2016]]
+| {{flagcountry|USA}}
+| {{fbicon|CHI}} [[Alexis Sánchez]]
+|{{center|<ref>{{cite news |last=Karen |first=Mattias |date=27 June 2016 |title=Sanchez named Copa America's top player |url=https://www.espn.co.uk/football/story/_/id/37477212/chile-alexis-sanchez-named-best-player-copa-america-centenario |access-date=7 July 2024 |website=ESPN}}</ref>}}
+|-
+| [[2019 Copa América|2019]]
+| {{flagcountry|BRA}}
+| {{fbicon|BRA}} [[Dani Alves]]
+|{{center|<ref>{{cite news |last=Olmedo |first=Álvaro |date=7 July 2019 |title=Dani Alves is named the best player of the 2019 Copa America |url=https://www.marca.com/en/football/international-football/2019/07/08/5d227694e2704ea06d8b45d8.html |access-date=7 July 2024 |website=Marca}}</ref>}}
+|-
+| [[2021 Copa América|2021]]
+| {{flagcountry|BRA}}
+| {{fbicon|ARG}} [[Lionel Messi]]
+|{{center|<ref>{{cite news|url=https://www.marca.com/en/football/copa-america/2021/07/11/60ea199222601d493d8b456b.html|website=Marca|title=CONMEBOL announce Messi and Neymar as Copa America's best players|date=11 July 2021|access-date=25 August 2023|archive-date=12 July 2021|archive-url=https://web.archive.org/web/20210712032408/https://www.marca.com/en/football/copa-america/2021/07/11/60ea199222601d493d8b456b.html|url-status=live}}</ref><ref name="awards_2021">{{cite news |last=Muralidharan |first=Ashwin |date=11 July 2021 |title='Lionel Messi and Neymar best players' - All awards at the 2021 Copa America |url=https://www.goal.com/en/news/lionel-messi-and-neymar-best-players-all-awards-at-the-2021-copa-america/1h3ou80it43zd1b57w5wrplbev |access-date=8 July 2024 |website=Goal.com}}</ref>}}
+|-
+| [[2024 Copa América|2024]]
+| {{flagcountry|USA}}
+| {{fbicon|COL}} [[James Rodríguez]]
+| {{center|<ref name="awards2024">{{cite web |last=Dominski |first=Michael |date=15 July 2024 |title=How Argentina, Lionel Messi lifted a third-straight title with Copa America victory against Colombia |url=https://www.nytimes.com/athletic/live-blogs/argentina-colombia-live-updates-2024-copa-america-final-lionel-messi-result/PfFFJq1426AS/ |access-date=15 July 2024 |website=The Athletic}}</ref>}}
+|}
+
+==Golden Boot==
+The Golden Boot is assigned to the top scorer of each edition.<ref name="GoldenBoot" />
+{| class="wikitable sortable"
+|-
+! Year
+! Hosts
+! Winner(s)
+! Goals
+! Ref.
+|-
+| [[1916 South American Championship|1916]]
+| {{flagcountry|ARG}}
+| {{fbicon|URU}} [[Isabelino Gradín]]
+| style="text-align:center" | 3
+| rowspan="34" style="text-align:center" |<ref name=":0" />
+|-
+| [[1917 South American Championship|1917]]
+| {{flagcountry|URU}}
+| {{fbicon|URU}} [[Ángel Romano]]
+| style="text-align:center" | 4
+|-
+| [[1919 South American Championship|1919]]
+| {{flagcountry|BRA|1889}}
+| {{fbicon|BRA|1889}} [[Arthur Friedenreich]]<br />{{fbicon|BRA|1889}} [[Neco]]
+| style="text-align:center" | 4
+|-
+| [[1920 South American Championship|1920]]
+| {{flagcountry|CHI}}
+| {{fbicon|URU}} [[José Pérez (Uruguayan footballer)|José Pérez]]<br />{{fbicon|URU}} [[Ángel Romano]]
+| style="text-align:center" | 3
+|-
+| [[1921 South American Championship|1921]]
+| {{flagcountry|ARG}}
+| {{fbicon|ARG}} [[Julio Libonatti]]
+| style="text-align:center" | 3
+|-
+| [[1922 South American Championship|1922]]
+| {{flagcountry|BRA|1889}}
+| {{fbicon|ARG}} [[Juan Francia]]
+| style="text-align:center" | 4
+|-
+| [[1923 South American Championship|1923]]
+| {{flagcountry|URU}}
+| {{fbicon|ARG}} [[Vicente Aguirre]]<br />{{fbicon|URU}} [[Pedro Petrone]]
+| style="text-align:center" | 3
+|-
+| [[1924 South American Championship|1924]]
+| {{flagcountry|URU}}
+| {{fbicon|URU}} [[Pedro Petrone]]
+| style="text-align:center" | 4
+|-
+| [[1925 South American Championship|1925]]
+| {{flagcountry|ARG}}
+| {{fbicon|ARG}} [[Manuel Seoane]]
+| style="text-align:center" | 6
+|-
+| [[1926 South American Championship|1926]]
+| {{flagcountry|CHI}}
+| {{fbicon|CHI}} [[David Arellano]]
+| style="text-align:center" | 7
+|-
+| [[1927 South American Championship|1927]]
+| {{flagcountry|PER|1825}}
+| {{fbicon|ARG}} [[Alfredo Carricaberry]]<br />{{fbicon|ARG}} [[Segundo Luna]]<br />{{fbicon|URU}} [[Roberto Figueroa]]<br />{{fbicon|URU}} [[Pedro Petrone]]<br />{{fbicon|URU}} [[Héctor Scarone]]
+| style="text-align:center" | 3
+|-
+| [[1929 South American Championship|1929]]
+| {{flagcountry|ARG}}
+| {{fbicon|PAR|1842}} [[Aurelio González (footballer)|Aurelio González]]
+| style="text-align:center" | 5
+|-
+| [[1935 South American Championship|1935]]
+| {{flagcountry|PER|1825}}
+| {{fbicon|ARG}} [[Herminio Masantonio]]
+| style="text-align:center" | 4
+|-
+| [[1937 South American Championship|1937]]
+| {{flagcountry|ARG}}
+| {{fbicon|CHI}} [[Raúl Toro (footballer, born 1911)|Raúl Toro]]
+| style="text-align:center" | 7
+|-
+| [[1939 South American Championship|1939]]
+| {{flagcountry|PER|1825}}
+| {{fbicon|PER|1825}} [[Teodoro Fernández]]
+| style="text-align:center" | 7
+|-
+| [[1941 South American Championship|1941]]
+| {{flagcountry|CHI}}
+| {{fbicon|ARG}} [[Juan Marvezzi]]
+| style="text-align:center" | 5
+|-
+| [[1942 South American Championship|1942]]
+| {{flagcountry|URU}}
+| {{fbicon|ARG}} [[Herminio Masantonio]]<br />{{fbicon|ARG}} [[José Manuel Moreno]]
+| style="text-align:center" | 7
+|-
+| [[1945 South American Championship|1945]]
+| {{flagcountry|CHI}}
+| {{fbicon|ARG}} [[Norberto Méndez (footballer)|Norberto Méndez]]<br />{{fbicon|BRA|1889}} [[Heleno de Freitas]]
+| style="text-align:center" | 6
+|-
+| [[1946 South American Championship|1946]]
+| {{flagcountry|ARG}}
+| {{fbicon|URU}} [[José María Medina (footballer)|José María Medina]]
+| style="text-align:center" | 7
+|-
+| [[1947 South American Championship|1947]]
+| {{flagcountry|ECU|1900}}
+| {{fbicon|URU}} [[Nicolás Falero]]
+| style="text-align:center" | 8
+|-
+| [[1949 South American Championship|1949]]
+| {{flagcountry|BRA|1889}}
+| {{fbicon|BRA|1889}} [[Jair da Rosa Pinto|Jair]]
+| style="text-align:center" | 9
+|-
+| [[1953 South American Championship|1953]]
+| {{flagcountry|PER|football}}
+| {{fbicon|CHI}} [[Francisco Molina]]
+| style="text-align:center" | 7
+|-
+| [[1955 South American Championship|1955]]
+| {{flagcountry|CHI}}
+| {{fbicon|ARG}} [[Rodolfo Micheli]]
+| style="text-align:center" | 8
+|-
+| [[1956 South American Championship|1956]]
+| {{flagcountry|URU}}
+| {{fbicon|CHI}} [[Enrique Hormazábal]]
+| style="text-align:center" | 4
+|-
+| [[1957 South American Championship|1957]]
+| {{flagcountry|PER|football}}
+| {{fbicon|ARG}} [[Humberto Maschio]]<br />{{fbicon|URU}} [[Javier Ambrois]]
+| style="text-align:center" | 9
+|-
+| [[1959 South American Championship (Argentina)|1959]]
+| {{flagcountry|ARG}}
+| {{fbicon|BRA|1889}} [[Pelé]]
+| style="text-align:center" | 8
+|-
+| [[1959 South American Championship (Ecuador)|1959]]
+| {{flagcountry|ECU|1900}}
+| {{fbicon|ARG}} [[José Sanfilippo]]
+| style="text-align:center" | 6
+|-
+| [[1963 South American Championship|1963]]
+| {{flagcountry|BOL}}
+| {{fbicon|ECU|1900}} [[Carlos Alberto Raffo]]
+| style="text-align:center" | 6
+|-
+| [[1967 South American Championship|1967]]
+| {{flagcountry|URU}}
+| {{fbicon|ARG}} [[Luis Artime]]
+| style="text-align:center" | 5
+|-
+| [[1975 Copa América|1975]]
+| Various
+| {{fbicon|ARG}} [[Leopoldo Luque]]<br />{{fbicon|COL}} [[Ernesto Díaz]]
+| style="text-align:center" | 4
+|-
+| [[1979 Copa América|1979]]
+| Various
+| {{fbicon|CHI}} [[Jorge Peredo]]<br />{{fbicon|PAR|1954}} [[Eugenio Morel]]
+| style="text-align:center" | 4
+|-
+| [[1983 Copa América|1983]]
+| Various
+| {{fbicon|ARG}} [[Jorge Burruchaga]]<br />{{fbicon|BRA|1968}} [[Roberto Dinamite]]<br />{{fbicon|URU}} [[Carlos Aguilera (Uruguayan footballer)|Carlos Aguilera]]
+| style="text-align:center" | 3
+|-
+| [[1987 Copa América|1987]]
+| {{flagcountry|ARG}}
+| {{fbicon|COL}} [[Arnoldo Iguarán]]
+| style="text-align:center" | 4
+|-
+| [[1989 Copa América|1989]]
+| {{flagcountry|BRA|1968}}
+| {{fbicon|BRA|1968}} [[Bebeto]]
+| style="text-align:center" | 6
+|-
+| [[1991 Copa América|1991]]
+| {{flagcountry|CHI}}
+| {{fbicon|ARG}} [[Gabriel Batistuta]]
+| style="text-align:center" | 6
+|{{center|<ref name="BestPlayer" />}}
+|-
+| [[1993 Copa América|1993]]
+| {{flagcountry|ECU|1900}}
+| {{fbicon|VEN|1954}} [[José Luis Dolgetta]]
+| style="text-align:center" | 4
+| style="text-align:center" |<ref name=":0" />
+|-
+| [[1995 Copa América|1995]]
+| {{flagcountry|URU}}
+| {{fbicon|ARG}} [[Gabriel Batistuta]]<br />{{fbicon|MEX}} [[Luis García (footballer, born 1969)|Luis García]]
+| style="text-align:center" | 4
+| style="text-align:center" |<ref name=":0" />
+|-
+| [[1997 Copa América|1997]]
+| {{flagcountry|BOL}}
+| {{fbicon|MEX}} [[Luis Hernández (footballer, born 1968)|Luis Hernández]]
+| style="text-align:center" | 6
+| style="text-align:center" |<ref name="unexpectedGB" />
+|-
+| [[1999 Copa América|1999]]
+| {{flagcountry|PAR|1990}}
+| {{fbicon|BRA}} [[Rivaldo]]<br />{{fbicon|BRA}} [[Ronaldo (Brazilian footballer)|Ronaldo]]
+| style="text-align:center" | 5
+| style="text-align:center" |<ref name=":0" />
+|-
+| [[2001 Copa América|2001]]
+| {{flagcountry|COL}}
+| {{fbicon|COL}} [[Víctor Aristizábal]]
+| style="text-align:center" | 6
+| style="text-align:center" |<ref>{{cite news |date=28 April 2021 |title=Victor Hugo Aristizábal: top scorer and idol of Colombia national team |url=https://copaamerica.com/en/news/victor-hugo-aristizabal-top-scorer-and-idol-of-colombia-national-team |access-date=7 July 2024 |website=Copa América}}</ref>
+|-
+| [[2004 Copa América|2004]]
+| {{flagcountry|PER|football}}
+| {{fbicon|BRA}} [[Adriano (footballer, born February 1982)|Adriano]]
+| style="text-align:center" | 7
+|{{center|<ref>{{cite news |date=12 May 2021 |title=Adriano: champion and top scorer of the CONMEBOL Copa América |url=https://copaamerica.com/en/news/adriano-champion-and-top-scorer-of-the-conmebol-copa-america |access-date=7 July 2024 |website=Copa América}}</ref>}}
+|-
+| [[2007 Copa América|2007]]
+| {{flagcountry|VEN}}
+| {{fbicon|BRA}} [[Robinho]]
+| style="text-align:center" | 6
+|{{center|<ref name="BestPlayer" />}}
+|-
+| [[2011 Copa América|2011]]
+| {{flagcountry|ARG}}
+| {{fbicon|PER}} [[Paolo Guerrero]]
+| style="text-align:center" | 5
+| style="text-align:center" |<ref name="unexpectedGB" />
+|-
+| [[2015 Copa América|2015]]
+| {{flagcountry|CHI}}
+| {{fbicon|CHI}} [[Eduardo Vargas]]<br />{{fbicon|PER}} [[Paolo Guerrero]]
+| style="text-align:center" | 4
+| style="text-align:center" |<ref name="unexpectedGB" />
+|-
+| [[Copa América Centenario|2016]]
+| {{flagcountry|USA}}
+| {{fbicon|CHI}} [[Eduardo Vargas]]
+| style="text-align:center" | 6
+| style="text-align:center" |<ref name="unexpectedGB" />
+|-
+| [[2019 Copa América|2019]]
+| {{flagcountry|BRA}}
+| {{fbicon|BRA}} [[Everton Soares]]<br />{{fbicon|PER}} [[Paolo Guerrero]]
+| style="text-align:center" | 3
+| style="text-align:center" |<ref name="unexpectedGB">{{Cite web |last=Bhat |first=Sachin |date=13 September 2021 |title=5 most unexpected Golden Boot winners at Copa America |url=https://www.sportskeeda.com/football/5-unexpected-golden-boot-winners-copa-america-everton-vargas-guerrero |url-status=live |archive-url=https://web.archive.org/web/20220724145432/https://www.sportskeeda.com/football/5-unexpected-golden-boot-winners-copa-america-everton-vargas-guerrero |archive-date=24 July 2022 |access-date=7 July 2024 |website=Sportskeeda}}</ref>
+|-
+| [[2021 Copa América|2021]]
+| {{flagcountry|BRA}}
+| {{fbicon|ARG}} [[Lionel Messi]]<br />{{fbicon|COL}} [[Luis Díaz (footballer, born 1997)|Luis Díaz]]
+| style="text-align:center" | 4
+|{{center|<ref>{{cite news |date=11 July 2021 |title=Lionel Messi wins 2021 Copa America Golden Boot |url=https://www.goal.com/en-gb/news/who-is-leading-the-race-for-copa-americas-golden-boot/1unofbxrqy1bm10fsnoy5cyvi6 |access-date=7 July 2024 |website=Goal.com}}</ref>}}
+|-
+| [[2024 Copa América|2024]]
+| {{flagcountry|USA}}
+| {{fbicon|ARG}} [[Lautaro Martínez]]
+| style="text-align:center" | 5
+|{{center|<ref name="awards2024" />}}
+|}
+
+==Golden Glove==
+{| class=wikitable
+|-
+! Year
+! Hosts
+! Winner
+! Ref.
+|-
+| [[2011 Copa América|2011]]
+| {{flagcountry|ARG}}
+| {{fbicon|PAR}} [[Justo Villar]]
+|{{center|<ref name="villar">{{cite news |date=5 February 2021 |title=The best of 2011 CONMEBOL Copa America |url=https://copaamerica.com/en/news/the-best-of-2011-conmebol-copa-america- |access-date=7 July 2024 |website=Copa América}}</ref>}}
+|-
+| [[2015 Copa América|2015]]
+| {{flagcountry|CHI}}
+| {{fbicon|CHI}} [[Claudio Bravo]]
+|{{center|<ref name="fox_overview" />}}
+|-
+| [[Copa América Centenario|2016]]
+| {{flagcountry|USA}}
+| {{fbicon|CHI}} [[Claudio Bravo]]
+|{{center|<ref>{{cite news |last=Gangoso |first=Eduard |date=27 June 2016 |title=Claudio Bravo wins Copa America Golden Glove |url=https://www.fcbarcelona.com/en/news/1065873/claudio-bravo-wins-copa-america-golden-glove |access-date=7 July 2024 |publisher=FC Barcelona}}</ref>}}
+|-
+| [[2019 Copa América|2019]]
+| {{flagcountry|BRA}}
+| {{fbicon|BRA}} [[Alisson Becker|Alisson]]
+|{{center|<ref>{{cite web |date=8 July 2019 |title=Alisson Becker's becomes first goalkeeper to win three Golden Gloves in a season as Brazil down Peru in Copa America final |url=https://www.foxsports.com.au/football/alisson-beckers-becomes-first-goalkeeper-to-win-three-golden-gloves-in-a-season-as-brazil-down-peru-in-copa-america-final/news-story/f00b9e3c3ba219b971ed078bd981bd49 |access-date=8 July 2024 |website=Fox Sports}}</ref>}}
+|-
+| [[2021 Copa América|2021]]
+| {{flagcountry|BRA}}
+| {{fbicon|ARG}} [[Emiliano Martínez]]
+|{{center|<ref name="awards_2021" />}}
+|-
+| [[2024 Copa América|2024]]
+| {{flagcountry|USA}}
+| {{fbicon|ARG}} [[Emiliano Martínez]]
+| {{center|<ref name="awards2024" />}}
+|}
+
+==Team of the Tournament==
+{| class="wikitable"
+|-
+!Year
+!Hosts
+!Goalkeeper
+!Defenders
+!Midfielders
+!Forwards
+!Manager
+!Ref.
+|-
+| [[2004 Copa América|2004]]
+| {{flagcountry|PER|football}}
+|valign=top|
+{{fbicon|BRA}} [[Júlio César (football goalkeeper, born 1979)|Júlio César]]
+|valign=top|
+{{fbicon|ARG}} [[Javier Zanetti]]<br />
+{{fbicon|ARG}} [[Roberto Ayala]]<br />
+{{fbicon|BRA}} [[Juan (footballer, born 1979)|Juan]]<br />
+{{fbicon|URU}} [[Darío Rodríguez (Uruguayan footballer)|Darío Rodríguez]]
+|valign=top|
+{{fbicon|ARG}} [[Lucho González]]<br />
+{{fbicon|MEX}} [[Pável Pardo]]<br />
+{{fbicon|BRA}} [[Renato (footballer, born 1979)|Renato]]<br />
+{{fbicon|BRA}} [[Alex (footballer, born 1977)|Alex]]
+|valign=top|
+{{fbicon|ARG}} [[Carlos Tevez]]<br />
+{{fbicon|BRA}} [[Adriano (footballer, born February 1982)|Adriano]]
+|{{center|—}}
+|{{center|<ref>{{cite web |date=27 July 2004 |title=Pavel representa a México en el equipo ideal de la Perú 2004 |url=https://www.mediotiempo.com/futbol/liga-mx/pavel-representa-mexico-equipo-ideal-peru-2004 |access-date=8 July 2024 |website=Mediotiempo |language=es}}</ref>}}
+|-
+| [[2007 Copa América|2007]]
+| {{flagcountry|VEN}}
+|valign=top|
+{{fbicon|BRA}} [[Doni (footballer)|Doni]]
+|valign=top|
+{{fbicon|ARG}} [[Javier Zanetti]]<br />
+{{fbicon|MEX}} [[Jonny Magallón]]<br />
+{{fbicon|BRA}} [[Juan (footballer, born 1979)|Juan]]<br />
+{{fbicon|URU}} [[Jorge Fucile]]
+|valign=top|
+{{fbicon|BRA}} [[Júlio Baptista]]<br />
+{{fbicon|ARG}} [[Javier Mascherano]]<br />
+{{fbicon|ARG}} [[Juan Román Riquelme]]
+|valign=top|
+{{fbicon|BRA}} [[Robinho]]<br />
+{{fbicon|MEX}} [[Nery Castillo]]<br />
+{{fbicon|ARG}} [[Lionel Messi]]
+|{{center|—}}
+|{{center|<ref>{{cite news |title=El Once Ideal de la Copa América |trans-title=The Ideal Eleven of the Copa América |newspaper=La República |language=es |date=16 July 2007 |url=http://larepublica.pe/16-07-2007/el-once-ideal-de-la-copa-america |access-date=16 February 2016 |archive-url=https://web.archive.org/web/20161229220113/http://larepublica.pe/16-07-2007/el-once-ideal-de-la-copa-america |archive-date=29 December 2016 }}</ref>}}
+|-
+| [[2011 Copa América|2011]]
+| {{flagcountry|ARG}}
+|valign=top|
+{{fbicon|VEN}} [[Renny Vega]]
+|valign=top|
+{{fbicon|COL}} [[Luis Amaranto Perea]]<br />
+{{fbicon|URU}} [[Diego Lugano]]<br />
+{{fbicon|PAR}} [[Paulo Da Silva]]
+|valign=top|
+{{fbicon|ARG}} [[Javier Mascherano]]<br />
+{{fbicon|COL}} [[Fredy Guarín]]<br />
+{{fbicon|URU}} [[Álvaro Pereira]]<br />
+{{fbicon|PER}} [[Carlos Lobatón]]<br />
+|valign=top|
+{{fbicon|ARG}} [[Lionel Messi]]<br />
+{{fbicon|URU}} [[Luis Suárez (Uruguayan footballer)|Luis Suárez]]<br />
+{{fbicon|PER}} [[Paolo Guerrero]]
+|valign=top|
+{{flagicon|URU}} [[Óscar Tabárez]] ([[Uruguay national football team|Uruguay]])
+|{{center|<ref>{{Cite web |date=8 June 2015 |title=Así fue el equipo ideal de la Copa América 2011: ¿cuál será el del 2015? |url=http://www.ca2015.com/es/gallery/asi-fue-el-equipo-ideal-de-la-copa-america-2011-cual-sera-el-del-2015/1tb430wawjyie1hqs6ag4lvsle |archive-url=https://web.archive.org/web/20150611002057/http://www.ca2015.com/es/gallery/asi-fue-el-equipo-ideal-de-la-copa-america-2011-cual-sera-el-del-2015/1tb430wawjyie1hqs6ag4lvsle |archive-date=11 June 2015 |access-date=11 June 2015 |website=2015 Copa América |language=es}}</ref>}}
+|-
+| [[2015 Copa América|2015]]
+| {{flagcountry|CHI}}
+|valign=top|
+{{fbicon|CHI}} [[Claudio Bravo]]
+|valign=top|
+{{fbicon|COL}} [[Jeison Murillo]]<br />
+{{fbicon|CHI}} [[Gary Medel]]<br />
+{{fbicon|ARG}} [[Nicolás Otamendi]]
+|valign=top|
+{{fbicon|PER}} [[Christian Cueva]]<br />
+{{fbicon|CHI}} [[Marcelo Díaz]]<br />
+{{fbicon|ARG}} [[Javier Mascherano]]<br />
+{{fbicon|CHI}} [[Arturo Vidal]]
+|valign=top|
+{{fbicon|CHI}} [[Eduardo Vargas]]<br />
+{{fbicon|PER}} [[Paolo Guerrero]]<br />
+{{fbicon|ARG}} [[Lionel Messi]]
+|valign=top|
+{{flagicon|CHI}} [[Jorge Sampaoli]] ([[Chile national football team|Chile]])
+|{{center|<ref>{{cite news |title=The best of 2015 CONMEBOL Copa America |url=https://copaamerica.com/en/news/the-best-of-2015-conmebol-copa-america |url-status=live |archive-url=https://web.archive.org/web/20240708100907/https://copaamerica.com/en/news/the-best-of-2015-conmebol-copa-america |archive-date=8 July 2024 |access-date=8 July 2024 |website=Copa América}}</ref>}}
+|-
+| [[Copa América Centenario|2016]]
+| {{flagcountry|USA}}
+|valign=top|
+{{fbicon|CHI}} [[Claudio Bravo]]
+|valign=top|
+{{fbicon|CHI}} [[Mauricio Isla]]<br />
+{{fbicon|ARG}} [[Nicolás Otamendi]]<br />
+{{fbicon|CHI}} [[Gary Medel]]<br />
+{{fbicon|CHI}} [[Jean Beausejour]]
+|valign=top|
+{{fbicon|ARG}} [[Javier Mascherano]]<br />
+{{fbicon|CHI}} [[Arturo Vidal]]<br />
+{{fbicon|CHI}} [[Charles Aránguiz]]
+|valign=top|
+{{fbicon|ARG}} [[Lionel Messi]]<br />
+{{fbicon|CHI}} [[Eduardo Vargas]]<br />
+{{fbicon|CHI}} [[Alexis Sánchez]]
+|{{center|—}}
+|{{center|<ref name="awards2016">{{cite web |date=27 June 2016 |title=TSG announces Copa America Centenario Awards |url=http://www.concacaf.com/article/tsg-announces-copa-america-centenario-awards |archive-url=https://web.archive.org/web/20160701144252/http://www.concacaf.com/article/tsg-announces-copa-america-centenario-awards |archive-date=1 July 2016 |access-date=1 July 2016 |publisher=CONCACAF}}</ref>}}
+|-
+| [[2019 Copa América|2019]]
+| {{flagcountry|BRA}}
+|valign=top|
+{{fbicon|BRA}} [[Alisson Becker|Alisson]]
+|valign=top|
+{{fbicon|BRA}} [[Dani Alves]]<br />
+{{fbicon|URU}} [[José María Giménez]]<br />
+{{fbicon|BRA}} [[Thiago Silva]]<br />
+{{fbicon|PER}} [[Miguel Trauco]]
+|valign=top|
+{{fbicon|BRA}} [[Arthur Melo|Arthur]]<br />
+{{fbicon|ARG}} [[Leandro Paredes]]<br />
+{{fbicon|CHI}} [[Arturo Vidal]]
+|valign=top|
+{{fbicon|COL}} [[James Rodríguez]]<br />
+{{fbicon|PER}} [[Paolo Guerrero]]<br />
+{{fbicon|BRA}} [[Everton Soares|Everton]]
+|{{center|—}}
+|{{center|<ref>{{cite news|url=https://copaamerica.com/es/noticias/El-equipo-ideal-de-la-CONMEBOL-Copa-America-Brasil-2019|title=El equipo ideal de la CONMEBOL Copa América Brasil 2019|publisher=CONMEBOL|date=9 July 2019|language=es|access-date=9 July 2019|archive-date=9 July 2019|archive-url=https://web.archive.org/web/20190709223649/https://copaamerica.com/es/noticias/El-equipo-ideal-de-la-CONMEBOL-Copa-America-Brasil-2019}}</ref>}}
+|-
+|[[2021 Copa América|2021]]
+|{{flagcountry|BRA}}
+|valign=top|
+{{fbicon|ARG}} [[Emiliano Martínez]]
+|valign=top|
+{{fbicon|CHI}} [[Mauricio Isla]]<br />{{fbicon|ARG}} [[Cristian Romero (footballer, born 1998)|Cristian Romero]]<br />
+{{fbicon|BRA}} [[Marquinhos]]<br />
+{{fbicon|ECU}} [[Pervis Estupiñán]]
+|valign=top|
+{{fbicon|ARG}} [[Rodrigo De Paul]]<br />{{fbicon|BRA}} [[Casemiro]]<br />{{fbicon|PER}} [[Yoshimar Yotún]]
+|valign=top|
+{{fbicon|ARG}} [[Lionel Messi]]<br />{{fbicon|BRA}} [[Neymar]]<br />
+{{fbicon|COL}} [[Luis Díaz (footballer, born 1997)|Luis Díaz]]
+|{{center|—}}
+|{{center|<ref>{{cite news |url=https://copaamerica.com/es/noticias/equipo-ideal-get-conmebol-copa-america-2021/ |website=Copa América |date=13 July 2021 |title=Uno por uno, el equipo ideal de la CONMEBOL Copa América 2021 elegido por el GET |access-date=13 July 2021 |language=es |archive-date=14 July 2021 |archive-url=https://web.archive.org/web/20210714034039/https://copaamerica.com/es/noticias/equipo-ideal-get-conmebol-copa-america-2021/ }}</ref>}}
+|-
+|[[2024 Copa América|2024]]
+|{{flagcountry|USA}}
+|valign=top|
+{{fbicon|ARG}} [[Emiliano Martínez]]
+|valign=top|
+{{fbicon|ECU}} [[Piero Hincapié]]<br />
+{{fbicon|COL}} [[Davinson Sánchez]]<br />
+{{fbicon|ARG}} [[Cristian Romero (Argentine footballer)|Cristian Romero]]<br />
+{{fbicon|CAN}} [[Alistair Johnston]]
+|valign=top|
+{{fbicon|COL}} [[James Rodríguez]]<br />
+{{fbicon|URU}} [[Manuel Ugarte (footballer)|Manuel Ugarte]]<br />
+{{fbicon|ARG}} [[Rodrigo De Paul]]
+|valign=top|
+{{fbicon|BRA}} [[Raphinha]]<br />
+{{fbicon|ARG}} [[Lautaro Martínez]]<br />
+{{fbicon|ARG}} [[Lionel Messi]]
+|{{center|—}}
+|{{center|<ref>{{cite news |url=https://copaamerica.com/en/news/best-xi-team-tournament-copa-america-2024 |website=Copa América |date=31 July 2024 |title=The CONMEBOL Copa América 2024 Best XI |access-date=1 August 2024 |archive-date=31 July 2024 |archive-url=https://web.archive.org/web/20240731212443/https://copaamerica.com/en/news/best-xi-team-tournament-copa-america-2024 |url-status=live}}</ref>}}
+|}
+
+==Fair Play Award==
+{| class=wikitable
+|-
+! Year
+! Hosts
+! Winner
+! Ref.
+|-
+| [[2011 Copa América|2011]]
+| {{flagcountry|ARG}}
+| style="text-align:left" |{{fb|URU}}
+|{{center|<ref>{{cite web |date=25 July 2011 |title=Uruguay celebrates well into early Monday its record winning 15th Copa America |url=https://en.mercopress.com/2011/07/25/uruguay-celebrates-well-into-early-monday-its-record-winning-15th-copa-america |access-date=8 July 2024 |website=MercoPress}}</ref>}}
+|-
+| [[2015 Copa América|2015]]
+| {{flagcountry|CHI}}
+| style="text-align:left" |{{fb|PER|state}}
+|{{center|<ref>{{cite news |date=4 July 2015 |title=Bravo, Guerrero and Edu Vargas win the Copa América awards |url=https://www.livesoccertv.com/news/14823/bravo-guerrero-and-edu-vargas-win-the-copa-america-awards/ |access-date=8 July 2024 |website=Live Soccer TV}}</ref>}}
+|-
+| [[Copa América Centenario|2016]]
+| {{flagcountry|USA}}
+| style="text-align:left" |{{fb|ARG}}
+|{{center|<ref name="awards2016" />}}
+|-
+| [[2019 Copa América|2019]]
+| {{flagcountry|BRA}}
+| style="text-align:left" |{{fb|BRA}}
+|{{center|<ref>{{cite web |date=7 July 2019 |title=Daniel Alves é eleito craque da Copa América; Alisson e Everton também ganham prêmios |url=https://ge.globo.com/futebol/selecao-brasileira/noticia/copa-america-selecao-recebe-o-trofeu-fair-play.ghtml |access-date=9 July 2024 |website=Globo Esporte |language=pt-br}}</ref>}}
+|-
+| [[2021 Copa América|2021]]
+| {{flagcountry|BRA}}
+| style="text-align:left" |{{fb|BRA}}
+|{{center|<ref name="awards_2021" />}}
+|-
+| [[2024 Copa América|2024]]
+| {{flagcountry|USA}}
+| style="text-align:left" |{{fb|COL}}
+|{{center|<ref name="awards2024" />}}
+|}
+
+==Best Young Player==
+This award has been given out only in the 2007, 2011, and 2015 editions.<ref name="fox_overview" />
+{| class=wikitable
+|-
+! Year
+! Hosts
+! Winner
+|-
+| [[2007 Copa América|2007]]
+| {{flagcountry|VEN}}
+| {{fbicon|ARG}} [[Lionel Messi]]
+|-
+| [[2011 Copa América|2011]]
+| {{flagcountry|ARG}}
+| {{fbicon|URU}} [[Sebastián Coates]]
+|-
+| [[2015 Copa América|2015]]
+| {{flagcountry|CHI}}
+| {{fbicon|COL}} [[Jeison Murillo]]
+|}
+
+== See also ==
+* [[FIFA World Cup awards]]
+* [[UEFA European Championship awards]]
+* [[Africa Cup of Nations awards]]
+* [[AFC Asian Cup awards]]
+* [[CONCACAF Gold Cup awards]]
+* [[OFC Men's Nations Cup awards]]
+
+==Footnotes==
+{{notelist}}
+
+==References==
+<references/>
+
+{{Copa América}}
+{{Copa América symbols}}
+{{Copa América winners}}
+{{Countries at the Copa América}}
+
+[[Category:Copa América|Awards]]
+[[Category:CONMEBOL trophies and awards|*]]

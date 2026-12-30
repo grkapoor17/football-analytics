@@ -1,13 +1,13 @@
 award_year,ranking,winner,winner_rank,real_top5_in_top10,real_top10_in_top20,spearman_top10,tested
-2016,projected_vote,Cristiano Ronaldo,1,5,7,0.903,out of sample (fit on 2022-26)
-2017,projected_vote,Cristiano Ronaldo,1,3,7,0.273,out of sample (fit on 2022-26)
-2018,projected_vote,Luka Modrić,33,4,8,0.212,out of sample (fit on 2022-26)
-2019,projected_vote,Lionel Messi,1,4,9,0.709,out of sample (fit on 2022-26)
-2021,projected_vote,Lionel Messi,1,3,8,0.358,out of sample (fit on 2022-26)
-2022,projected_vote,Karim Benzema,1,5,9,0.588,leave one award out
-2023,projected_vote,Lionel Messi,2,5,9,0.83,leave one award out
-2024,projected_vote,Rodri,6,4,9,0.103,leave one award out
-2025,projected_vote,Ousmane Dembélé,2,3,8,0.467,leave one award out
+2016,projected_vote,Cristiano Ronaldo,1,4,8,0.745,out of sample (fit on 2022-26)
+2017,projected_vote,Cristiano Ronaldo,1,4,9,0.6,out of sample (fit on 2022-26)
+2018,projected_vote,Luka Modrić,4,5,8,0.624,out of sample (fit on 2022-26)
+2019,projected_vote,Lionel Messi,1,5,9,0.903,out of sample (fit on 2022-26)
+2021,projected_vote,Lionel Messi,1,4,9,0.333,out of sample (fit on 2022-26)
+2022,projected_vote,Karim Benzema,1,5,9,0.721,leave one award out
+2023,projected_vote,Lionel Messi,2,5,9,0.842,leave one award out
+2024,projected_vote,Rodri,5,4,9,0.442,leave one award out
+2025,projected_vote,Ousmane Dembélé,2,3,7,0.382,leave one award out
 2026,projected_vote,Harry Kane,1,3,7,0.433,leave one award out
 2016,model_ranking,Cristiano Ronaldo,1,5,6,0.842,out of sample (fit on 2022-26)
 2017,model_ranking,Cristiano Ronaldo,1,2,4,0.358,out of sample (fit on 2022-26)

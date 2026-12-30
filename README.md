@@ -30,20 +30,23 @@ fitted on the other four, ranking the whole player pool as it would live. 2016�
 |---|---|---|---|
 | 2016 | Cristiano Ronaldo | **1st** | **1st** |
 | 2017 | Cristiano Ronaldo | **1st** | **1st** |
-| 2018 | Luka Modrić | 84th | 33rd |
+| 2018 | Luka Modrić | 84th | 4th |
 | 2019 | Lionel Messi | 2nd | **1st** |
 | 2021 | Lionel Messi | **1st** | **1st** |
 | 2022 | Karim Benzema | 4th | **1st** |
 | 2023 | Lionel Messi | **1st** | 2nd |
-| 2024 | Rodri | 2nd | 6th |
+| 2024 | Rodri | 2nd | 5th |
 | 2025 | Ousmane Dembélé | 4th | 2nd |
 | 2026 | Harry Kane | 2nd | **1st** |
 
-- Jury forecast: the winner is 1st in 6 of 10 awards and in its top 3 in 8 of 10; 39 of the 50 real top 5s are in its
-  top 10, and 81 of the 100 real top 10s in its top 20.
-- Both misses are midfielders who won on trophies and a tournament rather than goals (Modrić 2018, Rodri 2024): goals is
-  the forecast's biggest input, so it undervalues them. Player positions before 2022 are less reliable in the source data,
-  which also hurts Modrić's merit rank.
+- Jury forecast: the winner is 1st in 6 of 10 awards and in its top 3 in 8 of 10; 42 of the 50 real top 5s are in its
+  top 10, and 84 of the 100 real top 10s in its top 20.
+- Its biggest inputs are goals and whether the player won one of the season's big individual awards (a league's player of
+  the season, UEFA Player of the Year, the Euros / World Cup / Copa América best player). Goals alone can't see midfielders
+  and defenders who win on trophies and control; adding the awards took Modrić 2018 from 33rd to 4th, Van Dijk 2019 (2nd in
+  the real vote) from 13th to 4th, and Rodri 2024 from 6th to 5th. The awards come out in May–August, so during a season the
+  forecast leans on goals and trophies. Player positions before 2022 are less reliable in the source data, which also hurts
+  Modrić's merit rank.
 - The merit ranking is deliberately not tuned to the votes: it answers "who should win", so it's a sanity check rather
   than a target. Adding national-team tournaments took Messi 2023 from 4th to 1st and Rodri 2024 from 5th to 2nd.
 

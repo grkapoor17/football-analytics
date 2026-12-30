@@ -5,13 +5,24 @@
 -- gold.vote_features   one row per player-season in the model pool: the model's pillar
 --                      scores plus what voters seem to reward (goals, trophies, position,
 --                      club prestige, Champions League knockout output, the summer's
---                      international tournament).
+--                      international tournament, the season's big individual awards).
 -- gold.projected_vote  the live and past seasons scored with the ridge weights fitted by
 --                      ballon_dor/projected_vote.py on past awards (leave-one-season-out
 --                      tested), read from reference/projected_vote_weights.csv.
 --
 -- The weights are fitted offline: the training data (past votes) changes once a year,
 -- and a linear model is just a weighted sum, so scoring it here is one join.
+
+-- The season's big individual awards (league player of the season, UEFA Player of the Year, UCL
+-- Player of the Season, the summer tournament's best player): reference/individual_awards.csv,
+-- linked to ids by ballon_dor/match_players.py --awards, uploaded by projected_vote --upload.
+-- Kept by hand; the awards come out in May-August, so a live season has none until then.
+CREATE OR REPLACE TABLE football.silver.individual_awards
+COMMENT 'Individual-award winners per season (reference/individual_awards_player_ids.csv), a projected-vote input.'
+AS
+SELECT season::int AS season, award, player, club, api_player_id::bigint AS player_id
+FROM read_files('/Volumes/football/bronze/reference/individual_awards_player_ids.csv', format => 'csv', header => true, inferSchema => false)
+WHERE api_player_id IS NOT NULL AND api_player_id <> '';
 
 CREATE OR REPLACE TABLE football.gold.vote_features
 COMMENT 'Projected-vote features per player-season (model pool: >= 900 minutes).'
@@ -62,13 +73,16 @@ SELECT
   coalesce(pr.club_prestige, 0) AS club_prestige,
   coalesce(i.won_intl, 0) AS won_intl,
   coalesce(i.intl_stage, 0) AS intl_stage,
-  coalesce(i.intl_contrib, 0) AS intl_contrib
+  coalesce(i.intl_contrib, 0) AS intl_contrib,
+  CAST(aw.player_id IS NOT NULL AS INT) AS won_individual_award
 FROM football.gold.model_ranking m
 JOIN football.gold.player_season ps USING (season, player_id)
 LEFT JOIN ko USING (season, player_id)
 JOIN progress pg ON pg.season = m.season
 LEFT JOIN prestige pr ON pr.season = m.season AND pr.team_id = ps.main_team_id
-LEFT JOIN intl i ON i.season = m.season AND i.player_id = m.player_id;
+LEFT JOIN intl i ON i.season = m.season AND i.player_id = m.player_id
+LEFT JOIN (SELECT DISTINCT season, player_id FROM football.silver.individual_awards) aw
+  ON aw.season = m.season AND aw.player_id = m.player_id;
 
 -- Weights: feature, mean, std, weight (+ one row feature = '(intercept)'). Predicts
 -- sqrt(points share); the ranking is by that prediction.
@@ -86,7 +100,7 @@ AS
 WITH long AS (
   SELECT season, player_id, feature, value
   FROM football.gold.vote_features
-  LATERAL VIEW stack(20,
+  LATERAL VIEW stack(21,
     'season_performance', CAST(season_performance AS DOUBLE), 'big_match', CAST(big_match AS DOUBLE),
     'decisive_moments', CAST(decisive_moments AS DOUBLE), 'team_honours', CAST(team_honours AS DOUBLE),
     'fair_play', CAST(fair_play AS DOUBLE), 'model_score', CAST(model_score AS DOUBLE),
@@ -96,7 +110,8 @@ WITH long AS (
     'ucl_stage', CAST(ucl_stage AS DOUBLE), 'is_attacker', CAST(is_attacker AS DOUBLE),
     'is_defender', CAST(is_defender AS DOUBLE), 'is_keeper', CAST(is_keeper AS DOUBLE),
     'club_prestige', CAST(club_prestige AS DOUBLE), 'won_intl', CAST(won_intl AS DOUBLE),
-    'intl_stage', CAST(intl_stage AS DOUBLE), 'intl_contrib', CAST(intl_contrib AS DOUBLE)) AS feature, value
+    'intl_stage', CAST(intl_stage AS DOUBLE), 'intl_contrib', CAST(intl_contrib AS DOUBLE),
+    'won_individual_award', CAST(won_individual_award AS DOUBLE)) AS feature, value
 ),
 pred AS (
   SELECT l.season, l.player_id,

@@ -117,7 +117,8 @@ Where it disagrees, it's usually something the data can't see: Rodri 4th in 2026
   Target sqrt(points share). Ridge, standardised features, strength picked by inner leave-one-season-out.
 - **Fitted offline, scored daily:** the weights go to `reference/projected_vote_weights.csv`, uploaded to the reference
   volume; task `projected_vote` applies them to every season as a weighted sum. Refit once a year after the award:
-  add the new top 30 to `reference/ballon_dor_men.csv`, rerun `match_players` and `projected_vote --upload`.
+  add the new top 30 to `reference/ballon_dor_men.csv` and that season's individual-award winners to
+  `reference/individual_awards.csv` (see 2026-12-30 below), rerun `match_players` (and `--awards`) and `projected_vote --upload`.
 
 **Backtest (leave one award out; the held-out season's whole pool is ranked, as live).** "Before" = v1 without international
 tournaments (PR #5); the model ranking is club-only and didn't change.
@@ -419,4 +420,23 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
   change. The two eras reward much the same things (goals is the top weight in both).
 - **Conclusion:** the forecast is limited by the inputs, not the amount of data: its blind spot is midfielders who win on
   trophies and tournaments. Next: live win probabilities (simulate the rest of the season); later, the pre-2022 position data.
+
+**2026-12-30: individual-award input (jury forecast v2, shipped)**
+- **Input** `won_individual_award` (0/1): won one of the season's big individual awards. `reference/individual_awards.csv`
+  (66 rows, seasons 2015-16 to 2024-25, kept by hand from the pages in `reference/wikipedia/awards/`): Premier League Player
+  of the Season; La Liga Player of the Season / Best Player, with the Trofeo Alfredo Di Stéfano for the years La Liga gave no
+  award; Serie A Footballer of the Year, then MVP; Bundesliga Player of the Season (from 2019-20); Ligue 1 Player of the
+  Year; UEFA Men's Player of the Year (until 2022-23); UCL Player of the Season (from 2021-22); best player of the summer's
+  World Cup / Euros / Copa América. `match_players --awards` links them (65/66; James Rodríguez, Copa 2024, was at São Paulo).
+  Chosen before testing, as the one thing that could see the midfielders that goals can't.
+- **Backtest, 10 votes (before → after):** winner 1st 6 → 6, top 3 8 → 8, real top 5 in top 10 39 → **42** of 50, real top 10
+  in top 20 81 → **84** of 100, mean Spearman over the real top 10 0.49 → **0.60**. Modrić 2018 33rd → 4th, Van Dijk 2019
+  13th → 4th, Rodri 2024 6th → 5th. 2022–26 alone: top 3 4/5 and top 5 in top 10 20/25 unchanged, top 10 in top 20 42 → 41,
+  Spearman 0.48 → 0.56.
+- **Weights** (final fit, alpha 30): individual award +0.027 ≈ goals +0.026 > goals + assists at the summer tournament +0.019 >
+  won that tournament +0.016 ≈ won the Champions League +0.016 > UCL knockout goals +0.012.
+- **Caveats:** the UEFA awards are given in late August, around the time the jury votes in the season format (2022–26), so they
+  may partly reflect the same opinion; the gain comes from the calendar years (2016–21), where that can't happen. During a
+  season the input is 0 for everyone until the awards come out (May–August), so the live forecast only changes then. The table
+  has to be extended by hand each summer.
 

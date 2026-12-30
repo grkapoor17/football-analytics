@@ -1,4 +1,4 @@
-from ballon_dor.match_players import fold, match, same_club
+from ballon_dor.match_players import fold, match, match_awards, same_club
 
 
 def row(name, club="X", year=2025, rank=1):
@@ -42,3 +42,21 @@ def test_override_wins():
 def test_same_club_ignores_generic_words():
     assert same_club("Tottenham Hotspur", "Tottenham")
     assert not same_club("Real Madrid", "Real Betis")
+
+
+def award(name, club="X", season=2023, title="Euro 2024 Player of the Tournament"):
+    return {"season": str(season), "award": title, "player": name, "club": club}
+
+
+def test_awards_search_only_the_season_they_cover():
+    out = match_awards([award("Florian Wirtz", season=2023)],
+                       [p(203224, "Florian Wirtz", season=2023), p(203224, "Florian Wirtz", season=2024)])
+    assert (out[0]["api_player_id"], out[0]["season"]) == ("203224", "2023") and "award_year" not in out[0]
+    assert match_awards([award("Florian Wirtz", season=2022)], [p(203224, "Florian Wirtz", season=2023)])[0]["api_player_id"] == ""
+
+
+def test_award_overrides_name_rodri_and_keep_james_out():
+    pool = [p(44, "Rodrigo", "Manchester City", season=2023), p(19169, "Jay Rodriguez", "Burnley", season=2023)]
+    rodri, james = match_awards([award("Rodri"), award("James Rodríguez", "São Paulo")], pool)
+    assert (rodri["api_player_id"], rodri["method"]) == (44, "override")
+    assert (james["api_player_id"], james["method"]) == ("", "override: outside the pool")

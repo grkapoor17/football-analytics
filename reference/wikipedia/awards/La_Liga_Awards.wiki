@@ -1,0 +1,864 @@
+{{Use dmy dates|date=June 2023}}
+{{Short description|Spanish association football awards}}
+
+The '''La Liga Awards''', previously known as the '''LFP awards''', are presented annually by the [[Liga de Fútbol Profesional]] (LFP) to the best players and coach in [[La Liga]], the first division of [[association football]] in Spain. Established in the [[2008–09 La Liga|2008–09 season]], they were the first official awards in the history of the Spanish competition.<ref>{{cite web |title=Memoria de la Liga de Fútbol Profesional 2009–10 |publisher=Liga de Fútbol Profesional |language=Spanish |pages=149–152 |url=http://www.laliga.es/memorias/2009-2010/MemoriaLFP_2009-10.pdf |accessdate=8 March 2016 |archive-url=https://web.archive.org/web/20160309221733/http://www.laliga.es/memorias/2009-2010/MemoriaLFP_2009-10.pdf |archive-date=9 March 2016 |url-status=dead }}</ref> La Liga's best coach and player in each position—goalkeeper, defender, midfielder, and forward—were chosen based on a voting by the captain and vice-captains of each club, while the best player overall was determined via statistical analysis.<ref>{{cite web |title=Prize categories in Premios LaLiga |publisher=Liga de Fútbol Profesional |date=28 November 2015 |url=http://www.laliga.es/en/noticias/categories-awarded-in-premioslaliga-gala |accessdate=8 March 2016 |archive-url=https://web.archive.org/web/20160309215307/http://www.laliga.es/en/noticias/categories-awarded-in-premioslaliga-gala |archive-date=9 March 2016 |url-status=dead }}</ref> The gala events and television broadcast were produced in collaboration with audiovisual group [[Mediapro]], whose co-founder Jaume Roures was a registered member (''socio'') of FC Barcelona.<ref>{{cite news |url=https://elpais.com/deportes/2021-03-17/jaume-roures-garantiza-con-30-millones-el-aval-de-laporta.html |title=Jaume Roures avala a Laporta con 30 millones a través de una sociedad patrimonial |work=El País |date=17 March 2021 |language=es}}</ref>
+
+The awards were discontinued after the [[2015–16 La Liga|2015–16 season]] before being officially relaunched for the [[2023–24 La Liga|2023–24 season]] under a partnership with EA Sports.<ref>{{Cite news|url=https://www.espn.com/soccer/spanish-primera-division/story/3231988/la-liga-cancels-award-ceremony-for-2016-17-in-order-to-launch-new-format|title=La Liga cancels 2016-17 award ceremony|publisher=ESPN|access-date=26 October 2018}}</ref> In the original era (2008–09 to 2015–16), [[FC Barcelona|Barcelona]] players won 32 honours in the six main categories, almost triple the number of any other club. Barcelona's forward [[Lionel Messi]] was named La Liga's best player six times and La Liga's best forward seven times, both all-time records. Across all positions, the other outstanding individuals are Barcelona midfielder [[Andrés Iniesta]] with five wins, Barcelona coach [[Pep Guardiola]] with four wins, [[Real Madrid CF|Real Madrid]] defender [[Sergio Ramos]] with four wins, and goalkeepers [[Iker Casillas]] of Real Madrid and [[Víctor Valdés]] of Barcelona with two wins each.
+
+== Annual awards ==
+===Player of the season===
+{| class="wikitable"
+|-
+!width="80"|Season
+! Recipient
+! Club
+! {{Abbr|Ref.|Reference}}
+|-
+| align=center|[[2008–09 La Liga|2008–09]]
+| {{flagicon|ARG}} [[Lionel Messi]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC">{{cite news |title=Ganadores de las cuatro ediciones de premios de la LFP |newspaper=ABC |agency=Agencia EFE |language=Spanish |date=13 November 2012 |url=http://agencias.abc.es/agencias/noticia.asp?noticia=1292480 |accessdate=8 March 2016 |archive-url=https://web.archive.org/web/20160116110429/http://agencias.abc.es/agencias/noticia.asp?noticia=1292480 |archive-date=16 January 2016 |url-status=dead }}</ref>
+|-
+| align=center|[[2009–10 La Liga|2009–10]]
+| {{flagicon|ARG}} [[Lionel Messi]] (2)
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2010–11 La Liga|2010–11]]
+| {{flagicon|ARG}} [[Lionel Messi]] (3)
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2011–12 La Liga|2011–12]]
+| {{flagicon|ARG}} [[Lionel Messi]] (4)
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2012–13 La Liga|2012–13]]
+| {{flagicon|ARG}} [[Lionel Messi]] (5)
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="2012–13">{{cite web |first=Bloom |last=Ben |title=Lionel Messi completes double at La Liga awards while Cristiano Ronaldo picks up newly created prize |newspaper=The Daily Telegraph |date=3 December 2013 |url=https://www.telegraph.co.uk/sport/football/teams/barcelona/10491269/Lionel-Messi-completes-double-at-La-Liga-awards-while-Cristiano-Ronaldo-picks-up-newly-created-prize.html |accessdate=8 March 2016}}</ref>
+|-
+| align=center|[[2013–14 La Liga|2013–14]]
+| {{flagicon|POR}} [[Cristiano Ronaldo]] 
+| [[Real Madrid CF|Real Madrid]]
+|align=center|<ref name="2013–14">{{cite news |last=Rigg |first=Nicholas |title=Atlético Madrid snubbed at La Liga awards despite winning league ahead of Spanish giants Real Madrid and Barcelona |newspaper=The Independent |date=28 October 2014 |url=https://www.independent.co.uk/sport/football/european/atletico-madrid-snubbed-at-la-liga-awards-despite-winning-league-ahead-of-spanish-giants-real-madrid-9822760.html |accessdate=8 March 2016}}</ref>
+|-
+| align=center|[[2014–15 La Liga|2014–15]]
+| {{flagicon|ARG}} [[Lionel Messi]] (6)
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="2014–15">{{cite journal |title=Messi beats Ronaldo to top prize at La Liga awards |journal=Four Four Two |date=30 November 2015 |url=http://www.fourfourtwo.com/news/messi-beats-ronaldo-top-prize-la-liga-awards |accessdate=8 March 2016}}</ref>
+|-
+| align=center|[[2015–16 La Liga|2015–16]]
+| {{flagicon|FRA}} [[Antoine Griezmann]] 
+| [[Atlético Madrid]]
+|align=center|<ref name="2015–16">{{cite web |title=Griezmann named La Liga player of year, Diego Simeone top coach |website=ESPN FC |agency=Associated Press |date=24 October 2016 |url=http://www.espnfc.com/atletico-madrid/story/2980651/griezmann-named-la-liga-player-of-year-diego-simeone-selected-as-top-coach |accessdate=25 October 2016}}</ref>
+|-
+| align=center|2016–17 to 2022–23
+| colspan="3" align=center style="background:#eaecf0;color:#54595d;"| ''Not awarded / Discontinued''<ref>{{cite news |url=https://as.com/futbol/2017/10/17/primera/1508241998_483270.html |title=LaLiga no hará su Gala anual por la ausencia de los premiados |work=Diario AS |date=17 October 2017 |language=es |access-date=16 September 2026}}</ref><ref>The official LFP Awards were discontinued after the 2015–16 campaign; accolades presented during this period (such as the Trofeo Alfredo Di Stéfano) were independently awarded by the sports newspaper ''[[Trofeo Alfredo Di Stéfano|MARCA]]''.</ref>
+|-
+| align=center|[[2023–24 La Liga|2023–24]]
+| {{flagicon|ENG}} [[Jude Bellingham]] 
+| [[Real Madrid CF|Real Madrid]]
+|align=center|<ref>{{cite news|title=Bellingham scoops LaLiga Player of the Year Award|url=https://www.realmadrid.com/en-US/news/football/first-team/latest-news/bellingham-recibe-el-premio-al-mejor-jugador-de-laliga-28-05-2024|date=28 May 2024|access-date=28 May 2024|publisher=Real Madrid CF}}</ref>
+|-
+| align=center|[[2024–25 La Liga|2024–25]]
+| {{flagicon|BRA}} [[Raphinha]]
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref>{{cite news |title=Raphinha named best LaLiga player in 2024/25 |url=https://www.fcbarcelona.com/en/football/first-team/news/4278822/raphinha-named-best-laliga-player-in-202425/featured |date=6 June 2025 |access-date=6 June 2025 |publisher=FC Barcelona}}</ref>
+|-
+| align=center|[[2025–26 La Liga|2025–26]]
+| {{flagicon|ESP}} [[Lamine Yamal]]
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref>{{cite news |title=Lamine Yamal, EA SPORTS LaLiga Player of the Season 2025/2026 |url=https://www.laliga.com/en-GB/news/lamine-yamal-ea-sports-laliga-player-of-the-season-2025-2026 |date=5 June 2026 |access-date=5 June 2026 |publisher=La Liga}}</ref>
+|}
+
+===Manager of the season===
+{| class="wikitable"
+|-
+! width="80" |Season
+! Recipient
+! Club
+! {{Abbr|Ref.|Reference}}
+|-
+| align=center|[[2008–09 La Liga|2008–09]]
+| {{flagicon|ESP}} [[Pep Guardiola]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2009–10 La Liga|2009–10]]
+| {{flagicon|ESP}} [[Pep Guardiola]] (2)
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2010–11 La Liga|2010–11]]
+| {{flagicon|ESP}} [[Pep Guardiola]] (3)
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2011–12 La Liga|2011–12]]
+| {{flagicon|ESP}} [[Pep Guardiola]] (4)
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2012–13 La Liga|2012–13]]
+| {{flagicon|ARG}} [[Diego Simeone]] 
+| [[Atlético Madrid]]
+|align=center|<ref name="2012–13"/>
+|-
+| align=center|[[2013–14 La Liga|2013–14]]
+| {{flagicon|ARG}} [[Diego Simeone]] (2)
+| [[Atlético Madrid]]
+|align=center|<ref name="2013–14"/>
+|-
+| align=center|[[2014–15 La Liga|2014–15]]
+| {{flagicon|ESP}} [[Luis Enrique]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="2014–15"/>
+|-
+| align=center|[[2015–16 La Liga|2015–16]]
+| {{flagicon|ARG}} [[Diego Simeone]] (3)
+| [[Atlético Madrid]]
+|align=center|<ref name="2015–16"/>
+|-
+| align="center" |[[2023–24 La Liga|2023–24]]
+| {{flagicon|ESP}} [[Míchel (footballer, born 1975)|Míchel]] 
+| [[Girona FC|Girona]]
+|align=center|<ref>{{cite news|title=All the Winners of the 2023-2024 LaLiga Awards!|publisher=beIN SPORTS |date=28 May 2024 |url=https://www.beinsports.com/en-us/soccer/articles-video/all-the-winners-of-the-2023-2024-laliga-awards-2024-05-28|access-date=28 May 2024}}</ref>
+|-
+| align="center" |[[2024–25 La Liga|2024–25]]
+| {{flagicon|Germany}} [[Hansi Flick]]
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref>{{cite news |title=Hansi Flick, Best Coach in LALIGA EA SPORTS 2024/2025 |publisher=La Liga |date=2 June 2025 |url=https://www.laliga.com/en-GB/news/hansi-flick-best-coach-in-laliga-ea-sports-2024-2025 |access-date=2 June 2025}}</ref>
+|-
+| align="center" |[[2025–26 La Liga|2025–26]]
+| {{flagicon|Germany}} [[Hansi Flick]] (2)
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref>{{cite news |title=Hansi Flick, LALIGA EA SPORTS Coach of the Year 2025/2026 |publisher=La Liga |date=3 June 2026|url=https://www.laliga.com/en-GB/news/hansi-flick-laliga-ea-sports-coach-of-the-year-2025-2026 |access-date=3 June 2026}}</ref>
+|}
+
+===African player of the season===
+{| class="wikitable"
+|-
+!width="80"|Season
+! Recipient
+! Club
+! {{Abbr|Ref.|Reference}}
+|-
+| align=center|[[2013–14 La Liga|2013–14]]
+| {{flagicon|ALG}} [[Yacine Brahimi]] 
+| [[Granada CF|Granada]]
+|align=center|<ref name="2013–14"/>
+|-
+| align=center|[[2014–15 La Liga|2014–15]]
+| {{flagicon|ALG}} [[Sofiane Feghouli]] 
+| [[Valencia CF|Valencia]]
+|align=center|<ref name="2014–15"/>
+|-
+|align=center|[[2021–22 La Liga|2021–22]]
+| {{flagicon|MAR}} [[Yassine Bounou]] 
+| [[Sevilla FC|Sevilla]]
+|align=center|<ref>{{cite web |title=The MVP african 2021/22|publisher=Morocco World News |date=15 June 2022 
+|url=https://www.moroccoworldnews.com/2022/06/349712/moroccos-bounou-becomes-first-to-win-laliga-santander-african-mvp |access-date=15 June 2022}}</ref>
+|-
+|align=center|[[2022–23 La Liga|2022–23]]
+| {{flagicon|NGA}} [[Samuel Chukwueze]]
+| [[Villarreal CF|Villarreal]]
+|align=center|<ref>{{cite news |title=Villarreal CF’s Samuel Chukwueze is the 2022/2023 LaLiga Santander African MVP Award winner. |publisher=La Liga |date=6 June 2023 
+|url=https://www.laliga.com/en-GB/news/villarreal-cfs-samuel-chukwueze-is-the-2022-2023-laliga-santander-african-mvp-award-winner
+|access-date=26 June 2023}}</ref>
+|-
+|align=center|[[2023–24 La Liga|2023–24]]
+| {{flagicon|GHA}} [[Iñaki Williams]] 
+| [[Athletic Bilbao]]
+|align=center|<ref>{{cite news |title=Iñaki Williams wins the LALIGA EA SPORTS AFRICAN MVP AWARD |publisher=La Liga |date=21 May 2024 
+|url=https://www.laliga.com/en-GB/news/inaki-williams-wins-the-laliga-ea-sports-african-mvp-award |access-date=21 May 2024}}</ref>
+|-
+| align="center" |[[2024–25 La Liga|2024–25]]
+| {{flagicon|GHA}} [[Iñaki Williams]] (2)
+| [[Athletic Bilbao]]
+|align=center|<ref>{{cite news |title=Iñaki Williams wins LaLiga's African MVP award for second year in a row |url=https://www.athletic-club.eus/en/news/2025/05/28/inaki-williams-wins-laliga-s-african-mvp-award-for-second-year-in-a-rown/ |date=28 May 2025 |access-date=29 May 2025 |publisher=Athletic Bilbao}}</ref>
+|-
+| align="center" |[[2025–26 La Liga|2025–26]]
+| {{flagicon|SEN}} [[Pape Gueye]]
+| [[Villarreal CF|Villarreal]]
+|align=center|<ref>{{cite news |title=Villarreal CF’s Pape Gueye wins the SPORTY LALIGA MVP |publisher=La Liga |date=25 May 2026
+|url=https://www.laliga.com/en-GB/news/villarreal-cfs-pape-gueye-wins-the-sporty-laliga-mvp-voted-best-african-player-in-laliga-ea-sports-for-the-2025-26-season |access-date=5 June 2026}}</ref>
+|}
+
+===U23 Player of the season===
+{| class="wikitable"
+|-
+! width="80" |Season
+! Recipient
+! Club
+! {{Abbr|Ref.|Reference}}
+|-
+| align="center" |[[2023–24 La Liga|2023–24]]
+| {{flagicon|ESP}} [[Lamine Yamal]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref>{{cite news |title= OFFICIAL: FC Barcelona winners at the LALIGA Awards|publisher=FC Barcelona |date=28 May 2024|url= https://www.fcbarcelona.com/en/club/news/4029590/fc-barcelona-winners-at-the-laliga-awards|access-date=28 May 2024}}</ref>
+|-
+| align="center" |[[2024–25 La Liga|2024–25]]
+| {{flagicon|ESP}} [[Lamine Yamal]] (2)
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref>{{cite news |title=Lamine Yamal, LALIGA EA SPORTS Best Under-23 Player 2024/2025 |publisher=La Liga |date=5 June 2025 |url=https://www.laliga.com/en-GB/news/lamine-yamal-laliga-ea-sports-best-under-23-player-2024-2025 |access-date=5 June 2025}}</ref>
+|-
+| align="center" |[[2025–26 La Liga|2025–26]]
+| {{flagicon|ESP}} [[Carlos Espí]] 
+| [[Levante UD|Levante]]
+|align=center|<ref>{{cite news |title=Carlos Espí, LALIGA EA SPORTS 2025/2026 U-23 Player of the Year|publisher=La Liga |date=4 June 2026 |url=https://www.laliga.com/en-GB/news/carlos-espi-laliga-ea-sports-2025-2026-u-23-player-of-the-year |access-date=4 June 2026}}</ref>
+|}
+
+===Goal of the season===
+{| class="wikitable"
+|-
+! width="80" |Season
+! Recipient
+! Club
+! Score
+! Against
+! Date
+! {{Abbr|Ref.|Reference}}
+|-
+| align="center" |[[2013–14 La Liga|2013–14]]
+| {{flagicon|POR}} [[Cristiano Ronaldo]]
+| [[Real Madrid CF|Real Madrid]]
+|align=center|'''2'''–2
+| [[Valencia CF|Valencia]]
+| 4 May 2014
+|align=center|<ref>{{cite news|title=Cristiano Ronaldo, winner of the 'Best Goal in the 2013-14 Liga BBVA'|publisher=LaLiga|date=27 October 2014|url=https://www.laliga.com/en-GB/news/cristiano-ronaldo-winner-of-the-best-goal-in-the-2013-14-liga-bbva|access-date=9 September 2026}}</ref>
+|-
+| align="center" |[[2023–24 La Liga|2023–24]]
+| {{flagicon|ESP}} [[Jesús Areso]]
+| [[CA Osasuna|Osasuna]]
+|align=center|'''3'''–2
+| [[Getafe CF|Getafe]]
+| 21 January 2024
+|align=center|<ref name="LaLiga Awards">{{cite news|title=All the Winners of the 2023-2024 LaLiga Awards!|publisher=beIN SPORTS |date=28 May 2024 |url=https://www.beinsports.com/en-us/soccer/articles-video/all-the-winners-of-the-2023-2024-laliga-awards-2024-05-28|access-date=28 May 2024}}</ref>
+|-
+| align="center" |[[2024–25 La Liga|2024–25]]
+| {{flagicon|CRO}} [[Luka Sučić]]
+| [[Real Sociedad]]
+|align=center|'''1'''–1
+| [[Atlético Madrid]]
+| 6 October 2024
+|align=center|<ref>{{cite news |title=Luka Sučić, Best Goal of LALIGA EA SPORTS 2024/2025 |publisher=La Liga |date=3 June 2025 |url=https://www.laliga.com/en-GB/news/luka-sucic-best-goal-in-laliga-ea-sports-2024-2025 |access-date=3 June 2025}}</ref>
+|-
+| align="center" |[[2025–26 La Liga|2025–26]]
+| {{flagicon|TUR}} [[Arda Güler]]
+| [[Real Madrid CF|Real Madrid]]
+|align=center|'''4'''–1
+| [[Elche CF|Elche]]
+| 14 March 2026
+|align=center|<ref>{{cite news |title=Arda Güler, LALIGA EA SPORTS Goal of the Season 2025/26 |publisher=La Liga |date=3 June 2026 |url=https://www.laliga.com/en-GB/news/arda-guler-laliga-ea-sports-goal-of-the-season-2025-26 |access-date=4 June 2026}}</ref>
+|}
+
+===Save of the season===
+{| class="wikitable"
+|-
+! width="80" |Season
+! Recipient
+! Club
+! Against
+! Date
+! {{Abbr|Ref.|Reference}}
+|-
+| align="center" |[[2024–25 La Liga|2024–25]]
+| {{flagicon|SVN}} [[Jan Oblak]]
+| [[Atlético Madrid]]
+| [[Real Sociedad]]
+| 6 October 2024
+|align=center|<ref>{{cite news |title=Jan Oblak, Best Save of LALIGA EA SPORTS 2024/2025 |publisher=La Liga |date=4 June 2025 |url=https://www.laliga.com/en-GB/news/jan-oblak-best-save-in-laliga-ea-sports-2024-2025 |access-date=4 June 2025}}</ref>
+|-
+| align="center" |[[2025–26 La Liga|2025–26]]
+| {{flagicon|ESP}} [[Joan Garcia]]
+| [[FC Barcelona|Barcelona]]
+| [[RCD Espanyol|Espanyol]]
+| 3 January 2026
+|align=center|<ref>{{cite news |title=Joan Garcia, Best Save of the 2025/2026 LALIGA EA SPORTS Season |publisher=La Liga |date=5 June 2026 |url=https://www.laliga.com/en-GB/news/joan-garcia-best-save-of-the-2025-2026-laliga-ea-sports-season |access-date=5 June 2026}}</ref>
+|}
+
+===Team of the season===
+{| class="wikitable"
+|-
+!width="80" rowspan="2"|Season
+!colspan="4"|Position
+|-
+!style="background-color: #eedd82"|Goalkeeper
+!style="background-color: #eedd82"|Defenders
+!style="background-color: #eedd82"|Midfielders
+!style="background-color: #eedd82"|Forwards
+|- 
+|align="center"|[[2013–14 La Liga|2013–14]]<ref>{{cite web |title=The Liga BBVA team of the season |publisher=Liga de Fútbol Profesional |date=19 May 2014 |url=http://www.laliga.es/en/news/the-liga-bbva-team-of-the-season |accessdate=8 March 2016 |archive-url=https://web.archive.org/web/20181205133841/https://www.laliga.es/en/news/the-liga-bbva-team-of-the-season |archive-date=5 December 2018 |url-status=dead }}</ref>
+|{{flagicon|BEL}} [[Thibaut Courtois]] {{small|([[Atlético Madrid]])}}
+|{{flagicon|BRA}} [[Filipe Luís]] {{small|([[Atlético Madrid]])}} <br>{{flagicon|FRA}} [[Aymeric Laporte]] {{small|([[Athletic Bilbao]])}} <br>{{flagicon|URU}} [[Diego Godín]] {{small|([[Atlético Madrid]])}} <br>{{flagicon|ESP}} [[Juanfran (footballer, born 1985)|Juanfran]] {{small|([[Atlético Madrid]])}}
+|{{flagicon|ESP}} [[Ander Iturraspe]] {{small|([[Athletic Bilbao]])}} <br>{{flagicon|ESP}} [[Gabi (footballer, born 1983)|Gabi]] {{small|([[Atlético Madrid]])}} <br>{{flagicon|ESP}} [[Koke (footballer, born 1992)|Koke]] {{small|([[Atlético Madrid]])}} <br>{{flagicon|CRO}} [[Ivan Rakitić]] {{small|([[Sevilla FC|Sevilla]])}}
+|{{flagicon|ESP}} [[Diego Costa]] {{small|([[Atlético Madrid]])}} <br>{{flagicon|POR}} [[Cristiano Ronaldo]] {{small|([[Real Madrid CF|Real Madrid]])}}
+|- 
+|align="center"|[[2014–15 La Liga|2014–15]]<ref>{{cite web |title=The 2014–15 Liga BBVA Ideal XI |publisher=Liga de Fútbol Profesional |date=15 June 2015 |url=http://www.laliga.es/en/news/the-201415-liga-bbva-ideal-xi |accessdate=8 March 2016 |archive-url=https://web.archive.org/web/20180915085526/http://www.laliga.es/en/news/the-201415-liga-bbva-ideal-xi |archive-date=15 September 2018 |url-status=dead }}</ref>
+|{{flagicon|CHI}} [[Claudio Bravo]] {{small|([[FC Barcelona|Barcelona]])}}
+|{{flagicon|ESP}} [[Jordi Alba]] {{small|([[FC Barcelona|Barcelona]])}} <br>{{flagicon|ARG}} [[Nicolás Otamendi]] {{small|([[Valencia CF|Valencia]])}} <br>{{flagicon|ESP}} [[Gerard Piqué]] {{small|([[FC Barcelona|Barcelona]])}} <br>{{flagicon|BRA}} [[Dani Alves]] {{small|([[FC Barcelona|Barcelona]])}}
+|{{flagicon|POL}} [[Grzegorz Krychowiak]] {{small|([[Sevilla FC|Sevilla]])}} <br>{{flagicon|CRO}} [[Ivan Rakitić]] {{small|([[FC Barcelona|Barcelona]])}} <br>{{flagicon|COL}} [[James Rodríguez]] {{small|([[Real Madrid CF|Real Madrid]])}}
+|{{flagicon|POR}} [[Cristiano Ronaldo]] {{small|([[Real Madrid CF|Real Madrid]])}} <br>{{flagicon|FRA}} [[Antoine Griezmann]] {{small|([[Athletico Madrid]])}} <br>{{flagicon|ARG}} [[Lionel Messi]] {{small|([[FC Barcelona|Barcelona]])}}
+|- 
+|align="center"|[[2015–16 La Liga|2015–16]]<ref>{{cite web |title=The Liga BBVA 2015–16 Team of the Season |publisher=Liga de Fútbol Profesional |date=1 June 2016 |url=http://www.laliga.es/en/news/the-liga-bbva-201516-team-of-the-season |accessdate=4 June 2016 |archive-url=https://web.archive.org/web/20181118134749/http://www.laliga.es/en/news/the-liga-bbva-201516-team-of-the-season |archive-date=18 November 2018 |url-status=dead }}</ref>
+|{{flagicon|SVN}} [[Jan Oblak]] {{small|([[Atlético Madrid]])}}
+|{{flagicon|BRA}} [[Marcelo (footballer, born 1988)|Marcelo]] {{small|([[Real Madrid CF|Real Madrid]])}} <br>{{flagicon|URU}} [[Diego Godín]] {{small|([[Atlético Madrid]])}} <br>{{flagicon|ESP}} [[Gerard Piqué]] {{small|([[FC Barcelona|Barcelona]])}} <br>{{flagicon|ESP}} [[Sergio Ramos]] {{small|([[Real Madrid CF|Real Madrid]])}}
+|{{flagicon|ESP}} [[Andrés Iniesta]] {{small|([[FC Barcelona|Barcelona]])}} <br>{{flagicon|ESP}} [[Sergio Busquets]] {{small|([[FC Barcelona|Barcelona]])}} <br>{{flagicon|CRO}} [[Luka Modrić]] {{small|([[Real Madrid CF|Real Madrid]])}} 
+|{{flagicon|POR}} [[Cristiano Ronaldo]] {{small|([[Real Madrid CF|Real Madrid]])}} <br>{{flagicon|Uruguay }} [[Luis Suárez (Uruguayan footballer)|Luis Suárez]] {{small|([[FC Barcelona|Barcelona]])}} <br>{{flagicon|ARG}} [[Lionel Messi]] {{small|([[FC Barcelona|Barcelona]])}} 
+|-
+|align="center"|[[2021–22 La Liga|2021–22]]<ref>{{cite web |title=The 2021-22 La Liga Team of the Season |publisher=Liga de Fútbol Profesional |date=26 May 2022 |url=https://newsletter.laliga.es/global-futbol/laliga-and-ea-sports-award-the-15-best-players-of-the-season-in-laliga-santander-with-the-fifa-22-team-of-the-season |accessdate=26 May 2022 |archive-date=29 November 2022 |archive-url=https://web.archive.org/web/20221129181529/https://newsletter.laliga.es/global-futbol/laliga-and-ea-sports-award-the-15-best-players-of-the-season-in-laliga-santander-with-the-fifa-22-team-of-the-season |url-status=dead }}</ref>
+|{{flagicon|BEL}} [[Thibaut Courtois]] {{small|([[Real Madrid CF|Real Madrid]])}}
+|{{flagicon|ARG}} [[Marcos Acuña]] {{small|([[Sevilla FC|Sevilla]])}} <br>{{flagicon|AUT}} [[David Alaba]] {{small|([[Real Madrid CF|Real Madrid]])}} <br>{{flagicon|FRA}} [[Jules Koundé]] {{small|([[Sevilla FC|Sevilla]])}} <br>{{flagicon|BRA}} [[Éder Militão]] {{small|([[Real Madrid CF|Real Madrid]])}} <br>{{flagicon|URU}} [[Ronald Araújo]] {{small|([[FC Barcelona|Barcelona]])}}
+|{{flagicon|ESP}} [[Sergio Canales]] {{small|([[Real Betis]])}} <br>{{flagicon|FRA}} [[Nabil Fekir]] {{small|([[Real Betis]])}} <br>{{flagicon|CRO}} [[Luka Modrić]] {{small|([[Real Madrid CF|Real Madrid]])}} <br>{{flagicon|ESP}} [[Iker Muniain]] {{small|([[Athletic Bilbao]])}} <br>{{flagicon|ESP}} [[Pedri]] {{small|([[FC Barcelona|Barcelona]])}}
+|{{flagicon|FRA}} [[Karim Benzema]] {{small|([[Real Madrid CF|Real Madrid]])}} <br>{{flagicon|ESP}} [[Raúl de Tomás]] {{small|([[RCD Espanyol|Espanyol]])}} <br>{{flagicon|POR}} [[João Félix]] {{small|([[Atlético Madrid]])}} <br>{{flagicon|BRA}} [[Vinícius Júnior]] {{small|([[Real Madrid CF|Real Madrid]])}}
+|-
+|align="center"|[[2022–23 La Liga|2022–23]]<ref>{{cite news|url=https://www.laliga.com/noticias/los-premios-team-of-the-season-de-ea-sportstm-y-laliga-revelan-a-los-mejores-15-jugadores-de-la-temporada |title=Los Premios 'Team Of The Season' de EA SPORTSTM y LaLiga revelan a los mejores 15 jugadores de la temporada |trans-title=The EA SPORTSTM and LaLiga 'Team Of The Season' Awards reveal the best 15 players of the season |date=19 May 2023|access-date=21 May 2023|publisher=La Liga}}</ref>
+|{{flagicon|GER}} [[Marc-André ter Stegen]] {{small|([[FC Barcelona|Barcelona]])}}
+|{{flagicon|ESP}} [[Alejandro Balde]] {{small|([[FC Barcelona|Barcelona]])}} <br>{{flagicon|FRA}} [[Jules Koundé]] {{small|([[FC Barcelona|Barcelona]])}} <br>{{flagicon|BRA}} [[Éder Militão]] {{small|([[Real Madrid CF|Real Madrid]])}} <br>{{flagicon|ESP}} [[David García (footballer, born 1994)|David García]] {{small|([[CA Osasuna|Osasuna]])}} <br>{{flagicon|ARG}} [[Nahuel Molina]] {{small|([[Atlético Madrid]])}}
+|{{flagicon|ESP}} [[Gabri Veiga]] {{small|([[Celta Vigo]])}} <br>{{flagicon|URU}} [[Federico Valverde]] {{small|([[Real Madrid CF|Real Madrid]])}} <br>{{flagicon|ESP}} [[Mikel Merino]] {{small|([[Real Sociedad]])}} <br>{{flagicon|ESP}} [[Pedri]] {{small|([[FC Barcelona|Barcelona]])}} <br>{{flagicon|CRO}} [[Luka Modrić]] {{small|([[Real Madrid CF|Real Madrid]])}}
+|{{flagicon|FRA}} [[Antoine Griezmann]] {{small|([[Atlético Madrid]])}} <br>{{flagicon|FRA}} [[Karim Benzema]] {{small|([[Real Madrid CF|Real Madrid]])}} <br>{{flagicon|POL}} [[Robert Lewandowski]] {{small|([[FC Barcelona|Barcelona]])}} <br>{{flagicon|BRA}} [[Vinícius Júnior]] {{small|([[Real Madrid CF|Real Madrid]])}}
+|-
+|align="center"|[[2023–24 La Liga|2023–24]]<ref>{{cite news|title=Los Premios ‘Team Of The Season’ de LALIGA y EA SPORTS desvelan los 15 mejores jugadores de la temporada|url=https://www.laliga.com/noticias/los-premios-team-of-the-season-de-laliga-y-ea-sports-desvelan-los-15-mejores-jugadores-de-la-temporada|language=es|date=17 May 2024|access-date=17 May 2024|publisher=La Liga}}</ref>
+|{{flagicon|ESP}} [[Unai Simón]] {{small|([[Athletic Bilbao]])}}
+|{{flagicon|ESP}} [[Miguel Gutiérrez (footballer, born 2001)|Miguel Gutiérrez]] {{small|([[Girona FC|Girona]])}} <br>{{flagicon|GER}} [[Antonio Rüdiger]] {{small|([[Real Madrid CF|Real Madrid]])}} <br>{{flagicon|URU}} [[Ronald Araújo]] {{small|([[FC Barcelona|Barcelona]])}} <br>{{flagicon|ESP}} [[Dani Carvajal]] {{small|([[Real Madrid FC|Real Madrid]])}}
+|{{flagicon|ENG}} [[Jude Bellingham]] {{small|([[Real Madrid CF|Real Madrid]])}} <br>{{flagicon|URU}} [[Federico Valverde]] {{small|([[Real Madrid CF|Real Madrid]])}} <br>{{flagicon|ESP}} [[Isco]] {{small|([[Real Betis]])}} <br>{{flagicon|GER}} [[İlkay Gündoğan]] {{small|([[FC Barcelona|Barcelona]])}} <br>{{flagicon|ESP}} [[Aleix García]] {{small|([[Girona FC|Girona]])}}
+|{{flagicon|FRA}} [[Antoine Griezmann]] {{small|([[Atlético Madrid]])}} <br>{{flagicon|UKR}} [[Artem Dovbyk]] {{small|([[Girona FC|Girona]])}} <br>{{flagicon|BRA}} [[Savinho]] {{small|([[Girona FC|Girona]])}} <br>{{flagicon|POL}} [[Robert Lewandowski]] {{small|([[FC Barcelona|Barcelona]])}} <br>{{flagicon|BRA}} [[Vinícius Júnior]] {{small|([[Real Madrid CF|Real Madrid]])}}
+|-
+| align="center" |[[2024–25 La Liga|2024–25]]<ref>{{cite web |date=7 May 2025 |title=LALIGA EA SPORTS Team of the Season - FC 25 Ultimate Team™ |url=https://www.ea.com/games/ea-sports-fc/fc-25/tots/laliga |access-date=6 June 2025 |publisher=Electronic Arts Inc.}}</ref>
+|{{flagicon|ESP}} [[Joan Garcia]] {{small|([[RCD Espanyol|Espanyol]])}}
+|{{flagicon|GER}} [[Antonio Rüdiger]] {{small|([[Real Madrid CF|Real Madrid]])}} <br>{{flagicon|ESP}} [[Iñigo Martínez]] {{small|([[FC Barcelona|Barcelona]])}} <br>{{flagicon|ESP}} [[Daniel Vivian (footballer)|Daniel Vivian]] {{small|([[Athletic Bilbao]])}}
+|{{flagicon|ESP}} [[Álex Baena]] {{small|([[Villarreal CF|Villarreal]])}} <br>{{flagicon|URU}} [[Federico Valverde]] {{small|([[Real Madrid CF|Real Madrid]])}} <br>{{flagicon|ENG}} [[Jude Bellingham]] {{small|([[Real Madrid CF|Real Madrid]])}} <br>{{flagicon|ESP}} [[Pedri]] {{small|([[FC Barcelona|Barcelona]])}} 
+|{{flagicon|BRA}} [[Raphinha]] {{small|([[FC Barcelona|Barcelona]])}}<br>{{flagicon|FRA}} [[Kylian Mbappé]] {{small|([[Real Madrid CF|Real Madrid]])}}<br>{{flagicon|ESP}} [[Lamine Yamal]] {{small|([[FC Barcelona|Barcelona]])}} 
+|-
+| align="center" |[[2025–26 La Liga|2025–26]]<ref>{{cite web |date=15 May 2026 |access-date=15 May 2026 |title=LALIGA EA SPORTS Team of the Season - FC 26 Ultimate Team™ |url=https://www.ea.com/games/ea-sports-fc/fc-26/tots/laliga|publisher=Electronic Arts Inc.}}</ref>
+|{{flagicon|ESP}} [[Joan Garcia]] {{small|([[FC Barcelona|Barcelona]])}}
+|{{flagicon|URU}} [[Santiago Mouriño]] {{small|([[Villarreal CF|Villarreal]])}} <br>{{flagicon|ESP}} [[Eric García (footballer, born 2001)|Eric García]] {{small|([[FC Barcelona|Barcelona]])}} <br>{{flagicon|ESP}} [[Marcos Llorente]] {{small|([[Atlético Madrid]])}} <br>{{flagicon|ESP}} [[Carlos Romero (footballer, born 2001)|Carlos Romero]] {{small|([[RCD Espanyol|Espanyol]])}}
+|{{flagicon|ESP}} [[Pedri]] {{small|([[FC Barcelona|Barcelona]])}}<br>{{flagicon|URU}} [[Federico Valverde]] {{small|([[Real Madrid CF|Real Madrid]])}}<br>{{flagicon|FRA}} [[Aurélien Tchouaméni]] {{small|([[Real Madrid CF|Real Madrid]])}}
+|{{flagicon|KOS}} [[Vedat Muriqi]] {{small|([[RCD Mallorca|Mallorca]])}}<br>{{flagicon|FRA}} [[Kylian Mbappé]] {{small|([[Real Madrid CF|Real Madrid]])}}<br>{{flagicon|ESP}} [[Lamine Yamal]] {{small|([[FC Barcelona|Barcelona]])}} 
+|}
+
+== Monthly awards ==
+=== Player of the month ===
+{{main|La Liga Player of the Month}}
+
+=== U23 Player of the month ===
+{{main|La Liga U23 Player of the Month}}
+
+=== Manager of the month ===
+{{main|La Liga Manager of the Month}}
+
+=== Goal of the month ===
+{{Main|La Liga Goal of the Month}}
+
+=== Save of the month ===
+{{Main|La Liga Save of the Month}}
+
+==Discontinued awards==
+===Best Forward===
+{| class="wikitable"
+|-
+!width="80"|Season
+! Recipient
+! Club
+! {{Abbr|Ref.|Reference}}
+|-
+| align=center|[[2008–09 La Liga|2008–09]]
+| {{flagicon|ARG}} [[Lionel Messi]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2009–10 La Liga|2009–10]]
+| {{flagicon|ARG}} [[Lionel Messi]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2010–11 La Liga|2010–11]]
+| {{flagicon|ARG}} [[Lionel Messi]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2011–12 La Liga|2011–12]]
+| {{flagicon|ARG}} [[Lionel Messi]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2012–13 La Liga|2012–13]]
+| {{flagicon|ARG}} [[Lionel Messi]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="2012–13"/>
+|-
+| align=center|[[2013–14 La Liga|2013–14]]
+| {{flagicon|POR}} [[Cristiano Ronaldo]] 
+| [[Real Madrid CF|Real Madrid]]
+|align=center|<ref name="2013–14"/>
+|-
+| align=center|[[2014–15 La Liga|2014–15]]
+| {{flagicon|ARG}} [[Lionel Messi]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="2014–15"/>
+|-
+| align=center|[[2015–16 La Liga|2015–16]]
+| {{flagicon|ARG}} [[Lionel Messi]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="2015–16"/>
+|}
+
+===Goalkeeper of the season===
+{| class="wikitable"
+|-
+! width="80" |Season
+! Recipient
+! Club
+! {{Abbr|Ref.|Reference}}
+|-
+| align=center|[[2008–09 La Liga|2008–09]]
+| {{flagicon|ESP}} [[Iker Casillas]] 
+| [[Real Madrid CF|Real Madrid]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2009–10 La Liga|2009–10]]
+| {{flagicon|ESP}} [[Víctor Valdés]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2010–11 La Liga|2010–11]]
+| {{flagicon|ESP}} [[Víctor Valdés]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2011–12 La Liga|2011–12]]
+| {{flagicon|ESP}} [[Iker Casillas]] 
+| [[Real Madrid CF|Real Madrid]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2012–13 La Liga|2012–13]]
+| {{flagicon|BEL}} [[Thibaut Courtois]] 
+| [[Atlético Madrid]]
+|align=center|<ref name="2012–13"/>
+|-
+| align=center|[[2013–14 La Liga|2013–14]]
+| {{flagicon|CRC}} [[Keylor Navas]] 
+| [[Levante UD|Levante]]
+|align=center|<ref name="2013–14"/>
+|-
+| align=center|[[2014–15 La Liga|2014–15]]
+| {{flagicon|CHI}} [[Claudio Bravo]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="2014–15"/>
+|-
+| align=center|[[2015–16 La Liga|2015–16]]
+| {{flagicon|Slovenia}} [[Jan Oblak]] 
+| [[Atlético Madrid]]
+|align=center|<ref name="2015–16"/>
+|}
+
+===Best Attacking Midfielder===
+{| class="wikitable"
+|-
+!width="80"|Season
+! Recipient
+! Club
+! {{Abbr|Ref.|Reference}}
+|-
+| align=center|[[2008–09 La Liga|2008–09]]
+| {{flagicon|ESP}} [[Andrés Iniesta]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2009–10 La Liga|2009–10]]
+| {{flagicon|ESP}} [[Jesús Navas]] 
+| [[Sevilla FC|Sevilla]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2010–11 La Liga|2010–11]]
+| {{flagicon|ESP}} [[Andrés Iniesta]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2011–12 La Liga|2011–12]]
+| {{flagicon|ESP}} [[Andrés Iniesta]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2012–13 La Liga|2012–13]]
+| {{flagicon|ESP}} [[Andrés Iniesta]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="2012–13"/>
+|-
+| align=center|[[2013–14 La Liga|2013–14]]
+| {{flagicon|ESP}} [[Andrés Iniesta]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="2013–14"/>
+|}
+
+===Best Midfielder===
+{| class="wikitable"
+|-
+!width="80"|Season
+! Recipient
+! Club
+! {{Abbr|Ref.|Reference}}
+|-
+| align=center|[[2008–09 La Liga|2008–09]]
+| {{flagicon|ESP}} [[Xavi (footballer, born 1980)|Xavi]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2009–10 La Liga|2009–10]]
+| {{flagicon|ESP}} [[Xavi (footballer, born 1980)|Xavi]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2010–11 La Liga|2010–11]]
+| {{flagicon|ESP}} [[Xavi (footballer, born 1980)|Xavi]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2011–12 La Liga|2011–12]]
+| {{flagicon|ESP}} [[Xabi Alonso]] 
+| [[Real Madrid CF|Real Madrid]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2012–13 La Liga|2012–13]]
+| {{flagicon|ESP}} [[Asier Illarramendi]] 
+| [[Real Sociedad]]
+|align=center|<ref name="2012–13"/>
+|-
+| align=center|[[2013–14 La Liga|2013–14]]
+| {{flagicon|CRO}} [[Luka Modrić]] 
+| [[Real Madrid CF|Real Madrid]]
+|align=center|<ref name="2013–14"/>
+|-
+| align=center|[[2014–15 La Liga|2014–15]]
+| {{flagicon|COL}} [[James Rodríguez]] 
+| [[Real Madrid CF|Real Madrid]]
+|align=center|<ref name="2014–15"/>
+|-
+| align=center|[[2015–16 La Liga|2015–16]]
+| {{flagicon|CRO}} [[Luka Modrić]] 
+| [[Real Madrid CF|Real Madrid]]
+|align=center|<ref name="2015–16"/>
+|}
+
+===Best Defender===
+{| class="wikitable"
+|-
+!width="80"|Season
+! Recipient
+! Club
+! {{Abbr|Ref.|Reference}}
+|-
+| align=center|[[2008–09 La Liga|2008–09]]
+| {{flagicon|BRA}} [[Dani Alves]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2009–10 La Liga|2009–10]]
+| {{flagicon|ESP}} [[Gerard Piqué]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2010–11 La Liga|2010–11]]
+| {{flagicon|FRA}} [[Eric Abidal]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2011–12 La Liga|2011–12]]
+| {{flagicon|ESP}} [[Sergio Ramos]] 
+| [[Real Madrid CF|Real Madrid]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2012–13 La Liga|2012–13]]
+| {{flagicon|ESP}} [[Sergio Ramos]] 
+| [[Real Madrid CF|Real Madrid]]
+|align=center|<ref name="2012–13"/>
+|-
+| align=center|[[2013–14 La Liga|2013–14]]
+| {{flagicon|ESP}} [[Sergio Ramos]] 
+| [[Real Madrid CF|Real Madrid]]
+|align=center|<ref name="2013–14"/>
+|-
+| align=center|[[2014–15 La Liga|2014–15]]
+| {{flagicon|ESP}} [[Sergio Ramos]] 
+| [[Real Madrid CF|Real Madrid]]
+|align=center|<ref name="2014–15"/>
+|-
+| align=center|[[2015–16 La Liga|2015–16]]
+| {{flagicon|URU}} [[Diego Godín]] 
+| [[Atlético Madrid]]
+|align=center|<ref name="2015–16"/>
+|}
+
+===Fair Play===
+{| class="wikitable"
+|-
+!width="80"|Season
+! Recipient
+! Club
+! {{Abbr|Ref.|Reference}}
+|-
+| align=center|[[2008–09 La Liga|2008–09]]
+| {{flagicon|ESP}} [[Juan Carlos Valerón]] 
+| [[Deportivo de La Coruña|Deportivo La Coruña]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2009–10 La Liga|2009–10]]
+| {{flagicon|ESP}} [[Marcos Senna]] 
+| [[Villarreal CF|Villarreal]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2010–11 La Liga|2010–11]]
+| {{flagicon|ESP}} [[Alberto Rivera (footballer)|Alberto Rivera]] 
+| [[Sporting de Gijón|Sporting Gijón]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2011–12 La Liga|2011–12]]
+| {{flagicon|ESP}} [[Carles Puyol]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2012–13 La Liga|2012–13]]
+| {{flagicon|ESP}} [[Iker Casillas]] 
+| [[Real Madrid CF|Real Madrid]]
+|align=center|<ref name="2012–13"/>
+|-
+| align=center|[[2013–14 La Liga|2013–14]]
+| {{flagicon|CRO}} [[Ivan Rakitić]] 
+| [[Sevilla FC|Sevilla]]
+|align=center|<ref name="2013–14"/>
+|}
+
+===Breakthrough Player===
+{| class="wikitable"
+|-
+!width="80"|Season
+! Recipient
+! Club
+! {{Abbr|Ref.|Reference}}
+|-
+| align=center|[[2008–09 La Liga|2008–09]]
+| {{flagicon|ESP}} [[Sergio Busquets]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2009–10 La Liga|2009–10]]
+| {{flagicon|ESP}} [[Pedro (footballer, born 1987)|Pedro]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2010–11 La Liga|2010–11]]
+| {{flagicon|ESP}} [[Iker Muniain]] 
+| [[Athletic Bilbao]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2011–12 La Liga|2011–12]]
+| {{flagicon|ESP}} [[Isco]] 
+| [[Málaga CF|Málaga]]
+|align=center|<ref name="ABC"/>
+|-
+| align=center|[[2012–13 La Liga|2012–13]]
+| {{flagicon|ESP}} [[Asier Illarramendi]] 
+| [[Real Sociedad]]
+|align=center|<ref name="2012–13"/>
+|-
+| align=center|[[2013–14 La Liga|2013–14]]
+| {{flagicon|BRA}} [[Rafinha (footballer, born February 1993)|Rafinha]] 
+| [[RC Celta de Vigo|Celta Vigo]]
+|align=center|<ref name="2013–14"/>
+|-
+| align=center|[[2015–16 La Liga|2015–16]]
+| {{flagicon|ESP}} [[Marco Asensio]] 
+| [[RCD Espanyol|Espanyol]]
+|align=center|<ref name="2015–16"/>
+|}
+
+===Best American Player===
+{| class="wikitable"
+|-
+!width="80"|Season
+! Recipient
+! Club
+! {{Abbr|Ref.|Reference}}
+|-
+| align=center|[[2013–14 La Liga|2013–14]]
+| {{flagicon|COL}} [[Carlos Bacca]] 
+| [[Sevilla FC|Sevilla]]
+|align=center|<ref name="2013–14"/>
+|-
+| align=center|[[2014–15 La Liga|2014–15]]
+| {{flagicon|BRA}} [[Neymar]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="2014–15"/>
+|}
+
+===Fans' Five-Star Player===
+{| class="wikitable"
+|-
+!width="80"|Season
+! Recipient
+! Club
+! {{Abbr|Ref.|Reference}}
+|-
+| align=center|[[2014–15 La Liga|2014–15]]
+| {{flagicon|POR}} [[Cristiano Ronaldo]] 
+| [[Real Madrid CF|Real Madrid]]
+|align=center|<ref name="2014–15"/>
+|-
+| align=center|[[2015–16 La Liga|2015–16]]
+| {{flagicon|FRA}} [[Antoine Griezmann]] 
+| [[Atlético Madrid]]
+|align=center|<ref name="2015–16"/>
+|}
+
+===Play of the Month===
+
+{| class="wikitable"
+|+Key
+|-
+!scope="row"|''Italics''
+|[[Home (sports)|Home team]]
+|}
+{| class="wikitable sortable"
+|-
+!Month
+!Year
+!Player(s)
+!Club
+!Score{{efn|The score at the time of the play. Player's club's score listed first.}}
+!Opponent
+!Date
+!class="unsortable"|Ref.
+|-
+|{{sort|8|August}}
+|align=center|<span style="display:none">2023.8</span><span class="anchor" id="2023–24"></span>[[2023–24 La Liga|2023]]
+|{{flagicon|ESP}} [[Nico Williams]]<br>{{flagicon|ESP}} [[Gorka Guruzeta]]
+|[[Athletic Bilbao]]
+|align=center|'''2'''–0
+|''[[CA Osasuna|Osasuna]]''
+|19 August 2023
+|align="center"|<ref>{{cite news|title=Nico Williams and Gorka Guruzeta, LALIGA EA SPORTS Best Play of August|url=https://www.laliga.com/en-GB/news/nico-williams-and-gorka-guruzeta-laliga-ea-sports-best-play-of-august|publisher=La Liga|date=8 September 2023|access-date=8 September 2023}}</ref>
+|-
+|{{sort|9|September}}
+|align=center|<span style="display:none">2023.9</span><span class="anchor" id="2023–24"></span>[[2023–24 La Liga|2023]]
+|{{flagicon|URU}} [[Federico Valverde]]<br>{{flagicon|ESP}} [[Fran García (footballer, born 1999)|Fran García]]
+|''[[Real Madrid CF|Real Madrid]]''
+|align=center|'''1'''–1
+|[[Real Sociedad]]
+|17 September 2023
+|align="center"|<ref>{{cite news|url=https://www.laliga.com/en-GB/news/fede-valverde-and-fran-garcia-win-laliga-ea-sports-move-of-the-month-for-september|title=Fede Valverde and Fran Garcia win LALIGA EA SPORTS Move of the Month for September|date=6 October 2023|access-date=6 October 2023|publisher=La Liga}}</ref>
+|-
+|{{sort|10|October}}
+|align=center|<span style="display:none">2023.10</span><span class="anchor" id="2023–24"></span>[[2023–24 La Liga|2023]]
+|{{flagicon|ESP}} [[Gerard Gumbau]]<br>{{flagicon|ESP}} [[Bryan Zaragoza]]
+|''[[Granada CF|Granada]]''
+|align=center|'''2'''–0
+|[[FC Barcelona|Barcelona]]
+|8 October 2023
+|align="center"|<ref>{{cite news|url=https://www.laliga.com/en-GB/news/gumbau-and-bryan-zaragoza-win-laliga-ea-sports-best-play-for-october|title= Gumbau and Bryan Zaragoza win LALIGA EA SPORTS Best Play for October|date=2 November 2023|access-date=2 November 2023|publisher=La Liga}}</ref>
+|-
+|{{sort|11|November}}
+|align=center|<span style="display:none">2023.11</span><span class="anchor" id="2023–24"></span>[[2023–24 La Liga|2023]]
+|{{flagicon|ESP}} [[Alberto Moleiro]]<br>{{flagicon|ESP}} [[Kirian Rodríguez]]
+|''[[UD Las Palmas|Las Palmas]]''
+|align=center|'''1'''–0
+|[[Atlético Madrid]]
+|3 November 2023
+|align="center"|<ref>{{cite news|url=https://www.laliga.com/en-GB/news/alberto-moleiro-and-kirian-rodriguez-win-laliga-ea-sports-best-play-for-november|title= Alberto Moleiro and Kirian Rodríguez win LALIGA EA SPORTS Best Play for November|date=27 November 2023|access-date=27 November 2023|publisher=La Liga}}</ref>
+|-
+|{{sort|12|December}}
+|align=center|<span style="display:none">2023.12</span><span class="anchor" id="2023–24"></span>[[2023–24 La Liga|2023]]
+|{{flagicon|ESP}} [[Nico Williams]]<br>{{flagicon|ESP}} [[Iñigo Lekue]]
+|''[[Athletic Bilbao]]''
+|align=center|'''2'''–0
+|[[Atlético Madrid]]
+|16 December 2023
+|align="center"|<ref>{{cite news|url=https://www.laliga.com/en-GB/news/nico-williams-and-inigo-lekue-win-laliga-ea-sports-move-of-the-month-for-december|title= Nico Williams and Iñigo Lekue win LALIGA EA SPORTS Move of the Month for December|publisher=La Liga|date=6 January 2024|access-date=6 January 2024}}</ref>
+|-
+|{{sort|1|January}}
+|align=center|<span style="display:none">2024.1</span><span class="anchor" id="2023–24"></span>[[2023–24 La Liga|2024]]
+|{{flagicon|ESP}} [[Ferran Torres]]<br>{{flagicon|POR}} [[João Félix]]
+|[[FC Barcelona|Barcelona]]
+|align=center|'''3'''–2
+|''[[Real Betis]]''
+|21 January 2024
+|align="center"|<ref>{{cite news|url=https://www.laliga.com/en-GB/news/ferran-torres-and-joao-felix-win-the-laliga-ea-sports-best-play-for-january|title= Ferran Torres and João Felix win the LALIGA EA SPORTS Best Play for January|publisher=La Liga|date=1 February 2024|access-date=1 February 2024}}</ref>
+|-
+|{{sort|2|February}}
+|align=center|<span style="display:none">2024.2</span><span class="anchor" id="2023–24"></span>[[2023–24 La Liga|2024]]
+|{{flagicon|ESP}} [[Álex Sola]]<br>{{flagicon|ESP}} [[Samu Omorodion]]
+|''[[Deportivo Alavés|Alavés]]''
+|align=center|'''1'''–2
+|[[FC Barcelona|Barcelona]]
+|3 February 2024
+|align="center"|<ref>{{cite news|url=https://www.laliga.com/en-GB/news/alex-sola-and-samu-omorodion-win-the-laliga-ea-sports-best-play-for-february|title= Alex Sola and Samu Omorodion win the LALIGA EA SPORTS Best Play for February|publisher=La Liga|date=29 February 2024|access-date=29 February 2024}}</ref>
+|-
+|{{sort|3|March}}
+|align=center|<span style="display:none">2024.3</span><span class="anchor" id="2023–24"></span>[[2023–24 La Liga|2024]]
+|{{flagicon|ESP}} [[Mikel Oyarzabal]]<br>{{flagicon|ESP}} [[Mikel Merino]]
+|''[[Real Sociedad]]''
+|align=center|'''2'''–0
+|[[Cádiz CF|Cádiz]]
+|15 March 2024
+|align="center"|<ref>{{cite news|url=https://www.laliga.com/en-GB/news/oyarzabal-and-merino-win-the-laliga-ea-sports-best-play-for-march|title=Oyarzabal and Merino win the LALIGA EA SPORTS Best Play for March|publisher=La Liga|date=28 March 2024|access-date=28 March 2024}}</ref>
+|-
+|{{sort|4|April}}
+|align=center|<span style="display:none">2024.4</span><span class="anchor" id="2023–24"></span>[[2023–24 La Liga|2024]]
+|{{flagicon|ESP}} [[Isco]]<br>{{flagicon|FRA}} [[Nabil Fekir]]
+|''[[Real Betis]]''
+|align=center|'''2'''–1
+|[[RC Celta de Vigo|Celta Vigo]]
+|12 April 2024
+|align="center"|<ref>{{cite news|url=https://www.laliga.com/en-GB/news/isco-and-fekir-win-the-laliga-ea-sports-best-play-for-april|publisher=La Liga|date=30 April 2024|title= Isco and Fekir win the LALIGA EA SPORTS Best Play for April|access-date=30 April 2024}}</ref>
+|}
+
+===Others===
+The following awards were only presented once:
+{| class="wikitable"
+|-
+!width="80"|Season
+! Award
+! Recipient
+! Club
+! {{Abbr|Ref.|Reference}}
+|-
+| align=center|[[2012–13 La Liga|2012–13]]
+| Most Valuable Player
+| {{flagicon|POR}} [[Cristiano Ronaldo]] 
+| [[Real Madrid CF|Real Madrid]]
+|align=center|<ref name="2012–13"/>
+|-
+| align=center|[[2015–16 La Liga|2015–16]]
+| World Player
+| {{flagicon|URU}} [[Luis Suárez (Uruguayan footballer)|Luis Suárez]] 
+| [[FC Barcelona|Barcelona]]
+|align=center|<ref name="2015–16"/>
+|}
+
+==See also==
+*[[Don Balón Award]]
+*[[Miguel Muñoz Trophy]]
+*[[Trofeo Alfredo Di Stéfano]]
+*[[Trofeo Aldo Rovira]]
+*[[Trofeo EFE]]
+*[[Ricardo Zamora Trophy]]
+*[[Pichichi Trophy]]
+*[[Zarra Trophy]]
+
+==References==
+'''Notes'''
+{{notelist}}
+
+'''Citations'''
+{{reflist|40em}}
+
+{{La Liga teamlist}}
+{{National Footballer of the Year}}
+{{La Liga Best Player of the Year}}
+
+[[Category:La Liga trophies and awards]]
+[[Category:Spanish football trophies and awards]]
+[[Category:2009 establishments in Spain]]
+[[Category:Awards established in 2009]]
+[[Category:Annual events in Spain]]

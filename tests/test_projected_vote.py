@@ -54,3 +54,23 @@ def test_every_fitted_feature_is_scored_in_sql():
     names = re.findall(r"'(\w+)', CAST", stack.group(2))
     assert int(stack.group(1)) == len(names)
     assert set(FEATURES) <= set(names)
+
+
+def test_award_input_joins_on_season_and_player():
+    from ballon_dor.projected_vote import FEATURES, feature_matrix
+
+    base = {f: "0.5" for f in FEATURES if f != "won_individual_award"}
+    rows = [{**base, "season": "2023", "player_id": "44"}, {**base, "season": "2024", "player_id": "44"}]
+    X = feature_matrix(rows, {(2023, 44)})
+    col = FEATURES.index("won_individual_award")
+    assert X[:, col].tolist() == [1.0, 0.0] and X[0, 0] == 0.5
+
+
+def test_award_ids_file_has_no_unexplained_gaps():
+    # every winner is linked, except ones an override places outside the pool
+    import csv
+
+    from ballon_dor.match_players import AWARDS_OUT
+
+    rows = list(csv.DictReader(open(AWARDS_OUT)))
+    assert rows and all(r["api_player_id"] or r["method"] == "override: outside the pool" for r in rows)
