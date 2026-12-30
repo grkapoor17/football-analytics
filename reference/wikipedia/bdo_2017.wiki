@@ -1,0 +1,199 @@
+{{Short description|Annual association football award event in France}}
+{{Use dmy dates|date=April 2024}}
+{{Infobox award
+| name          = 2017 Ballon d'Or
+| subheader     = <!-- or | current_awards = -->
+| image         = New Zealand-Portugal (14).jpg
+| image_size    = <!-- or | image_upright = -->
+| alt           = 
+| caption       = 2017 Ballon d'Or winner, Cristiano Ronaldo
+| awarded_for   = 
+| date          = {{start date|2017|12|07|df=y}}
+| location      = [[Paris]], France
+| country       = France
+| presenter     = ''[[France Football]]''
+| host          = 
+| former_name   = 
+| preshow_host  = 
+| acts          =
+| website       = {{URL|ballondor.com}}
+| runtime       = 
+| award1_type   = Won by 
+| award1_winner = {{flagicon|POR}} [[Cristiano Ronaldo]] (5th award) 
+| previous      = [[2016 Ballon d'Or|2016]]
+| main          = [[Ballon d'Or]]
+| next          = [[2018 Ballon d'Or|2018]]
+}}
+
+The '''2017 [[Ballon d'Or]]''' ({{lit|'''2017 Golden Ball'''}}), was the 62nd annual award recognising the best male footballer in the world for 2017. 
+
+[[Cristiano Ronaldo]] won the award for the fifth time on 7 December 2017, equalling the highest tally of Ballons d'Or in history at the time, sharing the record with [[Lionel Messi]].
+
+==Rankings==
+The thirty nominees for the award were announced on 9 October 2017.<ref>{{cite news|title=Revivez le fil rouge de la liste des 30 nommés pour le Ballon d'Or France Football 2017|url=https://www.francefootball.fr/news/Toute-la-journee-suivez-le-fil-rouge-consacre-a-la-liste-des-30-nommes-pour-le-ballon-d-or-france-football-2017/840848|website=France Football|access-date=9 October 2017|language=fr|date=9 October 2017|archive-date=10 October 2017|archive-url=https://web.archive.org/web/20171010010042/https://www.francefootball.fr/news/Toute-la-journee-suivez-le-fil-rouge-consacre-a-la-liste-des-30-nommes-pour-le-ballon-d-or-france-football-2017/840848|url-status=live}}</ref> The winner was announced on 7 December 2017.<ref>{{cite news|title=Le Ballon d'Or France Football sera dévoilé le jeudi 7 décembre sur la chaîne L'Équipe|url=https://www.francefootball.fr/news/Le-ballon-d-or-france-football-sera-devoile-le-jeudi-7-decembre-sur-la-chaine-l-equipe/849349|website=France Football|access-date=11 November 2017|language=fr|date=10 November 2017|archive-date=12 November 2017|archive-url=https://web.archive.org/web/20171112021118/https://www.francefootball.fr/news/Le-ballon-d-or-france-football-sera-devoile-le-jeudi-7-decembre-sur-la-chaine-l-equipe/849349|url-status=live}}</ref><ref>{{cite web|url=https://www.theguardian.com/football/2017/dec/07/cristiano-ronaldo-ballon-d-or-equal-messi|title=Cristiano Ronaldo wins fifth Ballon d'Or to equal Lionel Messi's record|date=7 December 2017|work=The Guardian|access-date=8 December 2017|archive-date=6 December 2020|archive-url=https://web.archive.org/web/20201206060052/https://www.theguardian.com/football/2017/dec/07/cristiano-ronaldo-ballon-d-or-equal-messi|url-status=live}}</ref><ref>{{cite news|url=https://www.francefootball.fr/news/Le-classement-complet-du-ballon-d-or-2017/857283|title=Le classement complet du Ballon d'Or 2017|publisher=France Football|language=fr|date=7 December 2017|access-date=20 December 2017|archive-date=8 December 2017|archive-url=https://web.archive.org/web/20171208060943/https://www.francefootball.fr/news/Le-classement-complet-du-ballon-d-or-2017/857283|url-status=live}}</ref>	
+
+{| class="wikitable plainrowheaders sortable"
+!Rank
+!Player
+!Club(s)
+!Points
+|- style="background-color: #FFF68F; font-weight: bold;"
+|1
+|{{flagicon|POR}} [[Cristiano Ronaldo]]
+|{{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]]
+|946
+|- 
+|2
+|{{flagicon|ARG}} [[Lionel Messi]]
+|{{fbaicon|ESP}} [[FC Barcelona|Barcelona]]
+|670
+|-
+|3
+|{{flagicon|BRA}} [[Neymar]]
+|{{fbaicon|ESP}} [[FC Barcelona|Barcelona]]<br>{{fbaicon|FRA}} [[Paris Saint-Germain F.C.|Paris Saint-Germain]]
+|361
+|-
+|4
+|{{flagicon|ITA}} [[Gianluigi Buffon]]
+|{{fbaicon|ITA}} [[Juventus FC|Juventus]]
+|221
+|-
+|5
+|{{flagicon|CRO}} [[Luka Modrić]]
+|{{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]]
+|84
+|-
+|6
+|{{flagicon|ESP}} [[Sergio Ramos]]
+|{{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]]
+|71
+|-
+|7
+|{{flagicon|FRA}} [[Kylian Mbappé]] 
+|{{fbaicon|FRA}} [[AS Monaco FC|Monaco]]<br>{{fbaicon|FRA}} [[Paris Saint-Germain F.C.|Paris Saint-Germain]]
+|48
+|-
+|8
+|{{flagicon|FRA}} [[N'Golo Kanté]]
+|{{fbaicon|ENG}} [[Chelsea F.C.|Chelsea]]
+|47
+|-
+|9
+|{{flagicon|POL}} [[Robert Lewandowski]]
+|{{fbaicon|GER}} [[FC Bayern Munich|Bayern Munich]]
+|45
+|-
+|10
+|{{flagicon|ENG}} [[Harry Kane]]
+|{{fbaicon|ENG}} [[Tottenham Hotspur F.C.|Tottenham Hotspur]]
+|36
+|-
+|11
+|{{flagicon|URU}} [[Edinson Cavani]]
+|{{fbaicon|FRA}} [[Paris Saint-Germain F.C.|Paris Saint-Germain]]
+|32
+|-
+|12
+|{{flagicon|ESP}} [[Isco]]
+|{{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]]
+|28
+|-
+|13
+|{{flagicon|URU}} [[Luis Suárez (Uruguayan footballer)|Luis Suárez]]
+|{{fbaicon|ESP}} [[FC Barcelona|Barcelona]]
+|27
+|-
+|14
+|{{flagicon|BEL}} [[Kevin De Bruyne]]
+|{{fbaicon|ENG}} [[Manchester City F.C.|Manchester City]]
+|25
+|-
+|15
+|{{flagicon|ARG}} [[Paulo Dybala]]
+|{{fbaicon|ITA}} [[Juventus FC|Juventus]]
+|23
+|-
+|16
+|{{flagicon|BRA}} [[Marcelo (footballer, born 1988)|Marcelo]]
+|{{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]]
+|21
+|-
+|17
+|{{flagicon|GER}} [[Toni Kroos]]
+|{{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]]
+|20
+|-
+|18
+|{{flagicon|FRA}} [[Antoine Griezmann]]
+|{{fbaicon|ESP}} [[Atlético Madrid]]
+|17
+|-
+|19
+|{{flagicon|BEL}} [[Eden Hazard]]
+|{{fbaicon|ENG}} [[Chelsea F.C.|Chelsea]]
+|16
+|-
+|20
+|{{flagicon|ESP}} [[David de Gea]]
+|{{fbaicon|ENG}} [[Manchester United F.C.|Manchester United]]
+|15
+|-
+|rowspan=2|21
+|{{flagicon|GAB}} [[Pierre-Emerick Aubameyang]]
+|{{fbaicon|GER}} [[Borussia Dortmund]]
+|14
+|-
+|{{flagicon|ITA}} [[Leonardo Bonucci]]
+|{{fbaicon|ITA}} [[Juventus FC|Juventus]]<br>{{fbaicon|ITA}} [[AC Milan|Milan]]
+|14
+|-
+|23
+|{{flagicon|SEN}} [[Sadio Mané]]
+|{{fbaicon|ENG}} [[Liverpool F.C.|Liverpool]]
+|10
+|-
+|24
+|{{flagicon|COL}} [[Radamel Falcao]]
+|{{fbaicon|FRA}} [[AS Monaco FC|Monaco]]
+|9
+|-
+|25
+|{{flagicon|FRA}} [[Karim Benzema]]
+|{{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]]
+|7
+|-
+|26
+|{{flagicon|SVN}} [[Jan Oblak]]
+|{{fbaicon|ESP}} [[Atlético Madrid]]
+|4
+|-
+|27
+|{{flagicon|GER}} [[Mats Hummels]]
+|{{fbaicon|GER}} [[FC Bayern Munich|Bayern Munich]]
+|3
+|-
+|28
+|{{flagicon|BIH}} [[Edin Džeko]]
+|{{fbaicon|ITA}} [[AS Roma|Roma]]
+|2
+|-
+|rowspan=2|29
+|{{flagicon|BRA}} [[Philippe Coutinho]] 
+|{{fbaicon|ENG}} [[Liverpool F.C.|Liverpool]]
+|0
+|-
+|{{flagicon|BEL}} [[Dries Mertens]]
+|{{fbaicon|ITA}} [[SSC Napoli|Napoli]]
+|0
+|}
+
+== References ==
+
+{{reflist}}
+
+{{Ballon d'Or recipients}}
+
+[[Category:Ballon d'Or by year|2017]]
+[[Category:2017 in association football]]
+[[Category:2017 sports awards]]
+[[Category:2017 in Paris]]

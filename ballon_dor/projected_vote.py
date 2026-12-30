@@ -17,6 +17,13 @@ Evaluation: leave one season out. For each award, the ridge strength is picked b
 inner leave-one-season-out on the other four (so the held-out award never chooses its
 own alpha), the model is fitted on those four, and the held-out season's WHOLE pool is
 ranked, as it would be live. Compared against the model ranking (milestone 7).
+
+Extra test: the calendar-year awards 2016-2019 and 2021 (reference/ballon_dor_men_calendar.csv,
+2020 was cancelled) are scored by the same model, trained on the 2022-26 awards only, so they
+are a true out-of-sample check and double the test set to 10 votes. Award Y gets the inputs of
+the season that ended in May of Y (score parts, trophies, UCL knockouts, that summer's
+tournament: all decided inside year Y), with goals and assists counted over Jan-Dec of Y.
+They are test cases only: training on them was tried (Dec 2026) and was no better.
 """
 
 from __future__ import annotations
@@ -41,6 +48,9 @@ FEATURES = [
     "won_intl", "intl_stage", "intl_contrib",  # the season's World Cup / Euros / Copa America
 ]
 TRAIN_SEASONS = [2021, 2022, 2023, 2024, 2025]  # awards 2022-2026
+CALENDAR_AWARDS = [2016, 2017, 2018, 2019, 2021]  # test only; keyed -award_year in Data
+CALENDAR_IDS = ROOT / "reference" / "ballon_dor_calendar_player_ids.csv"
+BACKTEST_10 = ROOT / "reference" / "projected_vote_backtest_10.csv"
 NEGATIVES_FROM_MODEL_TOP = 100
 ALPHAS = [0.3, 1, 3, 10, 30, 100, 300]
 
@@ -199,6 +209,48 @@ def backtest(data: Data) -> tuple[list[SeasonResult], list[SeasonResult]]:
     return projected, baseline
 
 
+def load_calendar(data: Data) -> None:
+    """Add the calendar-year awards to data, keyed -award_year (see the module docstring)."""
+    seasons = ", ".join(str(y - 1) for y in CALENDAR_AWARDS)
+    years = ", ".join(str(y) for y in CALENDAR_AWARDS)
+    rows = query(f"SELECT * FROM football.gold.vote_features WHERE season IN ({seasons})")
+    cal = query(f"""SELECT year(kickoff_utc) AS yr, player_id, sum(coalesce(goals, 0)) AS goals, sum(coalesce(assists, 0)) AS assists
+                    FROM football.gold.player_match WHERE NOT is_international AND NOT is_cup AND year(kickoff_utc) IN ({years})
+                    GROUP BY ALL""")
+    ga = {(int(r["yr"]), int(r["player_id"])): (float(r["goals"]), float(r["assists"])) for r in cal if r["player_id"]}
+    gi, ai = FEATURES.index("goals"), FEATURES.index("assists")
+    truth: dict[int, list[dict]] = {}
+    with open(CALENDAR_IDS) as fh:
+        for r in csv.DictReader(fh):
+            truth.setdefault(int(r["award_year"]), []).append({
+                "real_rank": int(r["rank"]), "player": r["player"],
+                "player_id": int(r["api_player_id"]) if r["api_player_id"] else None, "share": float(r["points_share"]),
+            })
+    for y in CALENDAR_AWARDS:
+        rs = [r for r in rows if int(r["season"]) == y - 1]
+        X = np.array([[float(r[f]) for f in FEATURES] for r in rs])
+        ids = np.array([int(r["player_id"]) for r in rs])
+        for k, pid in enumerate(ids):
+            X[k, gi], X[k, ai] = ga.get((y, int(pid)), (0.0, 0.0))
+        data.features[-y] = {"ids": ids, "names": [r["player"] for r in rs],
+                             "model_rank": np.array([int(r["model_rank"]) for r in rs]), "X": X}
+        data.truth[-y] = truth[y]
+
+
+def backtest_calendar(data: Data) -> tuple[list[SeasonResult], list[SeasonResult]]:
+    """The calendar-year awards, scored by the model fitted on all five 2022-26 awards."""
+    alpha = pick_alpha(data, TRAIN_SEASONS)
+    w, b0, m, sd = ridge_fit(*training_rows(data, TRAIN_SEASONS), alpha)
+    projected, baseline = [], []
+    for y in CALENDAR_AWARDS:
+        f = data.features[-y]
+        r = evaluate(y, f["names"], f["ids"], ranks(ridge_predict(f["X"], w, b0, m, sd)), data.truth[-y])
+        r.alpha = alpha
+        projected.append(r)
+        baseline.append(evaluate(y, f["names"], f["ids"], f["model_rank"], data.truth[-y]))
+    return projected, baseline
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--upload", action="store_true", help="upload the weights to the Databricks reference volume")
@@ -206,8 +258,10 @@ def main() -> int:
 
     data = load()
     projected, baseline = backtest(data)
+    load_calendar(data)
+    cal_projected, cal_baseline = backtest_calendar(data)
     print(f"{'award':>5}  {'winner':22s} {'proj #':>6} {'model #':>7}  {'top5 in 10':>10}  {'top10 in 20':>11}  {'spearman10':>10}  alpha")
-    for p, b in zip(projected, baseline):
+    for p, b in zip(cal_projected + projected, cal_baseline + baseline):
         print(f"{p.award_year:>5}  {p.winner:22s} {str(p.winner_rank):>6} {str(b.winner_rank):>7}  "
               f"{p.top5_in_top10:>4} vs {b.top5_in_top10:<3}  {p.top10_in_top20:>5} vs {b.top10_in_top20:<3}  "
               f"{p.spearman_top10:>4.2f} vs {b.spearman_top10:<4.2f}  {p.alpha:g}")
@@ -216,10 +270,14 @@ def main() -> int:
         return (sum(r.winner_rank == 1 for r in rs), sum((r.winner_rank or 999) <= 3 for r in rs),
                 sum(r.top5_in_top10 for r in rs), sum(r.top10_in_top20 for r in rs),
                 float(np.nanmean([r.spearman_top10 for r in rs])))
-    for label, rs in (("projected vote", projected), ("model ranking", baseline)):
-        w1, w3, t5, t10, sp = summary(rs)
-        print(f"{label:15s} winner #1: {w1}/5, winner top 3: {w3}/5, real top 5 in top 10: {t5}/25, "
-              f"real top 10 in top 20: {t10}/50, mean spearman (top 10): {sp:.2f}")
+    for scope, pr, bl in (("2022-26", projected, baseline),
+                          ("2016-26", cal_projected + projected, cal_baseline + baseline)):
+        n = len(pr)
+        print(f"{scope} ({n} votes):")
+        for label, rs in (("projected vote", pr), ("model ranking", bl)):
+            w1, w3, t5, t10, sp = summary(rs)
+            print(f"  {label:15s} winner #1: {w1}/{n}, winner top 3: {w3}/{n}, real top 5 in top 10: {t5}/{5 * n}, "
+                  f"real top 10 in top 20: {t10}/{10 * n}, mean spearman (top 10): {sp:.2f}")
 
     with open(BACKTEST, "w", newline="") as fh:
         wr = csv.writer(fh)
@@ -228,6 +286,15 @@ def main() -> int:
             for r in rs:
                 wr.writerow([r.award_year, label, r.winner, r.winner_rank, r.top5_in_top10, r.top10_in_top20,
                              round(r.spearman_top10, 3), r.alpha if r.alpha is not None else ""])
+
+    with open(BACKTEST_10, "w", newline="") as fh:
+        wr = csv.writer(fh)
+        wr.writerow(["award_year", "ranking", "winner", "winner_rank", "real_top5_in_top10", "real_top10_in_top20", "spearman_top10", "tested"])
+        for label, rs in (("projected_vote", cal_projected + projected), ("model_ranking", cal_baseline + baseline)):
+            for r in rs:
+                tested = "out of sample (fit on 2022-26)" if r.award_year < 2022 else "leave one award out"
+                wr.writerow([r.award_year, label, r.winner, r.winner_rank, r.top5_in_top10, r.top10_in_top20,
+                             round(r.spearman_top10, 3), tested])
 
     # final fit on every award
     alpha = pick_alpha(data, TRAIN_SEASONS)
@@ -243,7 +310,7 @@ def main() -> int:
     print(f"\nweights (alpha={alpha:g}, per 1 std of the feature, in sqrt(points share)):")
     for name, wt in sorted(zip(FEATURES, w), key=lambda t: -abs(t[1])):
         print(f"  {name:20s} {wt:+.4f}")
-    print(f"-> {WEIGHTS.relative_to(ROOT)}, {BACKTEST.relative_to(ROOT)}")
+    print(f"-> {WEIGHTS.relative_to(ROOT)}, {BACKTEST.relative_to(ROOT)}, {BACKTEST_10.relative_to(ROOT)}")
 
     if args.upload:
         from databricks.sdk import WorkspaceClient

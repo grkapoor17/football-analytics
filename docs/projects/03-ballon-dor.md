@@ -402,3 +402,21 @@ Orchestration differs (Step Functions instead of Temporal). It's the AWS counter
   Athletic. Real Sociedad won 1-0. Corrected in `silver.fixtures` and `silver.fixture_events`.
 - **Leioa v Villarreal, Copa del Rey 2020-21**: Leioa's 20 player rows are filed under Albacete. `players_belong_to_match`
   now WARNs for cup ties (gold drops rows whose team isn't in the match) and still FAILs for league and Champions League.
+
+**2026-12-30: model v2 experiments (jury forecast unchanged)**
+- **Older awards as a test set:** the 2016–2019 and 2021 awards (calendar year; 2015 = joint FIFA award, top 3 only) are
+  parsed into `reference/ballon_dor_men_calendar.csv` (`ground_truth.calendar_main()`; its own file, so they never become a
+  season's real result) and matched with `match_players --calendar` (153/153; a calendar year searches seasons Y-1 and Y).
+  Award Y gets season Y-1's inputs (score parts, trophies, UCL knockouts, the summer tournament: decided inside year Y) and
+  Jan–Dec goals/assists. `projected_vote` now also scores them with the model fitted on 2022–26 and writes
+  `reference/projected_vote_backtest_10.csv`: winner 1st 6/10, top 3 8/10, real top 5 in top 10 39/50, real top 10 in top 20
+  81/100 (merit ranking 4/10, 7/10, 36/50, 67/100).
+- **New inputs (pre-chosen):** last award's points share, career podiums, league top scorer, trophy count. None improved the
+  2022–26 leave-one-out (top scorer hurt: top 3 4/5 → 3/5); all four together 3/5. A goals × won-a-trophy term (chosen after
+  seeing the Rodri miss) didn't help either.
+- **Training on the older awards** (weight 0.25 / 0.5 / 1, or picked by inner CV): no better on 2022–26 (Rodri 6th → 8th–12th),
+  and over all 10 votes no better than 2022–26 only (top 5 in top 10 34 vs 39 of 50). Adding the merit score as an input: no
+  change. The two eras reward much the same things (goals is the top weight in both).
+- **Conclusion:** the forecast is limited by the inputs, not the amount of data: its blind spot is midfielders who win on
+  trophies and tournaments. Next: live win probabilities (simulate the rest of the season); later, the pre-2022 position data.
+

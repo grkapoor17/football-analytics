@@ -1,0 +1,457 @@
+{{Short description|Annual association football award event in France}}
+{{Use dmy dates|date=April 2024}}
+{{Infobox award
+| name = 2021 Ballon d'Or
+| image = Lionel Messi - PSG v OM - 24 October 2021.jpg
+| caption = 2021 Ballon d'Or winner, [[Lionel Messi]]
+| date = 29 November 2021
+| location = [[Théâtre du Châtelet]], [[Paris]]
+| presenter = ''[[France Football]]''
+| host = [[Esteban Ocon]]<br>[[Fernando Alonso]]
+| website = {{URL|ballondor.com}}
+| award1_type = [[Ballon d'Or]]
+| award1_winner = {{flagicon|ARG}} [[Lionel Messi]]<br>(7th award)
+| award2_type = [[Ballon d'Or Féminin]]
+| award2_winner = {{flagicon|ESP}} [[Alexia Putellas]]<br>(1st award)
+| award3_type = [[Kopa Trophy]]
+| award3_winner = {{flagicon|ESP}} [[Pedri]]<br>(1st award)
+| award4_type = [[Yashin Trophy]]
+| award4_winner = {{flagicon|ITA}} [[Gianluigi Donnarumma]]<br>(1st award)
+| award5_type = [[Gerd Müller Trophy|Best Striker]]
+| award5_winner = {{flagicon|POL}} [[Robert Lewandowski]]<br>(1st award)
+| previous = [[2019 Ballon d'Or|2019]]
+| main = [[Ballon d'Or]]
+| next = [[2022 Ballon d'Or|2022]]
+}}
+
+The '''2021 Ballon d'Or''' ({{lit|'''2021 Golden Ball'''}}), was the 65th annual ceremony of the [[Ballon d'Or]], presented by ''[[France Football]]'', recognising the best footballers in the world in 2021.
+
+The nominees for the ceremony were announced on 8 October 2021.<ref name="men's nominees"/> Right before the ceremony, France Football announced that along with the Men's and Women's Ballon d'Or, [[Kopa Trophy]] and [[Yashin Trophy]], two new awards would be given: the Best Club and Best Striker of the Year.
+
+[[Lionel Messi]] won the award for a record-extending seventh time after captaining Argentina to the [[2021 Copa América|2021 Copa America]], its first senior international title since 1993.<ref>{{Cite web |date=14 July 2021 |title=Top scorer, best goalkeeper, player of the tournament and Fair Play award at the CONMEBOL Copa America 2021 |url=https://copaamerica.com/en/news/the-best-of-the-conmebol-copa-america-2021/ |archive-url=https://web.archive.org/web/20210714230515/https://copaamerica.com/en/news/the-best-of-the-conmebol-copa-america-2021/ |archive-date=14 July 2021 |access-date=31 August 2022 }}</ref> [[Robert Lewandowski]] finished second following his record-setting 41-goal season in the [[2020–21 Bundesliga]] campaign, and [[Jorginho (footballer, born December 1991)|Jorginho]] finished third after contributing to the [[2020–21 UEFA Champions League]] and [[UEFA Euro 2020]] titles.
+
+==Ballon d'Or==
+The nominees for the awards were announced on 8 October 2021.<ref name="men's nominees">{{cite news |title=La liste complète des nommés pour le Ballon d'Or 2021 |trans-title=The full list of nominees for the 2021 Ballon d'Or |url=https://www.lequipe.fr/Football/Actualites/La-liste-complete-des-nommes-pour-le-ballon-d-or-2021/1290895 |language=fr |publisher=L'Équipe |date=8 October 2021 |access-date=8 October 2021 |archive-date=8 October 2021 |archive-url=https://web.archive.org/web/20211008174337/https://www.lequipe.fr/Football/Actualites/La-liste-complete-des-nommes-pour-le-ballon-d-or-2021/1290895 |url-status=live }}</ref><ref>{{cite news |title=Le classement du Ballon d'Or «France Football» 2021 |trans-title=The 2021 Ballon d'Or "France Football" ranking |url=https://www.lequipe.fr/France-Football/Actualites/Le-classement-du-ballon-d-or-france-football-2021/1302150 |language=fr |publisher=L'Équipe |date=29 November 2021 |access-date=29 November 2021 |archive-date=15 January 2022 |archive-url=https://web.archive.org/web/20220115044419/https://www.lequipe.fr/France-Football/Actualites/Le-classement-du-ballon-d-or-france-football-2021/1302150 |url-status=live }}</ref>
+
+{| class="wikitable plainrowheaders sortable"
+|-
+! Rank
+! Player
+! Club(s)
+! Points
+|- style="background-color:#FFF68F;font-weight:bold"
+| 1
+| {{flagicon|ARG}} [[Lionel Messi]]
+| {{fbaicon|FRA}} [[Paris Saint-Germain F.C.|Paris Saint-Germain]]{{Efn|Messi was signed by Paris Saint-Germain from [[FC Barcelona|Barcelona]] after the end of season.}}
+| 613
+|-
+| 2
+| {{flagicon|POL}} [[Robert Lewandowski]]
+| {{fbaicon|GER}} [[FC Bayern Munich|Bayern Munich]]
+| 580
+|-
+| 3
+| {{flagicon|ITA}} [[Jorginho (footballer, born December 1991)|Jorginho]]
+| {{fbaicon|ENG}} [[Chelsea F.C.|Chelsea]]
+| 460
+|-
+| 4
+| {{flagicon|FRA}} [[Karim Benzema]]
+| {{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]]
+| 239
+|-
+| 5
+| {{flagicon|FRA}} [[N'Golo Kanté]]
+| {{fbaicon|ENG}} [[Chelsea F.C.|Chelsea]]
+| 186
+|-
+| 6
+| {{flagicon|POR}} [[Cristiano Ronaldo]]
+| {{fbaicon|ENG}} [[Manchester United F.C.|Manchester United]]{{Efn|Cristiano Ronaldo was signed by Manchester United from [[Juventus FC|Juventus]] after the end of season.}}
+| 178
+|-
+| 7
+| {{flagicon|EGY}} [[Mohamed Salah]]
+| {{fbaicon|ENG}} [[Liverpool F.C.|Liverpool]]
+| 121
+|-
+| 8
+| {{flagicon|BEL}} [[Kevin De Bruyne]]
+| {{fbaicon|ENG}} [[Manchester City F.C.|Manchester City]]
+| 73
+|-
+| 9
+| {{flagicon|FRA}} [[Kylian Mbappé]]
+| {{fbaicon|FRA}} [[Paris Saint-Germain F.C.|Paris Saint-Germain]]
+| 58
+|-
+| 10
+| {{flagicon|ITA}} [[Gianluigi Donnarumma]]
+| {{fbaicon|FRA}} [[Paris Saint-Germain F.C.|Paris Saint-Germain]]{{Efn|Donnarumma was signed by Paris Saint-Germain from [[AC Milan|Milan]] after the end of season.}}
+| 36
+|-
+| 11
+| {{flagicon|NOR}} [[Erling Haaland]]
+| {{fbaicon|GER}} [[Borussia Dortmund]]
+| 33
+|-
+|rowspan=2| 12
+| {{flagicon|BEL}} [[Romelu Lukaku]]
+| {{fbaicon|ENG}} [[Chelsea F.C.|Chelsea]]{{Efn|Lukaku was signed by Chelsea from [[Inter Milan]] after the end of season.}}
+|rowspan=2| 26
+|-
+| {{flagicon|ITA}} [[Giorgio Chiellini]]
+| {{fbaicon|ITA}} [[Juventus FC|Juventus]]
+|-
+| 14
+| {{flagicon|ITA}} [[Leonardo Bonucci]]
+| {{fbaicon|ITA}} [[Juventus FC|Juventus]]
+| 18
+|-
+| 15
+| {{flagicon|ENG}} [[Raheem Sterling]]
+| {{fbaicon|ENG}} [[Manchester City F.C.|Manchester City]]
+| 10
+|-
+| 16
+| {{flagicon|BRA}} [[Neymar]]
+| {{fbaicon|FRA}} [[Paris Saint-Germain F.C.|Paris Saint-Germain]]
+| 9
+|-
+|rowspan=2| 17
+| {{flagicon|URU}} [[Luis Suárez (Uruguayan footballer)|Luis Suárez]]
+| {{fbaicon|ESP}} [[Atlético Madrid]]
+|rowspan=2| 8
+|-
+| {{flagicon|DEN}} [[Simon Kjær]]
+| {{fbaicon|ITA}} [[AC Milan|Milan]]
+|-
+|rowspan=2| 19
+| {{flagicon|ENG}} [[Mason Mount]]
+| {{fbaicon|ENG}} [[Chelsea F.C.|Chelsea]]
+|rowspan=2 | 7
+|-
+| {{flagicon|ALG}} [[Riyad Mahrez]]
+| {{fbaicon|ENG}} [[Manchester City F.C.|Manchester City]]
+|-
+|rowspan=2| 21
+| {{flagicon|POR}} [[Bruno Fernandes]]
+| {{fbaicon|ENG}} [[Manchester United F.C.|Manchester United]]
+|rowspan=2| 6
+|-
+| {{flagicon|ARG}} [[Lautaro Martínez]]
+| {{fbaicon|ITA}} [[Inter Milan]]
+|-
+| 23
+| {{flagicon|ENG}} [[Harry Kane]]
+| {{fbaicon|ENG}} [[Tottenham Hotspur F.C.|Tottenham Hotspur]]
+| 4
+|-
+| 24
+| {{flagicon|ESP}} [[Pedri]]
+| {{fbaicon|ESP}} [[FC Barcelona|Barcelona]]
+| 3
+|-
+| 25
+| {{flagicon|ENG}} [[Phil Foden]]
+| {{fbaicon|ENG}} [[Manchester City F.C.|Manchester City]]
+| 2
+|-
+|rowspan=3| 26
+| {{flagicon|ESP}} [[Gerard Moreno]]
+| {{fbaicon|ESP}} [[Villarreal CF|Villarreal]]
+|rowspan=3| 1
+|-
+| {{flagicon|ITA}} [[Nicolò Barella]]
+| {{fbaicon|ITA}} [[Inter Milan]]
+|-
+| {{flagicon|POR}} [[Rúben Dias]]
+| {{fbaicon|ENG}} [[Manchester City F.C.|Manchester City]]
+|-
+|rowspan=2| 29
+| {{flagicon|CRO}} [[Luka Modrić]]
+| {{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]]
+|rowspan=2| 0
+|-
+| {{flagicon|ESP}} [[Cesar Azpilicueta]]
+| {{fbaicon|ENG}} [[Chelsea F.C.|Chelsea]]
+|}
+
+==Ballon d'Or Féminin==
+{{main|Ballon d'Or Féminin}}
+The shortlist for the awards were announced on 8 October 2021.<ref>{{cite news |title=La liste des nommées pour le Ballon d'Or féminin |trans-title=The list of nominees for the Women's Ballon d'Or |url=https://www.lequipe.fr/Football/Actualites/La-liste-des-nommees-pour-le-ballon-d-or-feminin/1290887 |language=fr |publisher=L'Équipe |date=8 October 2021 |access-date=8 October 2021 |archive-date=8 October 2021 |archive-url=https://web.archive.org/web/20211008152637/https://www.lequipe.fr/Football/Actualites/La-liste-des-nommees-pour-le-ballon-d-or-feminin/1290887 |url-status=live }}</ref>
+
+{| class="wikitable plainrowheaders sortable"
+|-
+! Rank
+! Player
+! Club(s)
+! Points
+|- style="background-color:#FFF68F;font-weight:bold"
+| 1
+| {{flagicon|ESP}} [[Alexia Putellas]]
+| {{fbaicon|ESP}} [[FC Barcelona Femení|Barcelona]]
+| 186
+|-
+| 2
+| {{flagicon|ESP}} [[Jennifer Hermoso]]
+| {{fbaicon|ESP}} [[FC Barcelona Femení|Barcelona]]
+| 84
+|-
+| 3
+| {{flagicon|AUS}} [[Sam Kerr]]
+| {{fbaicon|ENG}} [[Chelsea F.C. Women|Chelsea]]
+| 46
+|-
+| 4
+| {{flagicon|NED}} [[Vivianne Miedema]]
+| {{fbaicon|ENG}} [[Arsenal W.F.C.|Arsenal]]
+| 46
+|-
+| 5
+| {{flagicon|NED}} [[Lieke Martens]]
+| {{fbaicon|ESP}} [[FC Barcelona Femení|Barcelona]]
+| 40
+|-
+| 6
+| {{flagicon|CAN}} [[Christine Sinclair]]
+| {{fbaicon|USA}} [[Portland Thorns FC|Portland Thorns]]
+| 36
+|-
+| 7
+| {{flagicon|DEN}} [[Pernille Harder (footballer)|Pernille Harder]]
+| {{fbaicon|ENG}} [[Chelsea F.C. Women|Chelsea]]
+| 33
+|-
+| 8
+| {{flagicon|CAN}} [[Ashley Lawrence (soccer)|Ashley Lawrence]]
+| {{fbaicon|FRA}} [[Paris Saint-Germain Féminine|Paris Saint-Germain]]
+| 26
+|-
+| 9
+| {{flagicon|CAN}} [[Jessie Fleming]]
+| {{fbaicon|ENG}} [[Chelsea F.C. Women|Chelsea]]
+| 25
+|-
+| 10
+| {{flagicon|ENG}} [[Fran Kirby]]
+| {{fbaicon|ENG}} [[Chelsea F.C. Women|Chelsea]]
+| 22
+|-
+| 11
+| {{flagicon|SWE}} [[Magdalena Eriksson]]
+| {{fbaicon|ENG}} [[Chelsea F.C. Women|Chelsea]]
+| 20
+|-
+| 12
+| {{flagicon|CHI}} [[Christiane Endler]]
+| {{fbaicon|FRA}} [[Paris Saint-Germain Féminine|Paris Saint-Germain]]<br>{{fbaicon|FRA}} [[Olympique Lyonnais Féminin|Lyon]]
+| 19
+|-
+| 13
+| {{flagicon|SWE}} [[Stina Blackstenius]]
+| {{fbaicon|SWE}} [[BK Häcken (women)|BK Häcken]]
+| 10
+|-
+| 14
+| {{flagicon|USA}} [[Sam Mewis]]
+| {{fbaicon|ENG}} [[Manchester City W.F.C.|Manchester City]]<br>{{fbaicon|USA}} [[North Carolina Courage]]
+| 8
+|-
+| 15
+| {{flagicon|ESP}} [[Irene Paredes]]
+| {{fbaicon|FRA}} [[Paris Saint-Germain Féminine|Paris Saint-Germain]]<br>{{fbaicon|ESP}} [[FC Barcelona Femení|Barcelona]]
+| 8
+|-
+| 16
+| {{flagicon|ENG}} [[Ellen White (footballer)|Ellen White]]
+| {{fbaicon|ENG}} [[Manchester City W.F.C.|Manchester City]]
+| 4
+|-
+| 17
+| {{flagicon|FRA}} [[Kadidiatou Diani]]
+| {{fbaicon|FRA}} [[Paris Saint-Germain Féminine|Paris Saint-Germain]]
+| 3
+|-
+| 18
+| {{flagicon|FRA}} [[Marie-Antoinette Katoto]]
+| {{fbaicon|FRA}} [[Paris Saint-Germain Féminine|Paris Saint-Germain]]
+| 3
+|-
+| 19
+| {{flagicon|ESP}} [[Sandra Paños]]
+| {{fbaicon|ESP}} [[FC Barcelona Femení|Barcelona]]
+| 3
+|-
+| 20
+| {{flagicon|FRA}} [[Wendie Renard]]
+| {{fbaicon|FRA}} [[Olympique Lyonnais Féminin|Lyon]]
+| 2
+|}
+
+==Kopa Trophy==
+{{main|Kopa Trophy}}
+The nominees for the awards were announced on 8 October 2021.<ref>{{cite news |title=La liste des nommés pour le Trophée Kopa |trans-title=The list of nominees for the Kopa Trophy |url=https://www.lequipe.fr/Football/Actualites/La-liste-des-nommes-pour-le-trophee-kopa/1290894 |language=fr |publisher=L'Équipe |date=8 October 2021 |access-date=8 October 2021 |archive-date=8 October 2021 |archive-url=https://web.archive.org/web/20211008173057/https://www.lequipe.fr/Football/Actualites/La-liste-des-nommes-pour-le-trophee-kopa/1290894 |url-status=live }}</ref>
+
+{| class="wikitable plainrowheaders sortable"
+|-
+! Rank
+! Player
+! Club(s)
+! Points
+|- style="background-color:#FFF68F;font-weight:bold"
+| 1
+| {{flagicon|ESP}} [[Pedri]]
+| {{fbaicon|ESP}} [[FC Barcelona|Barcelona]]
+| 89
+|-
+| 2
+| {{flagicon|ENG}} [[Jude Bellingham]]
+| {{fbaicon|GER}} [[Borussia Dortmund]]
+| 39
+|-
+| 3
+| {{flagicon|GER}} [[Jamal Musiala]]
+| {{fbaicon|GER}} [[FC Bayern Munich|Bayern Munich]]
+| 38
+|-
+| 4
+| {{flagicon|POR}} [[Nuno Mendes (footballer, born 2002)|Nuno Mendes]]
+| {{fbaicon|POR}} [[Sporting CP]]<br>{{fbaicon|FRA}} [[Paris Saint-Germain F.C.|Paris Saint-Germain]]
+| 23
+|-
+| 5
+| {{flagicon|ENG}} [[Mason Greenwood]]
+| {{fbaicon|ENG}} [[Manchester United F.C.|Manchester United]]
+| 15
+|-
+| 6
+| {{flagicon|ENG}} [[Bukayo Saka]]
+| {{fbaicon|ENG}} [[Arsenal F.C.|Arsenal]]
+| 8
+|-
+| 7
+| {{flagicon|GER}} [[Florian Wirtz]]
+| {{fbaicon|GER}} [[Bayer 04 Leverkusen|Bayer Leverkusen]]
+| 8
+|-
+| 8
+| {{flagicon|NED}} [[Ryan Gravenberch]]
+| {{fbaicon|NED}} [[AFC Ajax|Ajax]]
+| 3
+|-
+|rowspan=2| 9
+| {{flagicon|USA}} [[Giovanni Reyna]]
+| {{fbaicon|GER}} [[Borussia Dortmund]]
+|rowspan=2| 1
+|-
+| {{flagicon|BEL}} [[Jérémy Doku]]
+| {{fbaicon|FRA}} [[Stade Rennais F.C.|Rennes]]
+|}
+
+==Yashin Trophy==
+{{main|Yashin Trophy}}
+The nominees for the awards were announced on 8 October 2021.<ref>{{cite news |title=La liste des nommés pour le Trophée Yachine 2021 du meilleur gardien de but de l'année |trans-title=The list of nominees for the 2021 Yachine Trophy for the best goalkeeper of the year |url=https://www.lequipe.fr/Football/Actualites/La-liste-des-nommes-pour-le-trophee-yachine-2021-du-meilleur-gardien-de-but-de-l-annee/1290893 |language=fr |publisher=L'Équipe |date=8 October 2021 |access-date=8 October 2021 |archive-date=8 October 2021 |archive-url=https://web.archive.org/web/20211008165514/https://www.lequipe.fr/Football/Actualites/La-liste-des-nommes-pour-le-trophee-yachine-2021-du-meilleur-gardien-de-but-de-l-annee/1290893 |url-status=live }}</ref>
+
+{| class="wikitable plainrowheaders sortable"
+|-
+! Rank
+! Player
+! Club(s)
+! Points
+|- style="background-color:#FFF68F;font-weight:bold"
+| 1
+| {{flagicon|ITA}} [[Gianluigi Donnarumma]]
+| {{fbaicon|ITA}} [[AC Milan|Milan]]<br/>{{fbaicon|FRA}} [[Paris Saint-Germain F.C.|Paris Saint-Germain]]
+| 594
+|-
+| 2
+| {{flagicon|SEN}} [[Édouard Mendy]]
+| {{fbaicon|ENG}} [[Chelsea F.C.|Chelsea]]
+| 404
+|-
+| 3
+| {{flagicon|SVN}} [[Jan Oblak]]
+| {{fbaicon|ESP}} [[Atlético Madrid]]
+| 155
+|-
+| 4
+| {{flagicon|BRA}} [[Ederson (footballer, born 1993)|Ederson]]
+| {{fbaicon|ENG}} [[Manchester City F.C.|Manchester City]]
+| 93
+|-
+| 5
+| {{flagicon|GER}} [[Manuel Neuer]]
+| {{fbaicon|GER}} [[FC Bayern Munich|Bayern Munich]]
+| 91
+|-
+| 6
+| {{flagicon|ARG}} [[Emiliano Martínez]]
+| {{fbaicon|ENG}} [[Aston Villa F.C.|Aston Villa]]
+| 90
+|-
+| 7
+| {{flagicon|DEN}} [[Kasper Schmeichel]]
+| {{fbaicon|ENG}} [[Leicester City F.C.|Leicester City]]
+| 76
+|-
+|rowspan=2| 8
+| {{flagicon|BEL}} [[Thibaut Courtois]]
+| {{fbaicon|ESP}} [[Real Madrid CF|Real Madrid]]
+|rowspan=2| 29
+|-
+| {{flagicon|CRC}} [[Keylor Navas]]
+| {{fbaicon|FRA}} [[Paris Saint-Germain F.C.|Paris Saint-Germain]]
+|-
+| 10
+| {{flagicon|SVN}} [[Samir Handanović]]
+| {{fbaicon|ITA}} [[Inter Milan]]
+| 8
+|}
+
+==Striker of the Year==
+{{main|Gerd Müller Trophy}}
+{| class="wikitable plainrowheaders sortable"
+|-
+! Rank
+! Player
+! Club(s)
+! Total goals
+|- style="background-color:#FFF68F;font-weight:bold"
+| 1
+| {{flagicon|POL}} [[Robert Lewandowski]]<ref name="Best Striker">{{Cite news|last=Murray|first=Scott|date=29 November 2021|title=Ballon d'Or 2021 – live updates!|language=en-GB|work=The Guardian|url=https://www.theguardian.com/football/live/2021/nov/29/ballon-dor-2021-live-updates?filterKeyEvents=false&page=with%3Ablock-61a531218f08ccaa4131a10b|access-date=29 November 2021|issn=0261-3077|archive-date=29 November 2021|archive-url=https://web.archive.org/web/20211129203549/https://www.theguardian.com/football/live/2021/nov/29/ballon-dor-2021-live-updates?filterKeyEvents=false&page=with:block-61a531218f08ccaa4131a10b|url-status=live}}</ref>
+| {{fbaicon|GER}} [[FC Bayern Munich|Bayern Munich]]
+| 64
+|}
+
+==Club of the Year==
+{| class="wikitable plainrowheaders sortable"
+|-
+! Rank
+! Club
+! Total players
+!Men
+!Women
+|- style="background-color:#FFF68F;font-weight:bold"
+| 1
+| {{fbaicon|ENG}} [[Chelsea F.C.|Chelsea]]<ref>{{cite news |title=Chelsea sacré club de l'année |trans-title=Chelsea crowned club of the year |url=https://www.lequipe.fr/France-Football/Actualites/Chelsea-sacre-club-de-l-annee/1302152 |language=fr |publisher=L'Équipe |date=29 November 2021 |access-date=29 November 2021 |archive-date=16 December 2021 |archive-url=https://web.archive.org/web/20211216085731/https://www.lequipe.fr/France-Football/Actualites/Chelsea-sacre-club-de-l-annee/1302152 |url-status=live }}</ref>
+| 10
+| 5
+| 5
+|}
+
+==References==
+{{Reflist}}
+
+{{Notelist}}
+
+{{Ballon d'Or recipients}}
+{{Ballon d'Or Féminin recipients}}
+{{Kopa Trophy}}
+{{Yashin Trophy}}
+{{Gerd Müller Trophy}}
+
+[[Category:Ballon d'Or by year|2021]]
+[[Category:2021 in association football|Ballon d'Or]]
+[[Category:2021 sports awards|Ballon d'Or]]
+[[Category:2021 in Paris]]
