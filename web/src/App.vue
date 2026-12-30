@@ -134,18 +134,11 @@ const outsideWinner = computed(() => season.value?.outside_pool.find((o) => o.re
 
       <section class="ranking" aria-labelledby="full-ranking">
         <h2 id="full-ranking" class="cond">Full {{ ranking === 'model' ? 'merit ranking' : 'jury forecast' }}</h2>
-        <!-- how to read the ballot: the two rankings, side by side, as printed notes -->
-        <div class="explain">
-          <p><strong>Merit ranking</strong>, printed. Who deserves it. Every player is scored out of 100 on the award's own
-            criteria, and compared with players in the same position, so a defender is judged against defenders.</p>
-          <p><strong class="pen">Jury forecast</strong>, in pen. Who the jury will probably pick, based on how it really voted
-            in {{ index?.model?.trained_on ?? 'past awards' }}. Voters reward goals and big tournaments more than the criteria say.</p>
-        </div>
-        <p class="lede muted">
-          The interesting part is where the two disagree.
-          <template v-if="meta.live"> Mid-season no trophies are decided yet, so the team part barely separates players.</template>
-          <template v-else> For past seasons the jury forecast has already seen the result, so it looks better here than it would
-            have live.</template>
+        <!-- one line on how to read it; the ballot's key above already says printed = merit, pen = jury -->
+        <p class="explain">
+          Scored out of 100 on the award's criteria, against players in the same position.
+          <strong class="pen">In pen</strong>: how the jury will probably vote, learned from its votes in {{ index?.model?.trained_on ?? 'past awards' }}.<template
+            v-if="!meta.live"> Past forecasts have already seen the result.</template>
         </p>
         <LeaderboardTable v-model:open="openId" :players="season.players" :ranking="ranking" :has-result="meta.has_result"
                           :history="meta.live ? rankHistory : null" />
@@ -196,13 +189,9 @@ select { background: transparent; border: 0; border-bottom: 1.5px solid var(--in
 .box .pen { position: absolute; left: 1px; top: -11px; font-size: 27px; line-height: 1; }
 .ticks button:focus-visible, select:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
 .ranking { margin-top: 48px; }
-.explain { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 40px; margin: 0 0 8px; font-size: 14px; max-width: 980px; }
-.explain p { margin: 0; color: var(--ink-2); }
-.explain strong { color: var(--ink-1); }
+.explain { margin: 0 0 14px; font-size: 14px; color: var(--ink-2); max-width: 820px; }
 .explain strong.pen { font-size: 17px; color: var(--pen); }
-.lede { max-width: 820px; margin: 0 0 18px; font-size: 13px; }
 @media (max-width: 720px) {
-  .explain { grid-template-columns: 1fr; }
   h1 { font-size: 40px; }
   .masthead { padding-top: 12px; }
 }

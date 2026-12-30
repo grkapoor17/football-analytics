@@ -49,7 +49,7 @@ function gapLabel(p: Player): string {
 
 <template>
   <div class="legend" aria-label="Merit score parts">
-    <span class="muted">Merit score, out of 100:</span>
+    <span class="muted">The five parts:</span>
     <span v-for="(part, i) in PARTS" :key="part.key" class="item">
       <span class="swatch" :style="{ background: `var(--part-${i + 1})` }" aria-hidden="true"></span>{{ part.label }}
       <span class="muted">({{ part.weight }})</span>
