@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import type { History, Player, Ranking } from '../types'
 import { PARTS, ROLE_NAMES, pct } from '../format'
 import PartsBar from './PartsBar.vue'
+import HeadTip from './HeadTip.vue'
 import PlayerPhoto from './PlayerPhoto.vue'
 import PlayerDetail from './PlayerDetail.vue'
 
@@ -65,11 +66,12 @@ function gapLabel(p: Player): string {
         <tr>
           <th scope="col" class="rank">#</th>
           <th scope="col">Player</th>
-          <th scope="col" class="other" :title="`Rank in the ${otherName.toLowerCase()} ranking, and how far it moves`">{{ otherName }}</th>
-          <th scope="col" class="score" title="Out of 100. The bar's colours are the five parts in the key above.">Merit score</th>
-          <th scope="col" class="share hide-sm" title="The share of all the jury's points we expect him to get. Hundreds of players get votes, so even the leader's share is small.">Forecast share of votes</th>
-          <th v-if="hasResult" scope="col" class="real" title="Where he actually finished in the vote">Real</th>
-          <th scope="col" class="ga hide-sm" title="Club goals + assists this season">Goals + assists</th>
+          <th scope="col" class="other"><HeadTip :label="otherName" align="right"
+            :tip="`Where the ${otherName.toLowerCase()} ranks him. The small arrow shows how many places higher or lower than this list (from 3 places).`" /></th>
+          <th scope="col" class="score"><HeadTip label="Merit score" align="right" tip="Out of 100, on the award's criteria. The bar's colours are the five parts in the key above." /></th>
+          <th scope="col" class="share hide-sm"><HeadTip label="Forecast share of votes" tip="The share of all the jury's points we expect him to get. Hundreds of players get votes, so even the leader's share is small." /></th>
+          <th v-if="hasResult" scope="col" class="real"><HeadTip label="Real" align="right" tip="Where he actually finished in the real vote." /></th>
+          <th scope="col" class="ga hide-sm"><HeadTip label="Goals + assists" align="right" tip="Club goals and assists this season." /></th>
         </tr>
       </thead>
       <tbody>
@@ -116,11 +118,7 @@ function gapLabel(p: Player): string {
   <button v-if="sorted.length > SHOWN" class="more" @click="showAll = !showAll">
     {{ showAll ? `Show top ${SHOWN}` : `Show all ${sorted.length}` }}
   </button>
-  <p class="note muted">
-    ↑ / ↓ next to a rank: how many places higher or lower the
-    {{ otherName.toLowerCase() }} puts him (shown from 3 places). The jury forecast is always in pen. Forecast share: the share of all the jury's points we
-    expect him to get. Hover a column title for more.
-  </p>
+  <p class="note muted">The jury forecast is always in pen. Tap or hover a column title for what it means.</p>
 </template>
 
 <style scoped>
@@ -163,7 +161,6 @@ td.real { font-size: 19px; }
 .more { margin-top: 14px; border: 1.5px solid var(--ink-1); background: var(--surface); padding: 6px 14px; cursor: pointer; font-weight: 600; }
 .more:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
 .note { font-size: 13px; margin-top: 10px; }
-th[title] { text-decoration: underline dotted var(--axis); text-underline-offset: 3px; cursor: help; }
 @media (max-width: 720px) {
   .hide-sm { display: none; }
   .score { width: 160px; }

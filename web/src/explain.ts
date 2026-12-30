@@ -49,17 +49,16 @@ export function bigVerdict(p: Player): Verdict {
   if (p.big_pct == null) {
     return {
       lead: [{ t: 'Not enough big-match minutes to score this part yet.' }],
-      detail: [`${count(p.big_apps, 'big match', 'big matches')}, about ${games} full games' worth; it takes two.`],
+      detail: [`${count(p.big_apps, 'big match', 'big matches')} so far, about ${games} full games' worth. It takes two full games to score.`],
     }
   }
   const intl = p.big_intl_apps ? ` (${p.big_intl_apps} for ${p.national_team ?? 'his country'})` : ''
   return {
-    lead: [{ t: `In ${count(p.big_apps, 'big match', 'big matches')}${intl}, he's ` }, ...ahead(p.big_pct, peers), { t: ' on average.' }],
-    detail: [
-      p.big_minutes_w >= 540
-        ? `That's enough big-match football for full weight (about ${games} full games).`
-        : `That's about ${games} full big matches; full weight takes six, so this part counts ${pc(p.big_minutes_w / 540)}%.`,
-    ],
+    lead: [{ t: `Across ${count(p.big_apps, 'big match', 'big matches')}${intl}, he's ` }, ...ahead(p.big_pct, peers), { t: '.' }],
+    // only say something about minutes when they cut the score: six full games' worth counts in full
+    detail: p.big_minutes_w >= 540
+      ? []
+      : [`He has played about ${games} full games' worth so far. It takes six to count in full, so he keeps ${pc(p.big_minutes_w / 540)}% of this part.`],
   }
 }
 
