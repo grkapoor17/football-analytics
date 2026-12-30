@@ -329,9 +329,9 @@ const verdicts = computed(() => {
                   <dt>{{ t.competition }}</dt>
                   <dd>
                     <strong class="num">{{ ordinal(t.league_rank ?? 0) }}</strong> of {{ t.league_teams }},
-                    <span class="num">{{ t.points }}</span> pts from {{ t.played }}
+                    <span class="num">{{ t.points }}</span> points from {{ t.played }} games<span v-if="!t.league_champion && !t.complete"
+                      class="muted">, season in progress</span>
                     <span v-if="t.league_champion" class="badge">Champions</span>
-                    <span v-else-if="!t.complete" class="muted">, season in progress</span>
                   </dd>
                 </div>
                 <div>
@@ -345,7 +345,8 @@ const verdicts = computed(() => {
                   <dt>{{ t.cup_competition }}</dt>
                   <dd>{{ cupStage(t.cup_round, t.cup_winner) }} <span v-if="t.cup_winner" class="badge">Winners</span></dd>
                 </div>
-                <div><dt>Points per game</dt><dd>better than {{ Math.round((t.strength ?? 0) * 100) }}% of top-5 league teams</dd></div>
+                <div><dt>Points per game</dt><dd>{{ (t.strength ?? 0) >= 0.995 ? 'the best of all top-5 league teams'
+                  : `better than ${Math.round((t.strength ?? 0) * 100)}% of top-5 league teams` }}</dd></div>
                 <div><dt>Trophy value</dt><dd class="num">{{ f2(teamHonours(t)) }}</dd></div>
               </dl>
             </div>
