@@ -465,5 +465,17 @@ h3 .big { font-size: 22px; margin-left: 4px; }
 .card { width: 8px; height: 11px; border-radius: 1.5px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
 .card.y { background: #fab219; }
 .card.r { background: #d03b3b; }
-@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+/* minmax(0, 1fr), not 1fr: a plain 1fr track grows to its widest child (the rank chart starts at 560px) */
+@media (max-width: 720px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+/* phone: a smaller head, the tabs as wrapping chips (a sideways-scrolling strip hid most of them), three tiles a row */
+@media (max-width: 600px) {
+  .head { gap: 12px; }
+  .head :deep(.photo) { width: 60px !important; height: 60px !important; }
+  .head .name { font-size: 24px; }
+  .head .ranks { font-size: 13px; }
+  .tabs { flex-wrap: wrap; gap: 6px; overflow: visible; border-bottom: 0; margin: 14px 0 10px; }
+  .tabs button { border: 1.5px solid var(--ink-3); background: var(--surface); margin: 0; padding: 4px 9px; font-size: 12.5px; }
+  .tabs button.on { background: var(--ink-1); color: var(--page); border: 1.5px solid var(--ink-1); }
+  .tiles { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+}
 </style>

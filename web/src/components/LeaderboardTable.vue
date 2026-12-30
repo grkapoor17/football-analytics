@@ -82,7 +82,7 @@ function gapLabel(p: Player): string {
                 <PlayerPhoto :id="p.player_id" :name="p.player" :photo="p.photo" :size="40" />
                 <span class="who">
                   <span class="player cond">{{ p.player }}</span>
-                  <span class="meta muted">{{ p.team }}, {{ role(p) }}</span>
+                  <span class="meta muted">{{ p.team }}<span class="role">, {{ role(p) }}</span></span>
                 </span>
               </button>
             </td>
@@ -176,17 +176,22 @@ th[title] { text-decoration: underline dotted var(--axis); text-underline-offset
 @media (max-width: 600px) {
   /* cap the breakdown at the screen width, so its content wraps instead of stretching the table sideways */
   .detail-inner { max-width: calc(100vw - 68px); }
-  .legend, .score :deep(.track), .name :deep(.photo) { display: none; }
-  th, td { padding-left: 6px; padding-right: 6px; }
-  .rank { width: 34px; }
+  /* phone: narrow columns, a small photo, team without the role (the breakdown has it). The parts bar and its key go;
+     the breakdown under each row still has every part */
+  .legend, .score :deep(.track), .role { display: none; }
+  .name :deep(.photo) { width: 30px !important; height: 30px !important; font-size: 11px !important; }
+  .name button { gap: 8px; }
+  th, td { padding-left: 5px; padding-right: 5px; }
+  th { white-space: normal; line-height: 1.2; vertical-align: bottom; }
+  .rank { width: 28px; }
   td.rank, td.rank.pen { font-size: 20px; }
-  .other { width: 64px; }
+  .other { width: 54px; }
   td.other.pen { font-size: 19px; }
-  .gap { font-size: 12px; margin-left: 2px; }
-  .score { width: 56px; text-align: right; }
+  .gap { font-size: 12px; margin-left: 1px; }
+  .score { width: 44px; text-align: right; }
   .score-cell { justify-content: flex-end; }
   .score-cell .value { width: auto; font-size: 17px; }
-  .real { width: 40px; }
+  .real { width: 32px; }
   td.real { font-size: 17px; }
   .player { font-size: 16px; }
   .meta { font-size: 12px; }
