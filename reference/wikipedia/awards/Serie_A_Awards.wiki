@@ -1,0 +1,240 @@
+{{Short description|Italian football awards}}
+{{distinguish|text=[[Gran Galà del Calcio]] and [[Serie A Footballer of the Year]]}}
+{{Infobox sports award
+| name        = Serie A Awards
+| image       = Serie A MVP.jpg
+| image_size  = 160
+| alt         =
+| caption     = Serie A Awards' trophy
+| sport       = [[Association football]]
+| competition = {{unbulleted list|[[Serie A]]|[[Coppa Italia]]|[[Supercoppa Italiana]]}}
+| discipline  =
+| givenfor    = Best players of each Serie A season
+| english     =
+| localnames  = {{native name|it|Premi Lega Serie A}}
+| nickname    =
+| sponsor     =
+| location    =
+| country     = Italy
+| presenter   = [[Lega Serie A]]
+| first       = 2018–19
+| number      = 8
+| last        = 
+| mostwins    = {{unbulleted list|{{flagathlete|[[Cristiano Ronaldo]]|POR}}|{{flagathlete|[[Paulo Dybala]]|ARG}}|{{flagathlete|[[Romelu Lukaku]]|BEL}}|{{flagathlete|[[Rafael Leão]]|POR}}|{{flagathlete|[[Khvicha Kvaratskhelia]]|GEO}}|{{flagathlete|[[Lautaro Martínez]]|ARG}}|{{flagathlete|[[Scott McTominay]]|SCO}}|{{flagathlete|[[Federico Dimarco]]|ITA}}|1 time each}}
+| mostrecent  = {{unbulleted list|{{flagathlete|[[Federico Dimarco]]|ITA}}|<small>(2026)</small>}}
+| url         = 
+}}
+
+The '''Serie A Awards''' ({{langx|it|Premi Lega Serie A}}) are awarded by the [[Lega Serie A]] to the best [[association football|footballers]] of each [[Serie A]] football season.<ref name="Serie A Awards 2018–19 2" />
+
+They were first awarded at the end of the [[2018–19 Serie A]] season.<ref name="Serie A Awards 2018–19 2">{{Cite web |date=18 May 2019 |title=Lega Serie A premia i migliori calciatori della stagione 2018/2019 |url=http://www.legaseriea.it/uploads/default/attachments/comunicati/comunicati_m/7998/files/allegati/8069/cs_47.pdf |url-status=dead |archive-url=https://web.archive.org/web/20220411034331/https://www.legaseriea.it/uploads/default/attachments/comunicati/comunicati_m/7998/files/allegati/8069/cs_47.pdf |archive-date=11 April 2022 |access-date=19 May 2019 |publisher=Lega Serie A |language=it}}</ref><ref name="Serie A Awards 2018–19 1">{{Cite web |date=18 May 2019 |title=Ronaldo MVP in Serie A Awards |url=https://www.football-italia.net/138193/ronaldo-mvp-serie-awards |url-status=dead |archive-url=https://web.archive.org/web/20190518163135/https://football-italia.net/138193/ronaldo-mvp-serie-awards |archive-date=18 May 2019 |publisher=Football Italia}}</ref>
+
+==History and regulations==
+The Serie A Awards are awarded under the categories of ''Best Goalkeeper'', ''Best Defender'', ''Best Midfielder'', ''Best Striker'', ''Best Young Player'' (Under-23), and ''Most Valuable Player'' of a particular [[Serie A]], [[Coppa Italia]], and [[Supercoppa Italiana]] season.<ref name="Serie A Awards 2018–19 2" />
+
+The ranking for each category is determined through a weighted calculation elaborated by [[Ernst & Young]], based on statistical reporting by [[Stats Perform]] and [[Opta Sports]] and supported by data tracking provided by Netco Sports.<ref name="Serie A Awards 2018–19 2" />
+
+In the 2021–22 season, the ''Most Valuable Field'' award for the best football pitch and the ''Most Valuable Coach'' were introduced.<ref>{{Cite web |date=19 August 2019 |title=Most Valuable Field |url=https://www.legaseriea.it/uploads/default/attachments/comunicati/comunicati_m/8913/files/allegati/9015/5_-_most_valuable_field.pdf |url-status=dead |archive-url=https://web.archive.org/web/20210819172354/https://www.legaseriea.it/uploads/default/attachments/comunicati/comunicati_m/8913/files/allegati/9015/5_-_most_valuable_field.pdf |archive-date=19 August 2021 |access-date=19 August 2019 |website=Lega Serie A |language=it}}</ref><ref>{{Cite web |date=20 August 2019 |title=Most Valuable Coach |url=https://www.legaseriea.it/uploads/default/attachments/comunicati/comunicati_m/8918/files/allegati/9021/6_-_most_valuable_coach.pdf |url-status=dead |archive-url=https://web.archive.org/web/20210820171531/https://www.legaseriea.it/uploads/default/attachments/comunicati/comunicati_m/8918/files/allegati/9021/6_-_most_valuable_coach.pdf |archive-date=20 August 2021 |access-date=20 August 2019 |website=Lega Serie A |language=it}}</ref>
+
+In the 2023–24 season, the ''Fair Play Moment of the Season'' was introduced.<ref>{{Cite web |date=9 May 2024 |title=Nasce il Philadelphia Fair Play Moment Of The Season |url=https://www.legaseriea.it/it/media/serie-a/nasce-il-philadelphia-fair-play-moment-of-the-season |access-date=24 May 2024 |website=Lega Serie A |language=it}}</ref>
+
+In the 2024–25 season, the ''[[Frecciarossa]] Speed Award'' for the player who recorded the highest average top speed during the season was introduced.<ref name="speed">{{Cite press release |title=Jackson Tchatchoua vince il Frecciarossa Speed Award 2024/2025 |date=25 May 2025 |publisher=Lega Serie A |url=https://www.legaseriea.it/it/media/serie-a/jackson-tchatchoua-vince-il-frecciarossa-speed-award-2024-2025}}</ref>
+
+==Main awards==
+[[File:Norway Italy - June 2025 A 26 (cropped).jpg|thumb|upright|[[Inter Milan]] player [[Federico Dimarco]] is the current holder of the MVP award.]]
+[[File:2019-20 Serie A - Torino v Juventus - Cristiano Ronaldo (cropped).jpg|thumb|upright|[[Cristiano Ronaldo]] won the inaugural MVP award for the 2018–19 season.]]
+{| class="wikitable"
+|-
+!width="80" rowspan="2"|Season
+!colspan="6"|Category
+!rowspan="2"|Ref.
+|-
+!style="background-color: #eedd82"|Most Valuable Player 
+!style="background-color: #eedd82"|Best Goalkeeper
+!style="background-color: #eedd82"|Best Defender
+!style="background-color: #eedd82"|Best Midfielder
+!style="background-color: #eedd82"|Best Striker
+!style="background-color: #eedd82"|Rising Star<br>{{small|(Best Under-23)}}
+|-
+|align=center|[[2018–19 Serie A#Awards|2018–19]]
+|{{flagicon|POR}} [[Cristiano Ronaldo]] {{small|([[Juventus FC|Juventus]])}}
+|{{flagicon|SVN}} [[Samir Handanović]] {{small|([[Inter Milan]])}}
+|{{flagicon|SEN}} [[Kalidou Koulibaly]] {{small|([[SSC Napoli|Napoli]])}}
+|{{flagicon|SRB}} [[Sergej Milinković-Savić]] {{small|([[SS Lazio|Lazio]])}}
+|{{flagicon|ITA}} [[Fabio Quagliarella]] {{small|([[UC Sampdoria|Sampdoria]])}}
+|{{flagicon|ITA}} [[Nicolò Zaniolo]] {{small|([[AS Roma|Roma]])}}
+|{{center|<ref name="Serie A Awards 2018–19 2">{{Cite web |date=18 May 2019 |title=Lega Serie A premia i migliori calciatori della stagione 2018/2019 |url=http://www.legaseriea.it/uploads/default/attachments/comunicati/comunicati_m/7998/files/allegati/8069/cs_47.pdf |url-status=dead |archive-url=https://web.archive.org/web/20220411034331/https://www.legaseriea.it/uploads/default/attachments/comunicati/comunicati_m/7998/files/allegati/8069/cs_47.pdf |archive-date=11 April 2022 |access-date=19 May 2019 |publisher=Lega Serie A |language=it}}</ref><ref name="Serie A Awards 2018–19 1">{{Cite web |date=18 May 2019 |title=Ronaldo MVP in Serie A Awards |url=https://www.football-italia.net/138193/ronaldo-mvp-serie-awards |url-status=dead |archive-url=https://web.archive.org/web/20190518163135/https://football-italia.net/138193/ronaldo-mvp-serie-awards |archive-date=18 May 2019 |publisher=Football Italia}}</ref>}}
+|-
+|align=center|[[2019–20 Serie A#Awards|2019–20]]
+|{{flagicon|ARG}} [[Paulo Dybala]] {{small|([[Juventus FC|Juventus]])}}
+|{{flagicon|POL}} [[Wojciech Szczęsny]] {{small|([[Juventus FC|Juventus]])}}
+|{{flagicon|NED}} [[Stefan de Vrij]] {{small|([[Inter Milan]])}}
+|{{flagicon|ARG}} [[Papu Gómez|Alejandro Gómez]] {{small|([[Atalanta BC|Atalanta]])}}
+|{{flagicon|ITA}} [[Ciro Immobile]] {{small|([[SS Lazio|Lazio]])}}
+|{{flagicon|SWE}} [[Dejan Kulusevski]] {{small|([[Parma Calcio 1913|Parma]])}}
+|{{center|<ref>{{Cite AV media |url=https://www.youtube.com/watch?v=kS5vRnmjmrM |title=MVPs of the 2019/20 Season |date=8 August 2020 |type=YouTube |publisher=Serie A}}</ref>}}
+|-
+|align=center|[[2020–21 Serie A#Awards|2020–21]]
+|{{flagicon|BEL}} [[Romelu Lukaku]] {{small|([[Inter Milan]])}}
+|{{flagicon|ITA}} [[Gianluigi Donnarumma]] {{small|([[AC Milan]])}}
+|{{flagicon|ARG}} [[Cristian Romero (Argentine footballer)|Cristian Romero]] {{small|([[Atalanta BC|Atalanta]])}}
+|{{flagicon|ITA}} [[Nicolò Barella]] {{small|([[Inter Milan]])}}
+|{{flagicon|POR}} [[Cristiano Ronaldo]] {{small|([[Juventus FC|Juventus]])}}
+|{{flagicon|SRB}} [[Dušan Vlahović]] {{small|([[ACF Fiorentina|Fiorentina]])}}
+|{{center|<ref>{{cite web |title=MVP Serie A 2020/2021: Lukaku miglior giocatore, Ronaldo top attaccante|url=https://www.goal.com/it/notizie/mvp-serie-a-stagione-2020-2021/y8kume5nx8pk10a1i3yens4fe|website=Goal.com |accessdate=26 May 2025 |date=31 May 2021}}</ref>}}
+|-
+|align=center|[[2021–22 Serie A#Awards|2021–22]]
+|{{flagicon|POR}} [[Rafael Leão]] {{small|([[AC Milan]])}}
+|{{flagicon|FRA}} [[Mike Maignan]] {{small|([[AC Milan]])}}
+|{{flagicon|BRA}} [[Gleison Bremer|Bremer]] {{small|([[Torino FC|Torino]])}}
+|{{flagicon|CRO}} [[Marcelo Brozović]] {{small|([[Inter Milan]])}}
+|{{flagicon|ITA}} [[Ciro Immobile]] {{small|([[SS Lazio|Lazio]])}} 
+|{{flagicon|NGA}} [[Victor Osimhen]] {{small|([[SSC Napoli|Napoli]])}}
+|{{center|<ref>{{Cite news |date=22 May 2022 |title=MVP Serie A 2021/2022 – Rafael Leao Best Overall |publisher=Serie A |url=https://www.legaseriea.it/en/press/news/info/mvp-serie-a-2021-2022-rafael-leao-best-overall |url-status=dead |access-date=22 May 2022 |archive-url=https://web.archive.org/web/20220522215731/https://www.legaseriea.it/en/press/news/info/mvp-serie-a-2021-2022-rafael-leao-best-overall |archive-date=22 May 2022}}</ref><ref>{{Cite news |date=20 May 2022 |title=The MVPs of the Serie A 2021/2022 |publisher=Serie A |url=https://www.legaseriea.it/en/press/news/info/the-mvps-of-the-serie-a-2021-1 |url-status=dead |access-date=20 May 2022 |archive-url=https://web.archive.org/web/20220521081107/https://www.legaseriea.it/en/press/news/info/the-mvps-of-the-serie-a-2021-1 |archive-date=21 May 2022}}</ref>}}
+|-
+|align=center|[[2022–23 Serie A#Awards|2022–23]]
+|{{flagicon|GEO}} [[Khvicha Kvaratskhelia]] {{small|([[SSC Napoli|Napoli]])}}
+|{{flagicon|ITA}} [[Ivan Provedel]] {{small|([[SS Lazio|Lazio]])}}
+|{{flagicon|KOR}} [[Kim Min-jae (footballer)|Kim Min-jae]] {{small|([[SSC Napoli|Napoli]])}}
+|{{flagicon|ITA}} [[Nicolò Barella]] {{small|([[Inter Milan]])}}
+|{{flagicon|NGA}} [[Victor Osimhen]] {{small|([[SSC Napoli|Napoli]])}}
+|{{flagicon|ITA}} [[Nicolò Fagioli]] {{small|([[Juventus FC|Juventus]])}}
+|{{center|<ref name="awards2023">{{cite news |date=2 June 2023 |title=The MVPs of the Serie A 2022/2023 |publisher=Lega Serie A |url=https://www.legaseriea.it/en/media/serie-a/the-mvps-of-the-serie-a-2022-2023 |url-status=live |access-date=2 June 2023 |archive-url=https://web.archive.org/web/20230602155918/https://www.legaseriea.it/en/media/serie-a/the-mvps-of-the-serie-a-2022-2023 |archive-date=2 June 2023}}</ref><ref>{{cite news |date=2 June 2023 |title=The MVP – Best Overall of Serie A 2022/2023 |url=https://www.legaseriea.it/en/media/serie-a/the-mvp-best-overall-of-serie-a-2022-2023 |url-status=live |archive-url=https://web.archive.org/web/20230602163630/https://www.legaseriea.it/en/media/serie-a/the-mvp-best-overall-of-serie-a-2022-2023 |archive-date=2 June 2023 |access-date=2 June 2023 |website=Lega Serie A}}</ref>}}
+|-
+|align=center|[[2023–24 Serie A#Awards|2023–24]]
+|{{flagicon|ARG}} [[Lautaro Martínez]] {{small|([[Inter Milan]])}}
+|{{flagicon|ITA}} [[Michele Di Gregorio]] {{small|([[AC Monza|Monza]])}}
+|{{flagicon|ITA}} [[Alessandro Bastoni]] {{small|([[Inter Milan]])}}
+|{{flagicon|TUR}} [[Hakan Çalhanoğlu]] {{small|([[Inter Milan]])}}
+|{{flagicon|SRB}} [[Dušan Vlahović]] {{small|([[Juventus FC|Juventus]])}}
+|{{flagicon|NED}} [[Joshua Zirkzee]] {{small|([[Bologna FC 1909|Bologna]])}}
+|{{center|<ref>{{cite news |url=https://www.legaseriea.it/en/media/serie-a/the-mvps-of-the-serie-a-made-in-italy-2023-2024-1 |publisher=Serie A |access-date=24 May 2024 |date=24 May 2024 |title=MVPs of the Serie A Made in Italy 2023/2024 }}</ref><ref>{{cite news |url=https://www.legaseriea.it/en/media/serie-a/mvp-serie-a-2023-2024-lautaro-martinez-best-overall |publisher=Serie A |access-date=24 May 2024 |date=24 May 2024 |title=MVP Serie A 2023/2024 – Lautaro Martinez Best Overall }}</ref>}}
+|-
+|align=center|[[2024–25 Serie A#Awards|2024–25]]
+|{{flagicon|SCO}} [[Scott McTominay]] {{small|([[SSC Napoli|Napoli]])}}
+|{{flagicon|SRB}} [[Mile Svilar]] {{small|([[AS Roma|Roma]])}}
+|{{flagicon|ITA}} [[Alessandro Bastoni]] {{small|([[Inter Milan]])}}
+|{{flagicon|NED}} [[Tijjani Reijnders]] {{small|([[AC Milan]])}}
+|{{flagicon|ITA}} [[Mateo Retegui]] {{small|([[Atalanta BC|Atalanta]])}}
+|{{flagicon|ARG}} [[Nico Paz]] {{small|([[Como 1907|Como]])}}
+|{{center|<ref>{{cite news |url=https://www.legaseriea.it/en/media/serie-a/the-mvps-of-the-serie-a-2024-2025 |publisher=Serie A |access-date=23 May 2025 |date=23 May 2025 |title=The MVPs of the Serie A 2024/2025 }}</ref>}}
+|-
+|align=center|[[2025–26 Serie A#Awards|2025–26]]
+|{{flagicon|ITA}} [[Federico Dimarco]] {{small|([[Inter Milan]])}}
+|{{flagicon|SRB}} [[Mile Svilar]] {{small|([[AS Roma|Roma]])}}
+|{{flagicon|ITA}} [[Marco Palestra]] {{small|([[Cagliari Calcio|Cagliari]])}}
+|{{flagicon|ARG}} [[Nico Paz]] {{small|([[Como 1907|Como]])}}
+|{{flagicon|ARG}} [[Lautaro Martínez]] {{small|([[Inter Milan]])}}
+|{{flagicon|TUR}} [[Kenan Yıldız]] {{small|([[Juventus FC|Juventus]])}}
+|{{center|<ref>{{cite news |url=https://en.legaseriea.it/serie-a/news/the-mvps-of-serie-a-2025-2026 |publisher=Serie A |access-date=22 May 2026 |date=22 May 2026 |title=The MVPs of the Serie A 2025/2026 }}</ref><ref>{{cite news |url=https://en.legaseriea.it/serie-a/news/federico-dimarco-mvp-best-overall-for-serie-a-2025-2026 |publisher=Serie A |access-date=22 May 2026 |date=22 May 2026 |title=Federico Dimarco MVP Best Overall for Serie A 2025/2026 }}</ref>}}
+|}
+
+==Other awards==
+{| class="wikitable"
+|-
+!width="80" rowspan="2"|Season
+!colspan="5"|Category
+!rowspan="2"|Ref.
+|-
+!style="background-color: #eedd82"|Coach of the Season
+!style="background-color: #eedd82"|Most Valuable Field
+!style="background-color: #eedd82"|Goal of the Season
+!style="background-color: #eedd82"|Fair Play Moment
+!style="background-color: #eedd82"|''[[Frecciarossa]]'' Speed Award
+|-
+|align=center|[[2021–22 Serie A#Awards|2021–22]]
+|{{flagicon|ITA}} [[Stefano Pioli]] {{small|([[AC Milan]])}}
+|[[Stadio Friuli]] {{small|([[Udinese Calcio|Udinese]])}}
+|{{flagicon|FRA}} [[Théo Hernandez]] {{small|([[AC Milan]])}}
+|{{n/a|Not awarded}}
+|{{n/a|Not awarded}}
+|{{center|<ref>{{cite news |date=22 May 2022 |title=Stefano Pioli Coach of the Season of the Serie A TIM 2021/2022 |publisher=Lega Serie A |url=https://www.legaseriea.it/en/press/news/info/stefano-pioli-coach-of-the-season-of-the-serie-a-tim-2021-2022 |url-status=live |access-date=22 May 2022 |archive-url=https://web.archive.org/web/20220522211654/https://www.legaseriea.it/en/press/news/info/stefano-pioli-coach-of-the-season-of-the-serie-a-tim-2021-2022 |archive-date=22 May 2022}}</ref><ref>{{Cite tweet |number=1534580183856218112 |user=Udinese_1896 |title=🏟 𝐃𝐀𝐂𝐈𝐀 𝐀𝐑𝐄𝐍𝐀 🏟 Il campo della #DaciaArena eletto dalla @SerieA come il migliore del campionato 2021-22 🤩💪 Leggi di più 👉 https://bit.ly/3H6hpRL The Dacia Arena pitch has been named the best by #SerieA in the 2021/22 season 🤩💪 |date=8 June 2022 |access-date=31 May 2023}}</ref><ref>{{Cite tweet|user=SerieA_EN|number=1540605719854170112|title=Goal of the Season #SerieA 💎 2021/2022 goes to...🥁 }}</ref>}}
+|-
+|align=center|[[2022–23 Serie A#Awards|2022–23]]
+|{{flagicon|ITA}} [[Luciano Spalletti]] {{small|([[SSC Napoli|Napoli]])}}
+|[[Stadio Atleti Azzurri d'Italia]] {{small|([[Atalanta BC|Atalanta]])}}
+|{{flagicon|GEO}} [[Khvicha Kvaratskhelia]] {{small|([[SSC Napoli|Napoli]])}}
+|{{n/a|Not awarded}}
+|{{n/a|Not awarded}}
+|{{center|<ref>{{cite news |date=1 June 2023 |title=The Coach of the Season 2022/2023 |publisher=Lega Serie A |url=https://www.legaseriea.it/en/media/serie-a/the-coach-of-the-season-2022-2023 |url-status=live |access-date=1 June 2023 |archive-url=https://web.archive.org/web/20230601142805/https://www.legaseriea.it/en/media/serie-a/the-coach-of-the-season-2022-2023 |archive-date=1 June 2023}}</ref><ref>{{cite tweet |number=1669715929087836162|user=Atalanta_BC|title=𝗠𝗢𝗦𝗧 𝗩𝗔𝗟𝗨𝗔𝗕𝗟𝗘 𝗙𝗜𝗘𝗟𝗗 🥇 Il #Gewiss Stadium è il miglior terreno di gioco della @SerieA2022/23 🏟 👉 https://atalanta.it/news/il-gewiss-stadium-e-il-miglior-campo-2022-2023-della-serie-a/ The Gewiss Stadium playing surface has been named the best in @SerieA_EN in 2022/23 👏 |date=16 June 2023 |access-date=19 August 2023}}</ref><ref>{{Cite web |date=23 June 2023 |title=The Goal of the Season by Crypto.com |url=https://www.legaseriea.it/en/media/serie-a/the-goal-of-the-season-by-crypto-com |access-date=9 December 2023 |publisher=Lega Serie A}}</ref>}}
+|-
+|align=center|[[2023–24 Serie A#Awards|2023–24]]
+|{{flagicon|ITA}} [[Simone Inzaghi]] {{small|([[Inter Milan]])}}
+|[[Juventus Stadium]] {{small|([[Juventus FC|Juventus]])}}
+|{{flagicon|POR}} [[Dany Mota]] {{small|([[AC Monza|Monza]])}}
+|{{flagicon|ITA}} [[Alessandro Florenzi]] {{small|([[AC Milan]])}}
+|{{n/a|Not awarded}}
+|{{center|<ref>{{cite news |url=https://www.legaseriea.it/en/media/serie-a/simone-inzaghi-philadelphia-coach-of-the-season-of-serie-a-made-in-italy-2023-2024 |publisher=Serie A |access-date=24 May 2024 |date=24 May 2024 |title=Simone Inzaghi Philadelphia Coach of the Season of Serie A Made in Italy 2023/2024 }}</ref><ref>{{cite news |url=https://www.legaseriea.it/en/media/serie-a/most-valuable-field-stagione-sportiva-2023-2024|publisher=Serie A |access-date=7 August 2024 |date=7 August 2024 |title=Most Valuable Field stagione sportiva 2023/2024 }}</ref><ref>{{Cite news |date=28 June 2024 |title=The Goal of the Season by Crypto.com 2023/2024 |url=https://www.legaseriea.it/en/media/serie-a/the-goal-of-the-season-by-crypto-com-2023-2024 |access-date=1 July 2024 |publisher=Lega Serie A}}</ref><ref>{{Cite web |date=24 May 2024 |title=Assegnato a Florenzi il premio "Philadelphia Fair Play Moment Of The Season" |url=https://www.legaseriea.it/it/media/serie-a/assegnato-a-florenzi-il-premio-philadelphia-fair-play-moment-of-the-season-3 |access-date=24 May 2024 |website=Lega Serie A |language=it}}</ref>}}
+|-
+|align=center|[[2024–25 Serie A#Awards|2024–25]]
+|{{flagicon|ITA}} [[Antonio Conte]] {{small|([[SSC Napoli|Napoli]])}}
+|[[Stadio Brianteo]] {{small|([[AC Monza|Monza]])}}
+|{{flagicon|TUR}} [[Kenan Yıldız]] {{small|([[Juventus FC|Juventus]])}}
+|{{flagicon|ITA}} [[Claudio Ranieri]] {{small|([[AS Roma|Roma]])}}
+|{{flagicon|CMR}} [[Jackson Tchatchoua]] {{small|([[Hellas Verona FC|Hellas Verona]])}}
+|{{center|<ref name="speed"/><ref>{{Cite tweet |number=1926048315822469395 |user=SerieA |title=Il Philadelphia Coach of the Season È: Antonio Conte! 👑 🏆 |date=23 May 2025}}</ref><ref>{{Cite press release |title=Most Valuable Field stagione sportiva 2024/2025 |date=10 June 2025 |publisher=Lega Serie A |url=https://www.legaseriea.it/en/media/serie-a/most-valuable-field-stagione-sportiva-2024-2025 |language=it |access-date=24 June 2025}}</ref><ref>{{Cite press release |title=Yildiz vince il premio “Iliad Goal of the Season” |date=19 June 2025 |publisher=Lega Serie A |url=https://www.legaseriea.it/it/media/serie-a/yildiz-vince-il-premio-iliad-goal-of-the-season |language=it |access-date=19 June 2025}}</ref><ref>{{cite press release|url=https://www.legaseriea.it/it/media/serie-a/assegnato-a-claudio-ranieri-il-premio-philadelphia-fair-play-moment-of-the-season|title=A Claudio Ranieri il premio “Philadelphia Fair Play Moment of the Season”|access-date=26 May 2025|date=24 May 2025|publisher=Serie A|language=it}}</ref>}}
+|-
+|align=center|[[2025–26 Serie A#Awards|2025–26]]
+|{{flagicon|ROU}} [[Cristian Chivu]] {{small|([[Inter Milan]])}}
+|[[Mapei Stadium – Città del Tricolore|Mapei Stadium]] {{small|([[US Sassuolo Calcio|Sassuolo]])}}
+|{{flagicon|POR}} [[Francisco Conceição]] {{small|([[Juventus FC|Juventus]])}}
+|{{flagicon|SRB}} [[Vanja Milinković-Savić]] {{small|([[SSC Napoli|Napoli]])}}
+|{{flagicon|ITA}} [[Marco Palestra]] {{small|([[Cagliari Calcio|Cagliari]])}}
+|{{center|<ref>{{cite press release|url=https://en.legaseriea.it/serie-a/news/cristian-chivu-philadelphia-coach-of-the-season-for-serie-a-2025-2026|title=Cristian Chivu Philadelphia Coach Of The Season for Serie A 2025/2026|access-date=22 May 2026|date=22 May 2026|publisher=Serie A}}</ref><ref>{{cite press release|url=https://www.legaseriea.it/serie-a/news/most-valuable-field-stagione-sportiva-2025-2026|title=Most Valuable Field Stagione Sportiva 2025/2026|access-date=10 June 2026|date=10 June 2026|publisher=Serie A}}</ref><ref>{{cite press release |url=https://en.legaseriea.it/serie-a/news/conceicao-wins-the-iliad-goal-of-the-season-award |publisher=Serie A |access-date=30 June 2026 |date=30 June 2026 |title=Conceição wins the ‘iliad Goal of the Season’ award}}</ref><ref>{{cite press release|url=https://en.legaseriea.it/serie-a/news/the-philadelphia-fair-play-moment-of-the-season|title=The Philadelphia Fair Play Moment Of The Season|access-date=22 May 2026|date=22 May 2026|publisher=Serie A}}</ref><ref>{{cite press release|url=https://www.legaseriea.it/serie-a/news/marco-palestra-vince-il-frecciarossa-speed-award-2025-2026|title=Marco Palestra vince il Frecciarossa Speed Award 2025/2026|access-date=25 May 2026|date=25 May 2026|publisher=Serie A|language=it}}</ref>}}
+|}
+
+==Multiple winners==
+Players in '''bold ''' are still active in Serie A. Players in ''italics'' are still active in professional football outside of Serie A.
+{| class="wikitable"
+!scope=col|Rank
+!scope=col|Player
+!scope=col|Wins
+!scope=col|Categories
+|-
+!rowspan="9"|1
+|{{flagicon|ITA}} '''[[Nicolò Barella]]'''
+|rowspan="9"|{{center|2}}
+|Best Midfielder {{small|(2020–21, 2022–23)}}
+|-
+|{{flagicon|ITA}} '''[[Alessandro Bastoni]]'''
+|Best Defender {{small|(2023–24, 2024–25)}}
+|-
+|{{flagicon|ITA}} ''[[Ciro Immobile]]''
+|Best Striker {{small|(2019–20, 2021–22)}}
+|-
+|{{flagicon|ARG}} '''[[Lautaro Martínez]]'''
+|Most Valuable Player {{small|(2023–24)}}, Best Striker {{small|(2025–26)}}
+|-
+|{{flagicon|NGA}} ''[[Victor Osimhen]]''
+|Best Under-23 {{small|(2021–22)}}, Best Striker {{small|(2022–23)}}
+|-
+|{{flagicon|ARG}} '''[[Nico Paz]]'''
+|Best Under-23 {{small|(2024–25)}}, Best Midfielder {{small|(2025–26)}}
+|-
+|{{flagicon|POR}} ''[[Cristiano Ronaldo]]''
+|Most Valuable Player {{small|(2018–19)}}, Best Striker {{small|(2020–21)}}
+|-
+|{{flagicon|SRB}} '''[[Mile Svilar]]'''
+|Best Goalkeeper {{small|(2024–25, 2025–26)}}
+|-
+|{{flagicon|SRB}} '''[[Dušan Vlahović]]'''
+|Best Under-23 {{small|(2020–21)}}, Best Striker {{small|(2023–24)}}
+|}
+
+==References==
+{{reflist|2}}
+
+==See also==
+*[[Gran Galà del Calcio]]
+*[[Serie A Team of the Year]]
+*[[Guerin d'Oro]]
+*[[Panchina d'Oro]]
+
+{{Serie A Awards}}
+{{Football in Italy}}
+
+[[Category:Awards established in 2019]]
+[[Category:Italian football trophies and awards]]
+[[Category:Serie A trophies and awards]]
+[[Category:Serie A players]]
+[[Category:Association football player non-biographical articles]]

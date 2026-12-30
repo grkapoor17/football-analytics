@@ -1,0 +1,343 @@
+{{Short description|Award given to the best footballers of Bundesliga}}
+{{Use dmy dates|date=May 2024}}
+{{Infobox sports award
+| name        = Bundesliga Awards
+| sport       = [[Association football]]
+| competition = [[Bundesliga]]
+| discipline  =
+| givenfor    = Best players of each Bundesliga season
+| English     =
+| nickname    =
+| sponsor     =
+| location    =
+| country     = Germany
+| first       = 2017
+| number      = 10
+| last        = 
+| firstwinner = {{unbulleted list|{{flagathlete|[[Robert Lewandowski]]|POL}}|<small>(2020)</small>}}
+| mostwins    = {{unbulleted list|{{flagathlete|[[Robert Lewandowski]]|POL}}|{{flagathlete|[[Erling Haaland]]|NOR}}|{{flagathlete|[[Christopher Nkunku]]|FRA}}|{{flagathlete|[[Jude Bellingham]]|ENG}}|{{flagathlete|[[Florian Wirtz]]|GER}}|{{flagathlete|[[Harry Kane]]|ENG}}|{{flagathlete|[[Michael Olise]]|FRA}}|1 time each}}
+| mostrecent  = {{unbulleted list|{{flagathlete|[[Michael Olise]]|FRA}}|<small>(2026)</small>}}
+| url         = 
+}}
+The '''Bundesliga Awards''' are awarded every year to the best footballers of [[Bundesliga]].
+
+==Criteria==
+Bundesliga Player of the Season, Rookie of the Season, Fair Play of the Season and Team of the Season awards are decided by fans (40%), clubs (30%) and experts (30%) votes.<ref>{{Cite web |last= |title=Alphonso Davies named as Bundesliga Rookie of the Year for 2019–20 season {{!}} MLSSoccer.com |url=https://www.mlssoccer.com/news/alphonso-davies-named-bundesliga-rookie-year-2019-20-season |access-date=5 November 2023 |website=mlssoccer |language=en |archive-date=13 November 2023 |archive-url=https://web.archive.org/web/20231113001614/https://www.mlssoccer.com/news/alphonso-davies-named-bundesliga-rookie-year-2019-20-season |url-status=live }}</ref><ref name=":0">{{Cite web |last= |first= |title=Fair Play-Auszeichnung: Vincenzo Grifo will keinen unberechtigten Elfmeter |url=https://www.schwarzwaelder-bote.de/inhalt.fair-play-auszeichnung-vincenzo-grifo-will-keinen-unberechtigten-elfmeter.fb0a18b0-bf74-42a7-b7d8-888f234e29de.html |access-date=5 November 2023 |website=schwarzwaelder-bote.de |language=de |archive-date=5 November 2023 |archive-url=https://web.archive.org/web/20231105165101/https://www.schwarzwaelder-bote.de/inhalt.fair-play-auszeichnung-vincenzo-grifo-will-keinen-unberechtigten-elfmeter.fb0a18b0-bf74-42a7-b7d8-888f234e29de.html |url-status=live }}</ref>
+
+==Winners==
+{| class="wikitable"
+|+
+!Season
+!Player of the Season
+!Rookie of the Season
+!Goal of the Season
+!Save of the Season
+!Ref.
+|-
+|[[2016–17 Bundesliga|2016–17]]
+|{{n/a}}
+|{{flagicon|FRA}} [[Ousmane Dembélé]] ([[Borussia Dortmund]])
+|{{flagicon|ALG}} [[Nabil Bentaleb]] ([[FC Schalke 04|Schalke 04]])
+|{{n/a}}
+|<ref>{{cite news |date=21 June 2017 |title=Borussia Dortmund news: Ousmane Dembele wins Bundesliga Rookie of the Season award |url=https://www.goal.com/en/news/borussia-dortmund-star-dembele-wins-bundesliga-rookie-of-the-season-award/1ckiuvhwdrtg1etpm40q8i3mk |access-date=4 November 2023 |website=Goal.com |archive-date=5 November 2023 |archive-url=https://web.archive.org/web/20231105170557/https://www.goal.com/en/news/borussia-dortmund-star-dembele-wins-bundesliga-rookie-of-the-season-award/1ckiuvhwdrtg1etpm40q8i3mk |url-status=live }}</ref><ref>{{cite news |title=Bentaleb rocket voted 2016/17 Bundesliga Goal of the Season |url=https://www.bundesliga.com/en/news/Bundesliga/nabil-bentaleb-rocket-voted-2016-17-goal-of-the-season-augsburg-schalke-446100.jsp |access-date=21 November 2023 |publisher=Bundesliga |archive-date=18 January 2024 |archive-url=https://web.archive.org/web/20240118064306/https://www.bundesliga.com/en/news/Bundesliga/nabil-bentaleb-rocket-voted-2016-17-goal-of-the-season-augsburg-schalke-446100.jsp |url-status=dead }}</ref>
+|-
+|[[2017–18 Bundesliga|2017–18]]
+|{{n/a}}
+|{{flagicon|MAR}} [[Amine Harit]] ([[FC Schalke 04|Schalke 04]])
+|{{flagicon|GER}} [[Jonas Hector]] ([[1. FC Köln]])
+|{{flagicon|GER}} [[Bernd Leno]] ([[Bayer 04 Leverkusen|Bayer Leverkusen]])
+|<ref>{{cite news |title=Morocco's Harit wins German rookie award |work=BBC Sport |url=https://www.bbc.com/sport/football/44300782 |access-date=4 November 2023 |archive-date=5 November 2023 |archive-url=https://web.archive.org/web/20231105165057/https://www.bbc.com/sport/football/44300782 |url-status=live }}</ref><ref>{{cite news |title=Jonas Hector wins 2017/18 Bundesliga Goal of the Season! |url=https://www.bundesliga.com/en/news/Bundesliga/goal-of-the-season-2017-18-james-rodriguez-reus-pulisic-bailey-kimmich-506995.jsp |access-date=4 November 2023 |publisher=Bundesliga |archive-date=9 November 2020 |archive-url=https://web.archive.org/web/20201109010949/https://www.bundesliga.com/en/news/Bundesliga/goal-of-the-season-2017-18-james-rodriguez-reus-pulisic-bailey-kimmich-506995.jsp |url-status=live }}</ref><ref>{{Citation |title=Greatest Save of the 2017/18 Season – Bernd Leno |date=13 June 2018 |url=https://www.youtube.com/watch?v=iR7oUwHKfWQ |access-date=22 November 2023 |via=YouTube |archive-date=15 August 2023 |archive-url=https://web.archive.org/web/20230815125756/https://www.youtube.com/watch?app=desktop&v=iR7oUwHKfWQ |url-status=live }}</ref>
+|-
+|[[2018–19 Bundesliga|2018–19]]
+|{{n/a}}
+|{{flagicon|TUR}} [[Ozan Kabak]] ([[VfB Stuttgart]])
+|{{flagicon|FRA}} [[Franck Ribéry]] ([[FC Bayern Munich|Bayern Munich]])
+|{{flagicon|SUI}} [[Roman Bürki]] ([[Borussia Dortmund]])
+|<ref>{{cite news |date=4 July 2019 |title=Who is Ozan Kabak? Bundesliga's Rookie of the Year who idolises Virgil van Dijk {{!}} Goal.com |url=https://www.goal.com/en/news/ozan-kabak---bundesligas-rookie-of-the-year-who-idolises-van-dijk/1wtoof2id1ko41jexyg3xjtmrq |access-date=4 November 2023 |website=Goal.com |archive-date=5 November 2023 |archive-url=https://web.archive.org/web/20231105165054/https://www.goal.com/en/news/ozan-kabak---bundesligas-rookie-of-the-year-who-idolises-van-dijk/1wtoof2id1ko41jexyg3xjtmrq |url-status=live }}</ref><ref>{{cite web |date=21 October 2022 |title=7 memorable Franck Ribery moments for FC Bayern |url=https://fcbayern.com/en/news/2020/04/top-7--riberys-best-moments-in-red-and-white |access-date=4 November 2023 |publisher=FC Bayern Munich |archive-date=21 November 2023 |archive-url=https://web.archive.org/web/20231121180316/https://fcbayern.com/en/news/2020/04/top-7--riberys-best-moments-in-red-and-white |url-status=live }}</ref><ref>{{Citation |title=Save of the Season: The Winner is… |date=27 June 2019 |url=https://www.youtube.com/watch?v=5Tyz31Ylzrc |access-date=22 November 2023 |via=YouTube |archive-date=15 August 2023 |archive-url=https://web.archive.org/web/20230815125750/https://www.youtube.com/watch?app=desktop&v=5Tyz31Ylzrc |url-status=live }}</ref>
+|-
+|[[2019–20 Bundesliga|2019–20]]
+|{{flagicon|POL}} [[Robert Lewandowski]] ([[FC Bayern Munich|Bayern Munich]])
+|{{flagicon|CAN}} [[Alphonso Davies]] ([[FC Bayern Munich|Bayern Munich]])
+|{{flagicon|GER}} [[Emre Can]] ([[Borussia Dortmund]])
+|{{n/a}}
+|<ref>{{cite news |date=29 June 2020 |title=Robert Lewandowski is the Bundesliga Player of the Season |url=https://fcbayern.com/en/news/2020/06/robert-lewandowski-player-of-the-season |access-date=4 November 2023 |publisher=FC Bayern Munich}}</ref><ref>{{cite news |title=Davies beats Haaland to win Bundesliga Rookie |url=https://www.beinsports.com/en-mena/football/bundesliga/articles/davies-beats-haaland-to-win-bundesliga-rook-1 |access-date=4 November 2023 |website=beIN Sports |archive-date=5 November 2023 |archive-url=https://web.archive.org/web/20231105165054/https://www.beinsports.com/en-mena/football/bundesliga/articles/davies-beats-haaland-to-win-bundesliga-rook-1 |url-status=live }}</ref><ref>{{cite news |date=20 July 2020 |title=Emre Can wins Bundesliga Goal of the Season Award |url=https://bvbwatch.com/emre-can-wins-bundesliga-goal-of-the-season-award/ |access-date=4 November 2023 |website=BVB Watch |archive-date=21 November 2023 |archive-url=https://web.archive.org/web/20231121180317/https://bvbwatch.com/emre-can-wins-bundesliga-goal-of-the-season-award/ |url-status=usurped }}</ref>
+|-
+|[[2020–21 Bundesliga|2020–21]]
+|{{flagicon|NOR}} [[Erling Haaland]] ([[Borussia Dortmund]])
+|{{flagicon|COD}} [[Silas Katompa Mvumpa|Silas]] ([[VfB Stuttgart]])
+|{{flagicon|AUT}} [[Valentino Lazaro]] ([[Borussia Mönchengladbach]])
+|{{n/a}}
+|<ref>{{cite web |date=25 May 2021 |title=Haaland named Player of the Season in Germany, despite Lewandowski scoring 41 goals |url=https://www.marca.com/en/football/bundesliga/2021/05/25/60ad5896ca474129638b4685.html |access-date=14 August 2023 |newspaper=Marca |archive-date=1 June 2025 |archive-url=https://web.archive.org/web/20250601174332/https://www.marca.com/en/football/bundesliga/2021/05/25/60ad5896ca474129638b4685.html |url-status=live }}</ref><ref>{{cite news |title=Silas Wamangituka is Bundesliga Rookie of the Season |url=https://www.vfb.de/en/vfb/latest/news/professionals/2021/silas-wamangituka-bundesliga-rookie-of-the-season/ |access-date=4 November 2023 |publisher=VfB Stuttgart |archive-date=5 November 2023 |archive-url=https://web.archive.org/web/20231105165055/https://www.vfb.de/en/vfb/latest/news/professionals/2021/silas-wamangituka-bundesliga-rookie-of-the-season/ |url-status=live }}</ref><ref>{{cite news |title=Valentino Lazaro's scorpion kick voted Goal of the Season! |url=https://www.bundesliga.com/en/bundesliga/news/goal-of-the-season-vote-20-21-lewandowski-haaland-kimmich-lazaro-16162 |access-date=4 November 2023 |publisher=Bundesliga |archive-date=9 December 2023 |archive-url=https://web.archive.org/web/20231209213432/https://www.bundesliga.com/en/bundesliga/news/goal-of-the-season-vote-20-21-lewandowski-haaland-kimmich-lazaro-16162 |url-status=live }}</ref>
+|-
+|[[2021–22 Bundesliga|2021–22]]
+|{{flagicon|FRA}} [[Christopher Nkunku]] ([[RB Leipzig]])
+|{{flagicon|DEN}} [[Jesper Lindstrøm]] ([[Eintracht Frankfurt]])
+|{{flagicon|PHI}} [[Gerrit Holtmann]] ([[VfL Bochum]])
+|{{n/a}}
+|<ref>{{cite news |date=16 May 2022 |title=Nkunku beats Lewandowski to be named Bundesliga player of the season for 2021–22 |url=https://www.goal.com/en/news/nkunku-beats-lewandowski-named-bundesliga-player-of-the-season-2021-22/blt5657c8aea07c356b |access-date=4 November 2023 |website=Goal.com |archive-date=5 November 2023 |archive-url=https://web.archive.org/web/20231105170557/https://www.goal.com/en/news/nkunku-beats-lewandowski-named-bundesliga-player-of-the-season-2021-22/blt5657c8aea07c356b |url-status=live }}</ref><ref>{{cite news |title=Arsenal 'have opened talks with Eintracht Frankfurt over a £17m move for winger Jesper Lindstrom' |url=https://m.allfootballapp.com/news/EPL/Arsenal-have-opened-talks-with-Eintracht-Frankfurt-over-a-%C2%A317m-move-for-winger-Jesper-Lindstrom/2913226 |access-date=4 November 2023 |website=All Football |archive-date=5 November 2023 |archive-url=https://web.archive.org/web/20231105165054/https://m.allfootballapp.com/news/EPL/Arsenal-have-opened-talks-with-Eintracht-Frankfurt-over-a-%C2%A317m-move-for-winger-Jesper-Lindstrom/2913226 |url-status=live }}</ref><ref>{{cite web |title=Incredible solo run! – GOAL of the SEASON 21/22 by Gerrit Holtmann |url=https://footballghana.com/incredible-solo-run-goal-of-the-season-2122-by-gerrit-holtmann |access-date=4 November 2023 |website=Footballghana |archive-date=21 November 2023 |archive-url=https://web.archive.org/web/20231121181818/https://footballghana.com/incredible-solo-run-goal-of-the-season-2122-by-gerrit-holtmann |url-status=live }}</ref>
+|-
+|[[2022–23 Bundesliga|2022–23]]
+|{{flagicon|ENG}} [[Jude Bellingham]] ([[Borussia Dortmund]])
+|{{flagicon|GER}} [[Karim Adeyemi]] ([[Borussia Dortmund]])
+|{{flagicon|NED}} [[Matthijs de Ligt]] ([[FC Bayern Munich|Bayern Munich]])
+|{{n/a}}
+|<ref>{{cite news |title=Bellingham named Bundesliga player of the season |work=BBC Sport |url=https://www.bbc.com/sport/football/65745978 |access-date=4 November 2023 |archive-date=5 November 2023 |archive-url=https://web.archive.org/web/20231105165054/https://www.bbc.com/sport/football/65745978 |url-status=live }}</ref><ref>{{cite news |date=4 November 2023 |title=Karim Adeyemi named 2022/2023 Rookie of the Season |url=http://www.bvb.de/eng/News/Overview/Karim-Adeyemi-named-2022-2023-Rookie-of-the-Season/ |access-date=4 November 2023 |publisher=Borussia Dortmund |archive-date=18 November 2023 |archive-url=https://web.archive.org/web/20231118041939/https://www.bvb.de/eng/News/Overview/Karim-Adeyemi-named-2022-2023-Rookie-of-the-Season/ |url-status=live }}</ref><ref>{{cite news |title=Die Top-Tore der Saison 2022/23 |url=https://www.bundesliga.com/de/bundesliga/news/top-tore-saison-2022-23-monat-treffer-schonste-21345 |access-date=4 November 2023 |publisher=Bundesliga |language=de |archive-date=21 November 2023 |archive-url=https://web.archive.org/web/20231121180315/https://www.bundesliga.com/de/bundesliga/news/top-tore-saison-2022-23-monat-treffer-schonste-21345 |url-status=live }}</ref>
+|-
+|[[2023–24 Bundesliga|2023–24]]
+|{{flagicon|GER}} [[Florian Wirtz]] ([[Bayer 04 Leverkusen|Bayer Leverkusen]])
+|{{flagicon|NGA}} [[Victor Boniface]] ([[Bayer 04 Leverkusen|Bayer Leverkusen]])
+|{{flagicon|ENG}} [[Harry Kane]] ([[FC Bayern Munich|Bayern Munich]])
+|{{n/a}}
+|<ref>{{cite news|title=Florian Wirtz named Bundesliga Player of the Season for 2023/24|url=https://www.bundesliga.com/en/bundesliga/news/florian-wirtz-player-of-the-season-2023-24-ea-sports-27424|date=20 May 2024|access-date=20 May 2024|publisher=Bundesliga|archive-date=21 May 2024|archive-url=https://web.archive.org/web/20240521233517/https://www.bundesliga.com/en/bundesliga/news/florian-wirtz-player-of-the-season-2023-24-ea-sports-27424|url-status=live}}</ref><ref>{{cite news|title=Bayer Leverkusen's Victor Boniface named Rookie of the Season!|url=https://www.bundesliga.com/en/bundesliga/news/vote-2023-24-rookie-of-the-season-sorare-boniface-xavi-maatsen-beier-27355|date=15 May 2024|access-date=15 May 2024|publisher=Bundesliga|archive-date=19 May 2024|archive-url=https://web.archive.org/web/20240519102920/https://www.bundesliga.com/en/bundesliga/news/vote-2023-24-rookie-of-the-season-sorare-boniface-xavi-maatsen-beier-27355|url-status=live}}</ref><ref>{{cite news |title=Harry Kane wins Bundesliga Goal of the Season 2023/24! |url=https://www.bundesliga.com/en/bundesliga/news/goal-of-the-month-vote-17205 |access-date=3 August 2024 |publisher=Bundesliga |archive-date=12 November 2021 |archive-url=https://web.archive.org/web/20211112183012/https://www.bundesliga.com/en/bundesliga/news/goal-of-the-month-vote-2021-22-17205 |url-status=live }}</ref>
+|-
+|[[2024–25 Bundesliga|2024–25]]
+|{{flagicon|ENG}} [[Harry Kane]] ([[FC Bayern Munich|Bayern Munich]])
+|{{flagicon|FRA}} [[Michael Olise]] ([[FC Bayern Munich|Bayern Munich]])
+|{{flagicon|AUT}} [[Leopold Querfeld]] ([[1. FC Union Berlin|Union Berlin]])
+|{{n/a}}
+|<ref>{{cite news|title=Harry Kane named Bundesliga Player of the Season for 2024/25!|url=https://www.bundesliga.com/en/bundesliga/news/harry-kane-bundesliga-player-of-the-season-2024-25-32339|date=21 May 2025|access-date=22 May 2025|publisher=Bundesliga|archive-date=10 January 2026|archive-url=https://web.archive.org/web/20260110030615/https://www.bundesliga.com/en/bundesliga/news/harry-kane-bundesliga-player-of-the-season-2024-25-32339|url-status=live}}</ref><ref>{{cite news|title=Bayern Munich's Michael Olise named 2024/25 Rookie of the Season!|url=https://www.bundesliga.com/en/bundesliga/news/vote-rookie-of-the-month-award-2024-25-best-young-player-sorare-29227|date=18 May 2025|access-date=22 May 2025|publisher=Bundesliga|archive-date=10 January 2026|archive-url=https://web.archive.org/web/20260110223635/https://www.bundesliga.com/en/bundesliga/news/vote-rookie-of-the-month-award-2024-25-best-young-player-sorare-29227|url-status=live}}</ref><ref>{{cite news|title=Union Berlin's Leopold Querfeld wins Bundesliga Goal of the Season 2024/25|url=https://www.bundesliga.com/en/bundesliga/news/2024-25-goal-of-the-month-season-vote-28780|date=2 June 2025|access-date=2 June 2025|publisher=Bundesliga|archive-date=14 September 2024|archive-url=https://web.archive.org/web/20240914190740/https://www.bundesliga.com/en/bundesliga/news/2024-25-goal-of-the-month-season-vote-28780|url-status=live}}</ref>
+|-
+|[[2025–26 Bundesliga|2025–26]]
+|{{flagicon|FRA}} [[Michael Olise]] ([[FC Bayern Munich|Bayern Munich]])
+|{{flagicon|CIV}} [[Yan Diomande]] ([[RB Leipzig]])
+|{{flagicon|GER}} [[Ragnar Ache]] ([[1. FC Köln]])
+|{{flagicon|POR}} [[Daniel Heuer Fernandes]] ([[Hamburger SV]])
+|<ref>{{cite news|title=Bayern Munich's Michael Olise named 2025/26 Player of the Season|url=https://www.bundesliga.com/en/bundesliga/news/player-of-the-month-2025-26-vote-winners-ea-sports-olise-34233|date=16 May 2026|access-date=16 May 2026|publisher=Bundesliga}}</ref><ref>{{cite news|title=Yan Diomande named 2025/26 Bundesliga Rookie of the Season!|url=https://www.bundesliga.com/en/bundesliga/news/rookie-of-the-month-2025-26-vote-winners-sorare-34232|date=18 May 2026|access-date=18 May 2026|publisher=Bundesliga|archive-date=9 June 2026|archive-url=https://web.archive.org/web/20260609234909/https://www.bundesliga.com/en/bundesliga/news/rookie-of-the-month-2025-26-vote-winners-sorare-34232|url-status=live}}</ref><ref>{{cite news|title=Cologne's Ragnar Ache wins Bundesliga Goal of the Season 2025/26|url=https://www.bundesliga.com/en/bundesliga/news/2025-26-goal-of-the-month-season-vote-33934|date=26 May 2026|access-date=26 May 2026|publisher=Bundesliga|archive-date=27 December 2025|archive-url=https://web.archive.org/web/20251227113835/https://www.bundesliga.com/en/bundesliga/news/2025-26-goal-of-the-month-season-vote-33934|url-status=live}}</ref><ref>{{cite news|title=Winners of your Heroes of the Season vote!|url=https://www.bundesliga.com/en/bundesliga/news/heroes-of-season-skills-tackles-saves-celebration-pass-vote-37555|date=2 June 2026|access-date=9 August 2026|publisher=Bundesliga}}</ref>
+|}
+
+==Fair Play of the Season==
+{| class="wikitable"
+|+
+!Season
+!Winner
+!Reason
+!Ref.
+|-
+|[[2021–22 Bundesliga|2021–22]]
+|{{flagicon|ITA}} [[Vincenzo Grifo]] ([[SC Freiburg]])
+|Confessing that he wasn't fouled and asking the referee to cancel the decision to give his team a penalty.
+|<ref name=":0" />
+|-
+|[[2022–23 Bundesliga|2022–23]]
+|[[1. FC Union Berlin|Union Berlin]]
+|Stopping the goal celebration to ask for a medical help for a pitch-side photographer who injured himself while trying to take a photo of them and suddenly slipped.
+|<ref>{{cite news |date=23 June 2023 |title=Union Berlin win Bundesliga's Fair Play Award |website=Get German Football News |url=https://www.getfootballnewsgermany.com/2023/union-berlin-win-bundesligas-fair-play-award/ |access-date=14 August 2023 |archive-date=15 August 2023 |archive-url=https://web.archive.org/web/20230815125747/https://www.getfootballnewsgermany.com/2023/union-berlin-win-bundesligas-fair-play-award/ |url-status=live }}</ref>
+|-
+|[[2023–24 Bundesliga|2023–24]]
+|{{flagicon|GER}} [[Timo Becker (footballer, born 1997)|Timo Becker]] ([[Holstein Kiel]])
+|Ensuring his rival that he wasn't fouled after he went to ground, following an aerial challenge in the penalty area.
+|<ref>{{cite news |title=Holstein Kiel's Timo Becker wins Fair Play Moment of the Season, presented by Milka! |url=https://www.bundesliga.com/en/bundesliga/news/fair-play-moment-der-season-by-milka-2023-24-27677 |access-date=3 August 2024 |publisher=Bundesliga |archive-date=3 August 2024 |archive-url=https://web.archive.org/web/20240803172315/https://www.bundesliga.com/en/bundesliga/news/fair-play-moment-der-season-by-milka-2023-24-27677 |url-status=live }}</ref>
+|-
+|[[2024–25 Bundesliga|2024–25]]
+|[[SC Freiburg]]
+|Stopping their celebration after a win to applaud [[Holstein Kiel]] and their supporters, who were relegated with the result.
+|<ref>{{Cite web |title=Freiburg win Milka Fair Play of the Season award for 2024/25 |url=https://www.bundesliga.com/en/bundesliga/news/milka-fair-play-of-the-season-award-vote-nominees-wirtz-bayern-32542 |access-date=2026-08-09 |website=bundesliga.com - the official Bundesliga website |language=en}}</ref>
+|-
+|[[2025–26 Bundesliga|2025–26]]
+|{{flagicon|AUT}} [[Michael Gregoritsch]] ([[FC Augsburg]])
+|Turning down a free kick in a dangerous position and telling the referee to overturn his foul decision in his side's match against [[Hamburger SV]].
+|<ref>{{cite news |title=Michael Gregoritsch wins 2025/26 Milka Fair Play of the Season award! |url=https://www.bundesliga.com/en/bundesliga/news/milka-fair-play-of-the-season-award-2025-26-vote-dortmund-leipzig-37623 |date=10 June 2026 |access-date=10 June 2026 |publisher=Bundesliga |archive-date=10 June 2026 |archive-url=https://web.archive.org/web/20260610155134/https://www.bundesliga.com/en/bundesliga/news/milka-fair-play-of-the-season-award-2025-26-vote-dortmund-leipzig-37623 |url-status=live }}</ref>
+|}
+
+==Team of the Season==
+===Winners===
+Players marked '''bold''' won the Bundesliga Player of the Season Award in that respective season.
+{| class="wikitable"
+|-
+!Season
+!Goalkeeper ''(club)''
+!Defenders ''(clubs)''
+!Midfielders ''(clubs)''
+!Forwards ''(clubs)''
+!Coach ''(club)''
+|-
+| style="text-align:centre;" |[[2012–13 Bundesliga|2012–13]]<ref>{{cite web |date=9 May 2013 |title=Finalistas da Champions, Borussia e Bayern dominam seleção do Alemão |url=https://globoesporte.globo.com/futebol/futebol-internacional/futebol-alemao/noticia/2013/05/finalistas-da-champions-borussia-e-bayern-dominam-selecao-do-alemao.html |access-date=15 August 2023 |website=Globo Esporte |language=pt |archive-date=6 June 2023 |archive-url=https://web.archive.org/web/20230606104353/https://globoesporte.globo.com/futebol/futebol-internacional/futebol-alemao/noticia/2013/05/finalistas-da-champions-borussia-e-bayern-dominam-selecao-do-alemao.html |url-status=live }}</ref>
+|{{flagicon|GER}} [[Manuel Neuer]] ''(Bayern Munich)''
+| style="text-align:left;" |{{flagicon|AUT}} [[David Alaba]] ''(Bayern Munich)''<br />{{flagicon|BRA}} [[Dante (footballer)|Dante]] ''(Bayern Munich)''<br />{{flagicon|GER}} [[Mats Hummels]] ''(Borussia Dortmund)''<br />{{flagicon|JPN}} [[Atsuto Uchida]] ''(Schalke 04)''
+| style="text-align:left;" |{{flagicon|GER}} [[Bastian Schweinsteiger]] ''(Bayern Munich)''<br />{{flagicon|GER}} [[Mario Götze]] ''(Borussia Dortmund)''<br />{{flagicon|GER}} [[İlkay Gündoğan]] ''(Borussia Dortmund)''
+| style="text-align:left;" |{{flagicon|VEN}} [[Juan Arango]] ''(Borussia Mönchengladbach)''<br />{{flagicon|POL}} [[Robert Lewandowski]] ''(Borussia Dortmund)''<br />{{flagicon|POL}} [[Jakub Błaszczykowski]] ''(Borussia Dortmund)''
+|{{n/a}}
+|-
+| style="text-align:centre;" |[[2013–14 Bundesliga|2013–14]]<ref>{{cite web |date=14 August 2023 |title=Schalke's Uchida makes Bundesliga Team of the Year |url=http://www.tribalfootball.com/articles/schalke-s-uchida-makes-bundesliga-team-year-4021851 |access-date=15 August 2023 |website=Tribal Football |archive-date=2 October 2023 |archive-url=https://web.archive.org/web/20231002104331/https://www.tribalfootball.com/articles/schalke-s-uchida-makes-bundesliga-team-year-4021851 |url-status=live }}</ref>
+|{{flagicon|GER}} [[Manuel Neuer]] ''(Bayern Munich)''
+| style="text-align:left;" |{{flagicon|AUT}} [[David Alaba]] ''(Bayern Munich)''<br />{{flagicon|GRE}} [[Sokratis Papastathopoulos]] ''(Borussia Dortmund)''<br />{{flagicon|GER}} [[Mats Hummels]] ''(Borussia Dortmund)''<br />{{flagicon|JPN}} [[Atsuto Uchida]] ''(Schalke 04)''
+| style="text-align:left;" |{{flagicon|TUR}} [[Nuri Şahin]] ''(Borussia Dortmund)''<br />{{flagicon|NED}} [[Arjen Robben]] ''(Bayern Munich)''<br />{{flagicon|GER}} [[Philipp Lahm]] ''(Bayern Munich)''
+| style="text-align:left;" |{{flagicon|GER}} [[Marco Reus]] ''(Borussia Dortmund)''<br />{{flagicon|POL}} [[Robert Lewandowski]] ''(Borussia Dortmund)''<br />{{flagicon|FRA}} [[Franck Ribéry]] ''(Bayern Munich)''
+|{{n/a}}
+|-
+| style="text-align:centre;" |[[2014–15 Bundesliga|2014–15]]<ref>{{cite web |date=14 May 2017 |title=2014/15 Team of the Season |url=http://www.bundesliga.com/en/watch/galleries/0000320167.jsp |publisher=Bundesliga |access-date=15 August 2023 |archive-date=14 May 2017 |archive-url=https://web.archive.org/web/20170514135204/http://www.bundesliga.com/en/watch/galleries/0000320167.jsp |url-status=dead }}</ref>
+|{{flagicon|GER}} [[Manuel Neuer]] ''(Bayern Munich)''
+| style="text-align:left;" |{{flagicon|SUI}} [[Ricardo Rodriguez (footballer)|Ricardo Rodriguez]] ''(VfL Wolfsburg)''<br />{{flagicon|BRA}} [[Naldo (footballer, born 1982)|Naldo]] ''(VfL Wolfsburg)'' <br />{{flagicon|GER}} [[Jérôme Boateng]] ''(Bayern Munich)''<br />{{flagicon|POR}} [[Vieirinha]] ''(VfL Wolfsburg)''
+| style="text-align:left;" |{{flagicon|AUT}} [[David Alaba]] ''(Bayern Munich)''<br />{{flagicon|BEL}} [[Kevin De Bruyne]] ''(VfL Wolfsburg)''<br />{{flagicon|ESP}} [[Xabi Alonso]] ''(Bayern Munich)''
+| style="text-align:left;" |{{flagicon|NED}} [[Arjen Robben]] ''(Bayern Munich)''<br />{{flagicon|POL}} [[Robert Lewandowski]] ''(Bayern Munich)''<br />{{flagicon|GER}} [[Marco Reus]] ''(Borussia Dortmund)''
+|{{n/a}}
+|-
+| style="text-align:centre;" |[[2015–16 Bundesliga|2015–16]]<ref>{{cite web |date=15 July 2016 |title=Team of the Season Results |url=http://www.bundesliga.com/en/fanzone/Team-of-the-season-1516-results/ |publisher=Bundesliga |access-date=15 August 2023 |archive-date=15 July 2016 |archive-url=https://web.archive.org/web/20160715055012/http://www.bundesliga.com/en/fanzone/Team-of-the-season-1516-results/ |url-status=dead }}</ref>
+|{{flagicon|GER}} [[Manuel Neuer]] ''(Bayern Munich)''
+| style="text-align:left;" |{{flagicon|AUT}} [[David Alaba]] ''(Bayern Munich)'' <br />{{flagicon|GER}} [[Mats Hummels]] ''(Borussia Dortmund)''<br />{{flagicon|GER}} [[Jérôme Boateng]] ''(Bayern Munich)''<br />{{flagicon|POL}} [[Łukasz Piszczek]] ''(Borussia Dortmund)''
+| style="text-align:left;" |{{flagicon|GER}} [[Marco Reus]] ''(Borussia Dortmund)''<br />{{flagicon|CHI}} [[Arturo Vidal]] ''(Bayern Munich)''<br />{{flagicon|JPN}} [[Shinji Kagawa]] ''(Borussia Dortmund)''<br />{{flagicon|ARM}} [[Henrikh Mkhitaryan]] ''(Borussia Dortmund)''
+| style="text-align:left;" |{{flagicon|MEX}} [[Javier Hernández]] ''(Bayer Leverkusen)''<br />{{flagicon|POL}} [[Robert Lewandowski]] ''(Bayern Munich)''
+|{{flagicon|GER}} [[Thomas Tuchel]] ''(Borussia Dortmund)''
+|-
+| style="text-align:centre;" |[[2016–17 Bundesliga|2016–17]]<ref>{{cite web |date=26 May 2017 |title=Official Bundesliga Team of the Season for 2016/17 |url=http://www.bundesliga.com/en/bundesliga-tv/official-bundesliga-team-of-the-season-2016-17-video-445402.jsp |access-date=30 May 2017 |publisher=Bundesliga |archive-date=12 June 2018 |archive-url=https://web.archive.org/web/20180612184358/https://www.bundesliga.com/en/bundesliga-tv/official-bundesliga-team-of-the-season-2016-17-video-445402.jsp |url-status=dead }}</ref>
+|{{flagicon|GER}} [[Manuel Neuer]] ''(Bayern Munich)''
+| style="text-align:left;" |{{flagicon|BIH}} [[Sead Kolašinac]] ''(Schalke 04)'' <br />{{flagicon|GER}} [[Mats Hummels]] ''(Bayern Munich)''<br />{{flagicon|GER}} [[Niklas Süle]] ''(TSG Hoffenheim)''<br />{{flagicon|POL}} [[Łukasz Piszczek]] ''(Borussia Dortmund)''
+| style="text-align:left;" |{{flagicon|SWE}} [[Emil Forsberg]] ''(RB Leipzig)''<br />{{flagicon|ESP}} [[Thiago Alcântara|Thiago]] ''(Bayern Munich)''<br />{{flagicon|GUI}} [[Naby Keïta]] ''(RB Leipzig)''<br />{{flagicon|FRA}} [[Ousmane Dembélé]] ''(Borussia Dortmund)''
+| style="text-align:left;" |{{flagicon|GAB}} [[Pierre-Emerick Aubameyang]] ''(Borussia Dortmund)''<br />{{flagicon|POL}} [[Robert Lewandowski]] ''(Bayern Munich)''
+|{{n/a}}
+|-
+| style="text-align:centre;" |[[2017–18 Bundesliga|2017–18]]<ref>{{cite news |title=CONFIRMED 2017/18 Bundesliga FIFA 18 Team of the Season! |url=https://www.bundesliga.com/en/news/Bundesliga/fifa-18-ultimate-team-of-the-season-james-rodriguez-reus-lewandowski-pulisic-479371.jsp |access-date=15 August 2023 |publisher=Bundesliga |archive-date=25 September 2020 |archive-url=https://web.archive.org/web/20200925025126/https://www.bundesliga.com/en/bundesliga/news/fifa-18-ultimate-team-of-the-season-james-rodriguez-reus-lewandowski-pulisic-479371.jsp/ |url-status=live }}</ref>
+|{{flagicon|FIN}} [[Lukas Hradecky]] ''(Eintracht Frankfurt)''
+| style="text-align:left;" |{{flagicon|BRA}} [[Wendell (footballer, born 1993)|Wendell]] ''(Bayer Leverkusen)'' <br />{{flagicon|GER}} [[Mats Hummels]] ''(Bayern Munich)''<br />{{flagicon|BRA}} [[Naldo (footballer, born 1982)|Naldo]] ''(Schalke 04)''<br />{{flagicon|GER}} [[Joshua Kimmich]] ''(Bayern Munich)''
+| style="text-align:left;" |{{flagicon|JAM}} [[Leon Bailey]] ''(Bayer Leverkusen)''<br />{{flagicon|GER}} [[Leon Goretzka]] ''(Schalke 04)''<br />{{flagicon|COL}} [[James Rodríguez]] ''(Bayern Munich)''<br />{{flagicon|GER}} [[Thomas Müller]] ''(Bayern Munich)''
+| style="text-align:left;" |{{flagicon|BEL}} [[Michy Batshuayi]] ''(Borussia Dortmund)''<br />{{flagicon|POL}} [[Robert Lewandowski]] ''(Bayern Munich)''
+|{{n/a}}
+|-
+| style="text-align:centre;" |[[2018–19 Bundesliga|2018–19]]<ref>{{cite news |title=2018/19 Bundesliga Team of the Season |url=https://www.bundesliga.com/en/bundesliga/news/2018-19-team-of-the-season-ea-sports-fifa-fut-19-sancho-lewandowski-4790 |access-date=15 August 2023 |publisher=Bundesliga |archive-date=17 June 2020 |archive-url=https://web.archive.org/web/20200617154143/https://www.bundesliga.com/en/bundesliga/news/2018-19-team-of-the-season-ea-sports-fifa-fut-19-sancho-lewandowski-4790 |url-status=live }}</ref>
+|{{flagicon|GER}} [[Kevin Trapp]] ''(Eintracht Frankfurt)''
+| style="text-align:left;" |{{flagicon|GER}} [[Danny da Costa]] ''(Eintracht Frankfurt)'' <br />{{flagicon|GER}} [[Marcel Halstenberg]] ''(RB Leipzig)''<br />{{flagicon|GER}} [[Joshua Kimmich]] ''(Bayern Munich)''
+| style="text-align:left;" |{{flagicon|SRB}} [[Filip Kostić]] ''(Eintracht Frankfurt)''<br />{{flagicon|GER}} [[Marco Reus]] ''(Borussia Dortmund)''<br />{{flagicon|GER}} [[Kai Havertz]] ''(Bayer Leverkusen)''<br />{{flagicon|ENG}} [[Jadon Sancho]] ''(Borussia Dortmund)''
+| style="text-align:left;" |{{flagicon|SRB}} [[Luka Jović]] ''(Eintracht Frankfurt)''<br />{{flagicon|POL}} [[Robert Lewandowski]] ''(Bayern Munich)''<br />{{flagicon|GER}} [[Julian Brandt]] ''(Bayer Leverkusen)''
+|{{n/a}}
+|-
+| style="text-align:centre;" |[[2019–20 Bundesliga|2019–20]]
+| colspan="5" | {{center|Not awarded}}
+|-
+| style="text-align:centre;" |[[2020–21 Bundesliga|2020–21]]<ref>{{cite news |date=18 May 2021 |title=The 2020/21 Bundesliga Team of the Season! |url=https://www.bundesliga.com/en/news/Bundesliga/team-of-the-season-2021-vote-fifa-21-ea-sports-haaland-lewandowski-overview-4204 |access-date=18 May 2021 |publisher=Bundesliga |archive-date=17 May 2021 |archive-url=https://web.archive.org/web/20210517120158/https://www.bundesliga.com/en/bundesliga/news/team-of-the-season-2021-vote-fifa-21-ea-sports-haaland-lewandowski-overview-4204 |url-status=live }}</ref>
+|{{flagicon|GER}} [[Manuel Neuer]] ''(Bayern Munich)''
+| style="text-align:left;" |{{flagicon|CAN}} [[Alphonso Davies]] ''(Bayern Munich)'' <br />{{flagicon|ESP}} [[Angeliño]] ''(RB Leipzig)''<br />{{flagicon|GER}} [[Mats Hummels]] ''(Borussia Dortmund)''<br />{{flagicon|GER}} [[Ridle Baku]] ''(VfL Wolfsburg)''
+| style="text-align:left;" |{{flagicon|GER}} [[Leon Goretzka]] ''(Bayern Munich)''<br />{{flagicon|GER}} [[Thomas Müller]] ''(Bayern Munich)''<br />{{flagicon|GER}} [[Joshua Kimmich]] ''(Bayern Munich)''
+| style="text-align:left;" |{{flagicon|POR}} [[André Silva (footballer, born 1995)|André Silva]] ''(Eintracht Frankfurt)''<br />{{flagicon|POL}} [[Robert Lewandowski]] ''(Bayern Munich)''<br />{{flagicon|NOR}} '''[[Erling Haaland]]''' ''(Borussia Dortmund)''
+|{{n/a}}
+|-
+| style="text-align:centre;" |[[2021–22 Bundesliga|2021–22]]<ref>{{cite news |title=The EA Sports Bundesliga Team of the Season 2021/22 is here! |url=https://www.bundesliga.com/en/bundesliga/news/ea-sports-team-of-the-season-2021-22-overview-19624 |access-date=15 August 2023 |publisher=Bundesliga |archive-date=8 May 2026 |archive-url=https://web.archive.org/web/20260508150937/https://www.bundesliga.com/en/bundesliga/news/ea-sports-team-of-the-season-2021-22-overview-19624 |url-status=live }}</ref>
+|{{flagicon|GER}} [[Manuel Neuer]] ''(Bayern Munich)''
+| style="text-align:left;" |{{flagicon|CAN}} [[Alphonso Davies]] ''(Bayern Munich)'' <br />{{flagicon|CIV}} [[Evan Ndicka]] ''(Eintracht Frankfurt)''<br />{{flagicon|GER}} [[Nico Schlotterbeck]] ''(SC Freiburg)''<br />{{flagicon|GER}} [[David Raum]] ''(TSG Hoffenheim)''
+| style="text-align:left;" |{{flagicon|ENG}} [[Jude Bellingham]] ''(Borussia Dortmund)''<br />{{flagicon|GER}} [[Florian Wirtz]] ''(Bayer Leverkusen)''<br />{{flagicon|GER}} [[Joshua Kimmich]] ''(Bayern Munich)''
+| style="text-align:left;" |{{flagicon|NOR}} [[Erling Haaland]] ''(Borussia Dortmund)''<br />{{flagicon|POL}} [[Robert Lewandowski]] ''(Bayern Munich)''<br />{{flagicon|FRA}} '''[[Christopher Nkunku]]''' ''(RB Leipzig)''
+|{{n/a}}
+|-
+| style="text-align:centre;" |[[2022–23 Bundesliga|2022–23]]<ref>{{cite news |title=The official Bundesliga Team of the Season 2022/23 |url=https://www.bundesliga.com/en/bundesliga/news/team-of-the-season-2022-23-vote-fifa-ea-sports-fut23-23319 |access-date=15 August 2023 |publisher=Bundesliga |archive-date=18 May 2023 |archive-url=https://web.archive.org/web/20230518160452/https://www.bundesliga.com/en/bundesliga/news/team-of-the-season-2022-23-vote-fifa-ea-sports-fut23-23319 |url-status=live }}</ref>
+|{{flagicon|SUI}} [[Gregor Kobel]] ''(Borussia Dortmund)''
+| style="text-align:left;" |{{flagicon|CAN}} [[Alphonso Davies]] ''(Bayern Munich)'' <br />{{flagicon|NED}} [[Matthijs de Ligt]] ''(Bayern Munich)''<br />{{flagicon|GER}} [[Nico Schlotterbeck]] ''(Borussia Dortmund)''<br />{{flagicon|NED}} [[Jeremie Frimpong]] ''(Bayer Leverkusen)''
+| style="text-align:left;" |{{flagicon|ENG}} '''[[Jude Bellingham]]''' ''(Borussia Dortmund)''<br />{{flagicon|GER}} [[Jamal Musiala]] ''(Bayern Munich)''<br />{{flagicon|GER}} [[Julian Brandt]] ''(Borussia Dortmund)''
+| style="text-align:left;" |{{flagicon|FRA}} [[Randal Kolo Muani]] ''(Eintracht Frankfurt)''<br />{{flagicon|GER}} [[Niclas Füllkrug]] ''(Werder Bremen)''<br />{{flagicon|FRA}} [[Moussa Diaby]] ''(Bayer Leverkusen)''
+|{{n/a}}
+|-
+| style="text-align:centre;" |[[2023–24 Bundesliga|2023–24]]<ref>{{cite news |title=Confirmed: Bundesliga Team of the Season 2023/24 by EA FC 24! |url=https://www.bundesliga.com/en/bundesliga/news/vote-now-for-the-bundesliga-team-of-the-season-2023-24-with-ea-fc-24-26961 |access-date=3 August 2024 |publisher=Bundesliga |archive-date=21 May 2024 |archive-url=https://web.archive.org/web/20240521120757/https://www.bundesliga.com/en/bundesliga/news/vote-now-for-the-bundesliga-team-of-the-season-2023-24-with-ea-fc-24-26961 |url-status=live }}</ref>
+|{{flagicon|SUI}} [[Gregor Kobel]] ''(Borussia Dortmund)''
+| style="text-align:left;" |{{flagicon|ESP}} [[Álex Grimaldo]] ''(Bayer Leverkusen)'' <br />{{flagicon|GER}} [[Waldemar Anton]] ''(VfB Stuttgart)''<br />{{flagicon|GER}} [[Jonathan Tah]] ''(Bayer Leverkusen)''<br />{{flagicon|NED}} [[Jeremie Frimpong]] ''(Bayer Leverkusen)''
+| style="text-align:left;" |{{flagicon|GER}} '''[[Florian Wirtz]]''' ''(Bayer Leverkusen)''<br />{{flagicon|SUI}} [[Granit Xhaka]] ''(Bayer Leverkusen)''<br />{{flagicon|GER}} [[Jamal Musiala]] ''(Bayern Munich)''
+| style="text-align:left;" |{{flagicon|NGA}} [[Victor Boniface]] ''(Bayer Leverkusen)''<br />{{flagicon|ENG}} [[Harry Kane]] ''(Bayern Munich)''<br />{{flagicon|GUI}} [[Serhou Guirassy]] ''(VfB Stuttgart)''
+|{{n/a}}
+|-
+| style="text-align:centre;" |[[2024–25 Bundesliga|2024–25]]<ref>{{cite news |title=The EA FC 25 Bundesliga Team of the Season 2024/25 |url=https://www.bundesliga.com/en/bundesliga/news/team-of-the-season-2024-25-voting-best-players-ea-fc25-easports-31723 |date=9 May 2025 |access-date=15 May 2025 |publisher=Bundesliga |archive-date=15 May 2025 |archive-url=https://web.archive.org/web/20250515214933/https://www.bundesliga.com/en/bundesliga/news/team-of-the-season-2024-25-voting-best-players-ea-fc25-easports-31723 |url-status=live }}</ref>
+|{{flagicon|GER}} [[Robin Zentner]] ''(Mainz 05)''
+| style="text-align:left;" |{{flagicon|GER}} [[Jonathan Tah]] ''(Bayer Leverkusen)'' <br />{{flagicon|FRA}} [[Dayot Upamecano]] ''(Bayern Munich)''<br />{{flagicon|GER}} [[Nico Schlotterbeck]] ''(Borussia Dortmund)''<br />{{flagicon|CAN}} [[Alphonso Davies]] ''(Bayern Munich)''
+| style="text-align:left;" |{{flagicon|GER}} [[Florian Wirtz]] ''(Bayer Leverkusen)''<br />{{flagicon|GER}} [[Jamal Musiala]] ''(Bayern Munich)''<br />{{flagicon|FRA}} [[Michael Olise]] ''(Bayern Munich)''
+| style="text-align:left;" |{{flagicon|FRA}} [[Hugo Ekitike]] ''(Eintracht Frankfurt)''<br />{{flagicon|ENG}} '''[[Harry Kane]]''' ''(Bayern Munich)''<br />{{flagicon|GUI}} [[Serhou Guirassy]] ''(Borussia Dortmund)''
+|{{n/a}}
+|-
+| style="text-align:centre;" |[[2025–26 Bundesliga|2025–26]]<ref>{{cite news |title=Check out the EA SPORTS FC 26 Bundesliga Team of the Season! |url=https://www.bundesliga.com/en/bundesliga/news/team-of-the-season-ea-sports-fc-26-voting-36810 |date=29 April 2026 |access-date=21 May 2026 |publisher=Bundesliga |archive-date=18 May 2026 |archive-url=https://web.archive.org/web/20260518222321/https://www.bundesliga.com/en/bundesliga/news/team-of-the-season-ea-sports-fc-26-voting-36810 |url-status=live }}</ref>
+|{{flagicon|SUI}} [[Gregor Kobel]] ''(Borussia Dortmund)''
+| style="text-align:left;" |{{flagicon|GER}} [[Nico Schlotterbeck]] ''(Borussia Dortmund)'' <br />{{flagicon|GER}} [[Jonathan Tah]] ''(Bayern Munich)''<br />{{flagicon|FRA}} [[Dayot Upamecano]] ''(Bayern Munich)''<br />{{flagicon|CRO}} [[Luka Vušković]] ''(Hamburger SV)''
+| style="text-align:left;" |{{flagicon|GER}} [[Joshua Kimmich]] ''(Bayern Munich)''<br />{{flagicon|GER}} [[Aleksandar Pavlović (footballer)|Aleksandar Pavlović]] ''(Bayern Munich)''<br />{{flagicon|GER}} [[Angelo Stiller]] ''(VfB Stuttgart)''
+| style="text-align:left;" |{{flagicon|COL}} [[Luis Díaz (footballer, born 1997)|Luis Díaz]] ''(Bayern Munich)''<br />{{flagicon|ENG}} [[Harry Kane]] ''(Bayern Munich)''<br />{{flagicon|FRA}} '''[[Michael Olise]]''' ''(Bayern Munich)''
+|{{n/a}}
+|}
+
+===Multiple winners===
+{| class="wikitable"
+|-
+! Rank
+! Player
+! {{Abbr|Apps|Appearances}}
+! Club(s)
+|-
+| align="center" |1
+|{{nowrap|{{flagicon|POL}} [[Robert Lewandowski]]}}
+| align="center" |9
+| {{nowrap|Borussia Dortmund, Bayern Munich}}
+|-
+| align="center" |2
+|{{flagicon|GER}} [[Manuel Neuer]]
+| align="center" |7
+|Bayern Munich
+|-
+| align="center" |3
+|{{flagicon|GER}} [[Mats Hummels]]
+| align="center" |6
+|Borussia Dortmund, Bayern Munich
+|-
+| align="center" |4
+|{{flagicon|GER}} [[Joshua Kimmich]]
+| align="center" |5
+|Bayern Munich
+|-
+| rowspan="4" align="center" |5
+|{{flagicon|AUT}} [[David Alaba]]
+| rowspan="4" align="center" |4
+|Bayern Munich
+|-
+|{{flagicon|CAN}} [[Alphonso Davies]]
+|Bayern Munich
+|-
+|{{flagicon|GER}} [[Marco Reus]]
+|Borussia Dortmund
+|-
+|{{flagicon|GER}} [[Nico Schlotterbeck]]
+|SC Freiburg, Borussia Dortmund
+|-
+| rowspan="5" align="center" |9
+|{{flagicon|ENG}} [[Harry Kane]]
+| rowspan="5" align="center" |3
+|Bayern Munich
+|-
+|{{flagicon|SUI}} [[Gregor Kobel]]
+|Borussia Dortmund
+|-
+|{{flagicon|GER}} [[Jamal Musiala]]
+|Bayern Munich
+|-
+|{{flagicon|GER}} [[Jonathan Tah]]
+|Bayer Leverkusen, Bayern Munich
+|-
+|{{flagicon|GER}} [[Florian Wirtz]]
+|Bayer Leverkusen
+|}
+
+== 2. Bundesliga Player of the Season ==
+{| class="wikitable"
+|+
+!Season
+!Player of the Season
+!Club
+!Ref.
+|-
+|[[2024–25 2. Bundesliga|2024–25]]
+|{{flagicon|GER}} [[Davie Selke]]
+|[[Hamburger SV]]
+|<ref>{{cite news |date=14 May 2025 |title=Hamburg's Davie Selke voted best Bundesliga 2 player of 2024/25! |url=https://www.bundesliga.com/en/2bundesliga/news/player-of-the-season-mvp-2-bundesliga-player-of-season-32071 |access-date=9 August 2026 |publisher=Bundesliga}}</ref>
+|-
+|[[2025–26 2. Bundesliga|2025–26]]
+|{{flagicon|TUR}} [[Kenan Karaman]]
+|[[FC Schalke 04|Schalke 04]]
+|<ref>{{cite news |date=17 May 2026 |title=Kenan Karaman named 2025/26 Bundesliga 2 Player of the Season! |url=https://www.bundesliga.com/en/2bundesliga/news/bundesliga-2-player-of-the-season-2025-26-37345 |access-date=9 August 2026 |publisher=Bundesliga}}</ref>
+|}
+
+==See also==
+* [[Vereinigung_der_Vertragsfußballspieler#Awards|VDV Awards]]
+* [[Footballer of the Year (Germany)|Footballer of the Year]]
+* [[Bundesliga records and statistics]]
+
+==References==
+{{reflist}}
+
+{{Bundesliga}}
+{{National Footballer of the Year}}
+{{Football in Germany}}
+
+[[Category:Awards established in 2017]]
+[[Category:German football trophies and awards]]
+[[Category:Bundesliga trophies and awards]]
+[[Category:Bundesliga players]]

@@ -1,7 +1,7 @@
 """Fit the projected-vote model on past Ballon d'Or results, test it leaving one award out.
 
     python -m ballon_dor.projected_vote            # fit, print the backtest, write the weights
-    python -m ballon_dor.projected_vote --upload   # ...and upload them for the Databricks job
+    python -m ballon_dor.projected_vote --upload   # ...and upload them (+ the award ids) for the Databricks job
 
 Reads gold.vote_features and silver.ballon_dor_results from Databricks (CLI profile
 `football`). Writes reference/projected_vote_weights.csv (the job applies it in
@@ -10,7 +10,7 @@ sql/06_projected_vote.sql) and reference/projected_vote_backtest.csv.
 Model: ridge regression on sqrt(points share), standardised features. Training rows per
 award: the real top 30 (those in the model pool) plus the model's top 100 who weren't
 nominated (share 0). sqrt squashes the winner's outsized share so the fit isn't only
-about first place. With ~500 rows and 19 features the weights are readable, which is
+about first place. With ~500 rows and 20 features the weights are readable, which is
 the point: they say what the jury rewards.
 
 Evaluation: leave one season out. For each award, the ridge strength is picked by an
@@ -24,6 +24,14 @@ are a true out-of-sample check and double the test set to 10 votes. Award Y gets
 the season that ended in May of Y (score parts, trophies, UCL knockouts, that summer's
 tournament: all decided inside year Y), with goals and assists counted over Jan-Dec of Y.
 They are test cases only: training on them was tried (Dec 2026) and was no better.
+
+won_individual_award: 1 if the player won one of the season's big individual awards
+(reference/individual_awards.csv: the top-5 league player-of-the-season awards, UEFA Player of
+the Year, UCL Player of the Season, the summer tournament's best player). It is the one input
+that fixed the forecast's midfielder blind spot (Modric 2018, Van Dijk 2019, Rodri 2024): goals
+alone can't see them, but the people who hand out these awards could. The awards come out in
+May-August, so for a live season it is 0 for everyone until then. The table is kept by hand;
+ballon_dor/match_players.py --awards links it to ids, and the SQL job reads the same file.
 """
 
 from __future__ import annotations
@@ -46,11 +54,14 @@ FEATURES = [
     "goals", "assists", "ucl_ko_contrib", "ucl_goals", "won_ucl", "won_league", "ucl_stage",
     "is_attacker", "is_defender", "is_keeper", "club_prestige",
     "won_intl", "intl_stage", "intl_contrib",  # the season's World Cup / Euros / Copa America
+    "won_individual_award",  # from reference/individual_awards_player_ids.csv, not gold.vote_features
 ]
 TRAIN_SEASONS = [2021, 2022, 2023, 2024, 2025]  # awards 2022-2026
 CALENDAR_AWARDS = [2016, 2017, 2018, 2019, 2021]  # test only; keyed -award_year in Data
 CALENDAR_IDS = ROOT / "reference" / "ballon_dor_calendar_player_ids.csv"
 BACKTEST_10 = ROOT / "reference" / "projected_vote_backtest_10.csv"
+AWARD_IDS = ROOT / "reference" / "individual_awards_player_ids.csv"
+AWARD_VOLUME = "/Volumes/football/bronze/reference/individual_awards_player_ids.csv"
 NEGATIVES_FROM_MODEL_TOP = 100
 ALPHAS = [0.3, 1, 3, 10, 30, 100, 300]
 
@@ -140,6 +151,21 @@ def query(sql: str) -> list[dict]:
     return [dict(zip(cols, row)) for row in rows]
 
 
+def award_winners() -> set[tuple[int, int]]:
+    """(season, player_id) of every individual-award winner in the model pool."""
+    with open(AWARD_IDS) as fh:
+        return {(int(r["season"]), int(r["api_player_id"])) for r in csv.DictReader(fh) if r["api_player_id"]}
+
+
+def feature_matrix(rows: list[dict], winners: set[tuple[int, int]]) -> np.ndarray:
+    """gold.vote_features rows -> X in FEATURES order (the award input joined from the reference file)."""
+    def value(r: dict, f: str) -> float:
+        if f == "won_individual_award":
+            return float((int(r["season"]), int(r["player_id"])) in winners)
+        return float(r[f])
+    return np.array([[value(r, f) for f in FEATURES] for r in rows])
+
+
 @dataclass
 class Data:
     features: dict[int, dict]   # season -> {"ids", "names", "model_rank", "X"}
@@ -150,6 +176,7 @@ def load() -> Data:
     seasons = ", ".join(str(s) for s in TRAIN_SEASONS)
     f_rows = query(f"SELECT * FROM football.gold.vote_features WHERE season IN ({seasons})")
     t_rows = query(f"SELECT season, real_rank, player, player_id, points_share FROM football.silver.ballon_dor_results WHERE season IN ({seasons})")
+    winners = award_winners()
     features = {}
     for s in TRAIN_SEASONS:
         rows = [r for r in f_rows if int(r["season"]) == s]
@@ -157,7 +184,7 @@ def load() -> Data:
             "ids": np.array([int(r["player_id"]) for r in rows]),
             "names": [r["player"] for r in rows],
             "model_rank": np.array([int(r["model_rank"]) for r in rows]),
-            "X": np.array([[float(r[f]) for f in FEATURES] for r in rows]),
+            "X": feature_matrix(rows, winners),
         }
     truth = {s: [] for s in TRAIN_SEASONS}
     for r in t_rows:
@@ -226,9 +253,10 @@ def load_calendar(data: Data) -> None:
                 "real_rank": int(r["rank"]), "player": r["player"],
                 "player_id": int(r["api_player_id"]) if r["api_player_id"] else None, "share": float(r["points_share"]),
             })
+    winners = award_winners()
     for y in CALENDAR_AWARDS:
         rs = [r for r in rows if int(r["season"]) == y - 1]
-        X = np.array([[float(r[f]) for f in FEATURES] for r in rs])
+        X = feature_matrix(rs, winners)
         ids = np.array([int(r["player_id"]) for r in rs])
         for k, pid in enumerate(ids):
             X[k, gi], X[k, ai] = ga.get((y, int(pid)), (0.0, 0.0))
@@ -253,7 +281,7 @@ def backtest_calendar(data: Data) -> tuple[list[SeasonResult], list[SeasonResult
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--upload", action="store_true", help="upload the weights to the Databricks reference volume")
+    ap.add_argument("--upload", action="store_true", help="upload the weights and award ids to the Databricks reference volume")
     args = ap.parse_args()
 
     data = load()
@@ -315,9 +343,11 @@ def main() -> int:
     if args.upload:
         from databricks.sdk import WorkspaceClient
 
-        with open(WEIGHTS, "rb") as fh:
-            WorkspaceClient(profile="football").files.upload(VOLUME, fh, overwrite=True)
-        print(f"uploaded -> {VOLUME}")
+        w = WorkspaceClient(profile="football")
+        for local, remote in ((AWARD_IDS, AWARD_VOLUME), (WEIGHTS, VOLUME)):
+            with open(local, "rb") as fh:
+                w.files.upload(remote, fh, overwrite=True)
+            print(f"uploaded -> {remote}")
     return 0
 
 
