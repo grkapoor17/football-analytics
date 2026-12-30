@@ -14,7 +14,7 @@ const selected = ref<number | null>(null)
 const ranking = ref<Ranking>('model')
 const openId = ref<number | null>(null) // the player whose breakdown is open
 
-// the filter bar sticks to the top; once it has, it gets a rule and a smaller title
+// the filter strip sticks to the top; once it has, it gets a rule and a small title (opacity only, no layout change)
 const sentinel = ref<HTMLElement | null>(null)
 const stuck = ref(false)
 let io: IntersectionObserver | null = null
@@ -96,12 +96,15 @@ const outsideWinner = computed(() => season.value?.outside_pool.find((o) => o.re
 
 <template>
   <div class="page">
+    <!-- the masthead scrolls away; only the thin filter strip below it sticks, and it never changes height
+         (a bar that shrinks as it sticks moves the page under the reader and makes slow scrolling judder) -->
+    <div class="masthead">
+      <p class="site">jury.football</p>
+      <h1 v-if="meta" class="cond">Ballon d'Or {{ meta.award_year }}, the ballot</h1>
+    </div>
     <div ref="sentinel" class="sentinel" aria-hidden="true"></div>
     <header class="bar" :class="{ stuck }">
-      <div class="title">
-        <p class="site">jury.football</p>
-        <h1 v-if="meta" class="cond">Ballon d'Or {{ meta.award_year }}, the ballot</h1>
-      </div>
+      <p v-if="meta" class="mini cond" aria-hidden="true">Ballon d'Or {{ meta.award_year }}</p>
       <div class="controls" role="group" aria-label="Filters">
         <label class="field">
           <span class="sr-only">Season</span>
@@ -170,16 +173,18 @@ const outsideWinner = computed(() => season.value?.outside_pool.find((o) => o.re
 <style scoped>
 .page { max-width: 1120px; margin: 0 auto; padding: 12px 24px 64px; }
 .sentinel { height: 1px; }
-/* sticky filters: season and ranking stay in reach down the whole table */
-.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 28px;
-  position: sticky; top: 0; z-index: 20; margin: 0 -24px 22px; padding: 18px 24px 14px;
-  background: var(--page); transition: box-shadow 0.2s, padding 0.2s; }
-.bar.stuck { box-shadow: 0 2px 0 var(--ink-1); padding-top: 8px; padding-bottom: 8px; align-items: center; }
-.bar.stuck .site { display: none; }
-.bar.stuck h1 { font-size: 24px; }
-@media (max-width: 720px) { .bar.stuck .title { display: none; } }
+.masthead { padding: 18px 0 6px; }
+/* sticky filters: season and ranking stay in reach down the whole table. Fixed height: nothing inside changes size when it sticks */
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 28px;
+  position: sticky; top: 0; z-index: 20; margin: 0 -24px 22px; padding: 10px 24px;
+  background: var(--page); transition: box-shadow 0.2s; }
+.bar.stuck { box-shadow: 0 2px 0 var(--ink-1); }
+.mini { margin: 0; font-size: 24px; line-height: 1; opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s; }
+.bar.stuck .mini { opacity: 1; visibility: visible; }
+.controls { margin-left: auto; }
+@media (max-width: 720px) { .mini { display: none; } }
 .site { margin: 0 0 6px; font-weight: 800; font-stretch: 75%; font-size: 15px; color: var(--ink-3); }
-h1 { margin: 0; font-size: 60px; font-weight: 850; font-stretch: 66%; line-height: 0.95; letter-spacing: -0.01em; transition: font-size 0.2s; }
+h1 { margin: 0; font-size: 60px; font-weight: 850; font-stretch: 66%; line-height: 0.95; letter-spacing: -0.01em; }
 h2 { font-size: 36px; font-weight: 850; font-stretch: 66%; line-height: 1; margin: 0 0 10px; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
 .field { display: flex; gap: 8px; align-items: center; font-size: 14px; }
@@ -199,7 +204,7 @@ select { background: transparent; border: 0; border-bottom: 1.5px solid var(--in
 @media (max-width: 720px) {
   .explain { grid-template-columns: 1fr; }
   h1 { font-size: 40px; }
-  .bar { padding-top: 12px; }
+  .masthead { padding-top: 12px; }
 }
 .dim { opacity: 0.5; transition: opacity 0.15s; }
 .error { color: var(--ink-1); background: var(--surface); border-left: 3px solid var(--delta-down); padding: 10px 12px; }
